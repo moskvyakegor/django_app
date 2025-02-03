@@ -11,6 +11,5 @@ flake8:
   stage: lint
   image: registry.gitlab.com/pipeline-components/flake8:latest
   script:
-    - pip install flake8-quotes
-    - pip install pep8-naming
+    - pip install -r requirements/test.txt
     - flake8 --verbose .
