@@ -2,6 +2,8 @@
 
 *я конечно не знаю что будет дальше*
 
+![](https://gitlab.crja72.ru/django/2025/spring/course/students/173377-vakzn-course-1340/badges/main/pipeline.svg)
+
 ## Инструкция по запуску:
 1. Склонируйте репозиторий:
 ```bash
