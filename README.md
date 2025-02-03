@@ -15,7 +15,7 @@ source venv/bin/activate
 ```
 4. Установите зависимости:
 ```bash
-pip3 install -r requirements.txt
+pip3 install -r requirements/prod.txt
 ```
 5. Перейдите в папку приложения
 ```bash
