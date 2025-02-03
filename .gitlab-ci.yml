@@ -1,0 +1,16 @@
+image: python3.12
+
+stages:
+  - lint
+
+flake8:
+  only:
+    - master
+    - main
+    - merge_requests
+  stage: lint
+  image: registry.gitlab.com/pipeline-components/flake8:latest
+  script:
+    - pip install flake8-quotes
+    - pip install pep8-naming
+    - flake8 --verbose .
