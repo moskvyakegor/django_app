@@ -10,9 +10,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = environ.get("SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
 
-DEBUG = True
+DEBUG = bool(environ.get("DEBUG", False))
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = environ.get("ALLOWED_HOSTS", "*").split(",")
 
 
 INSTALLED_APPS = [
