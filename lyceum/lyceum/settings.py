@@ -8,11 +8,17 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# common settings
 SECRET_KEY = environ.get("SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
-
 DEBUG = bool(environ.get("DEBUG", True))
-
 ALLOWED_HOSTS = environ.get("ALLOWED_HOSTS", "*").split(",")
+
+
+# regional settings
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
 
 
 INSTALLED_APPS = [
@@ -94,14 +100,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-LANGUAGE_CODE = "en-us"
-
-TIME_ZONE = "UTC"
-
-USE_I18N = True
-
-USE_TZ = True
-
+# other settings
 STATIC_URL = "static/"
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
