@@ -2,6 +2,10 @@
 
 ![badge](https://gitlab.crja72.ru/django/2025/spring/course/students/173377-vakzn-course-1340/badges/main/pipeline.svg)
 
+## Что должно быть установлено перед запуском
+
+- Python >=3.12 (CI работает на версии 3.12)
+
 ## Инструкция по запуску
 
 1. Склонируйте репозиторий:
