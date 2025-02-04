@@ -3,6 +3,6 @@ exclude =
     migrations
     __pycache__
     .env
-    .venv
+    venv
 
 inline-quotes = "
