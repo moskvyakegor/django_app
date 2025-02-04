@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # common settings
 SECRET_KEY = environ.get("SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
-DEBUG = bool(environ.get("DEBUG", True))
+DEBUG = environ.get("DEBUG", "True").lower() in ("true",)
 ALLOWED_HOSTS = environ.get("ALLOWED_HOSTS", "*").split(",")
 
 
