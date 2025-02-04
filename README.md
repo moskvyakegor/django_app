@@ -12,7 +12,7 @@ git clone https://gitlab.crja72.ru/django/2025/spring/course/students/173377-vak
 2. Перейдите в папку, которая появилась после клонирования
 3. Создайте виртуальное окружение и активируйте его: 
 ```bash
-python3 -m venv venv
+python3 -m venv .venv
 source venv/bin/activate
 ```
 4. Установите зависимости:
