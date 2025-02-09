@@ -1,3 +1,4 @@
+import sys
 from os import getenv
 from pathlib import Path
 
@@ -36,6 +37,11 @@ ALLOWED_HOSTS = (
     if not system_allowed_hosts
     else system_allowed_hosts
 )
+
+INTERNAL_IPS = [
+    "127.0.0.1",
+    "::1",
+]
 
 
 # regional settings
@@ -127,3 +133,14 @@ AUTH_PASSWORD_VALIDATORS = [
 # other settings
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# django toolbar setup
+ENABLE_DEBUG_TOOLBAR = DEBUG and "test" not in sys.argv
+if ENABLE_DEBUG_TOOLBAR:
+    INSTALLED_APPS += [
+        "debug_toolbar",
+    ]
+    MIDDLEWARE += [
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+    ]
