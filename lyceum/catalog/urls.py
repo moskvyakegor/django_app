@@ -5,5 +5,5 @@ from .views import item_detail, item_list
 
 urlpatterns = [
     path("", item_list),
-    path("<int:pk>", item_detail),
+    path("<int:pk>/", item_detail),
 ]

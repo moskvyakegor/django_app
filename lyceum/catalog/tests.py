@@ -15,7 +15,7 @@ class TestCatalog(TestCase):
         )
 
     def test_success_get_single_item(self):
-        response = self.__client.get("/catalog/1")
+        response = self.__client.get("/catalog/1/")
         self.assertEqual(response.status_code, 200, "Status code is not 200")
         self.assertEqual(
             response.content.decode(),
@@ -24,5 +24,5 @@ class TestCatalog(TestCase):
         )
 
     def test_get_item_with_string_id(self):
-        response = self.__client.get("/catalog/asd")
+        response = self.__client.get("/catalog/asd/")
         self.assertEqual(response.status_code, 404, "Status code is not 404")
