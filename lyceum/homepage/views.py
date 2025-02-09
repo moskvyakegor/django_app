@@ -8,5 +8,5 @@ def home(request):
 def coffee(request):
     return HttpResponse(
         content="<body>Я чайник</body>",
-        status_code=418
+        status=418
     )
