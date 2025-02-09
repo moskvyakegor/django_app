@@ -11,5 +11,5 @@ class TestAbout(TestCase):
         self.assertEqual(
             response.content.decode(),
             "<body>О проекте</body>",
-            "Content in about page is not correct"
+            "Content in about page is not correct",
         )
