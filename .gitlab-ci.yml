@@ -28,7 +28,6 @@ black:
 
 django-tests:
   stage: test
-  image: python3.12
   script:
     - pip install -r requirements/prod.txt
     - python3 manage.py test
