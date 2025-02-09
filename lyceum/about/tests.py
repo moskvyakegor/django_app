@@ -2,9 +2,11 @@ from django.test import Client, TestCase
 
 
 class TestAbout(TestCase):
+    def setUp(self):
+        self.__client = Client()
+
     def test_correct_request(self):
-        client = Client()
-        response = client.get("/about/")
+        response = self.__client.get("/about/")
         self.assertEqual(response.status_code, 200, "Status code is not 200")
         self.assertEqual(
             response.content.decode(),
