@@ -28,6 +28,7 @@ black:
 
 django-tests:
   stage: test
+  image: registry.gitlab.com/pipeline-components/flake8:latest
   script:
     - pip install -r requirements/prod.txt
     - cd lyceum
