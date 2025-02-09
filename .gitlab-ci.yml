@@ -1,4 +1,4 @@
-image: python3.12
+image: python3.12-alpine
 
 stages:
   - lint
