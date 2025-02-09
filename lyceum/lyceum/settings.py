@@ -111,19 +111,19 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
             "django.contrib.auth"
-            ".password_validation.MinimumLengthValidator"
+            ".password_validation.MinimumLengthValidator"  # noqa
         ),
     },
     {
         "NAME": (
             "django.contrib.auth"
-            ".password_validation.CommonPasswordValidator"
+            ".password_validation.CommonPasswordValidator"  # noqa
         ),
     },
     {
         "NAME": (
             "django.contrib.auth"
-            ".password_validation.NumericPasswordValidator"
+            ".password_validation.NumericPasswordValidator"  # noqa
         ),
     },
 ]
