@@ -1,4 +1,3 @@
-import sys
 from os import getenv
 from pathlib import Path
 
@@ -136,8 +135,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
 # django toolbar setup
-ENABLE_DEBUG_TOOLBAR = DEBUG and "test" not in sys.argv
-if ENABLE_DEBUG_TOOLBAR:
+if DEBUG:
     INSTALLED_APPS += [
         "debug_toolbar",
     ]
