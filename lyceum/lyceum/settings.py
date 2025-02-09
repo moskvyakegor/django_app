@@ -136,9 +136,14 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # django toolbar setup
 if DEBUG:
-    INSTALLED_APPS += [
-        "debug_toolbar",
-    ]
-    MIDDLEWARE += [
-        "debug_toolbar.middleware.DebugToolbarMiddleware",
-    ]
+    try:
+        import debug_toolbar
+        debug_toolbar.APP_NAME
+        INSTALLED_APPS += [
+            "debug_toolbar",
+        ]
+        MIDDLEWARE += [
+            "debug_toolbar.middleware.DebugToolbarMiddleware",
+        ]
+    except ModuleNotFoundError:
+        ...
