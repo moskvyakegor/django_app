@@ -138,6 +138,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 if DEBUG:
     try:
         import debug_toolbar
+
         debug_toolbar.APP_NAME
         INSTALLED_APPS += [
             "debug_toolbar",
