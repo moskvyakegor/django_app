@@ -9,9 +9,7 @@ class TestHomepage(TestCase):
 
     def test_correct_request(self):
         response = self.__client.get("")
-        self.assertEqual(
-            response.status_code, HTTPStatus.OK, "Status code is not 200"
-        )
+        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
         self.assertEqual(
             response.content.decode(),
             "<body>Главная</body>",
