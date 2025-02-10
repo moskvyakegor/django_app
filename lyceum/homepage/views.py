@@ -6,4 +6,4 @@ def home(request):
 
 
 def coffee(request):
-    return HttpResponse(content="<body>Я чайник</body>", status=418)
+    return HttpResponse(content="Я чайник", status=418)
