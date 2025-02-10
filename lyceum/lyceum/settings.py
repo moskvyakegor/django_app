@@ -126,32 +126,34 @@ DATABASES = {
 }
 
 
+# fmt: off
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": (  # noqa
-            "django.contrib.auth"  # noqa
-            ".password_validation.UserAttributeSimilarityValidator"  # noqa
-        ),  # noqa
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.UserAttributeSimilarityValidator"
+        ),
     },
     {
-        "NAME": (  # noqa
-            "django.contrib.auth"  # noqa
-            ".password_validation.MinimumLengthValidator"  # noqa
-        ),  # noqa
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.MinimumLengthValidator"
+        ),
     },
     {
-        "NAME": (  # noqa
-            "django.contrib.auth"  # noqa
-            ".password_validation.CommonPasswordValidator"  # noqa
-        ),  # noqa
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.CommonPasswordValidator"
+        ),
     },
     {
-        "NAME": (  # noqa
-            "django.contrib.auth"  # noqa
-            ".password_validation.NumericPasswordValidator"  # noqa
-        ),  # noqa
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.NumericPasswordValidator"
+        ),
     },
 ]
+# fmt: on
 
 
 # other settings
