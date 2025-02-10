@@ -1,5 +1,5 @@
 class NumberConverter:
-    regex = "[0-9]"
+    regex = "^\\d+$"
 
     def to_python(self, value):
         return int(value)

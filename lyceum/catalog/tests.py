@@ -41,15 +41,8 @@ class TestCatalog(TestCase):
             msg="Status code is not 404",
         )
 
-    def test_with_leading_null(self):
-        response = self.__client.get("/catalog/re/001")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
 
-
+# я очень хочу избежать дублирования кода, но мои попытки оказались тщетными :(
 class TestRegularEndpoint(TestCase):
     def setUp(self):
         self.__client = Client()
@@ -64,6 +57,19 @@ class TestRegularEndpoint(TestCase):
         self.assertEqual(
             response.content.decode(),
             "<body>1</body>",
+            "Returned number is not correct",
+        )
+
+    def test_correct_number_with_many_chars(self):
+        response = self.__client.get("/catalog/re/100/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
+        self.assertEqual(
+            response.content.decode(),
+            "<body>100</body>",
             "Returned number is not correct",
         )
 
@@ -83,8 +89,24 @@ class TestRegularEndpoint(TestCase):
             msg="Status code is not 404",
         )
 
-    def test_with_leading_null(self):
-        response = self.__client.get("/catalog/re/001")
+    def test_with_two_leading_nulls(self):
+        response = self.__client.get("/catalog/re/001/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
+        )
+
+    def test_with_one_leading_null(self):
+        response = self.__client.get("/catalog/re/01/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
+        )
+
+    def test_with_only_null(self):
+        response = self.__client.get("/catalog/re/0/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.NOT_FOUND,
