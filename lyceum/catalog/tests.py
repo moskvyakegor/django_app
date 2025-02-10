@@ -60,3 +60,31 @@ class TestRegularEndpoint(TestCase):
         self.assertEqual(
             response.status_code, 404, "Status code is not 404"
         )
+
+
+class TestConverterEndpoint(TestCase):
+    def setUp(self):
+        self.__client = Client()
+
+    def test_correct_number(self):
+        response = self.__client.get("/catalog/converter/1/")
+        self.assertEqual(
+            response.status_code, 200, "Status code is not 200"
+        )
+        self.assertEqual(
+            response.content.decode(),
+            "<body>1</body>",
+            "Returned number is not correct",
+        )
+
+    def test_incorrect_number(self):
+        response = self.__client.get("/catalog/converter/asd/")
+        self.assertEqual(
+            response.status_code, 404, "Status code is not 404"
+        )
+
+    def test_empty_param(self):
+        response = self.__client.get("/catalog/converter/")
+        self.assertEqual(
+            response.status_code, 404, "Status code is not 404"
+        )
