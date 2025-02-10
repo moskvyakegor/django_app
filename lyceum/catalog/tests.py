@@ -9,7 +9,11 @@ class TestCatalog(TestCase):
 
     def test_get_items(self):
         response = self.__client.get("/catalog/")
-        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
         self.assertEqual(
             response.content.decode(),
             "<body>Список элементов</body>",
@@ -18,7 +22,11 @@ class TestCatalog(TestCase):
 
     def test_success_get_single_item(self):
         response = self.__client.get("/catalog/1/")
-        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
         self.assertEqual(
             response.content.decode(),
             "<body>Подробно элемент</body>",
@@ -28,7 +36,17 @@ class TestCatalog(TestCase):
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")
         self.assertEqual(
-            response.status_code, HTTPStatus.NOT_FOUND, "Status code is not 404"
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
+        )
+
+    def test_with_leading_null(self):
+        response = self.__client.get("/catalog/re/001")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
         )
 
 
@@ -38,7 +56,11 @@ class TestRegularEndpoint(TestCase):
 
     def test_correct_number(self):
         response = self.__client.get("/catalog/re/1/")
-        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
         self.assertEqual(
             response.content.decode(),
             "<body>1</body>",
@@ -48,13 +70,25 @@ class TestRegularEndpoint(TestCase):
     def test_incorrect_number(self):
         response = self.__client.get("/catalog/re/asd/")
         self.assertEqual(
-            response.status_code, HTTPStatus.NOT_FOUND, "Status code is not 404"
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
         )
 
     def test_empty_param(self):
         response = self.__client.get("/catalog/re/")
         self.assertEqual(
-            response.status_code, HTTPStatus.NOT_FOUND, "Status code is not 404"
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
+        )
+
+    def test_with_leading_null(self):
+        response = self.__client.get("/catalog/re/001")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
         )
 
 
@@ -64,7 +98,11 @@ class TestConverterEndpoint(TestCase):
 
     def test_correct_number(self):
         response = self.__client.get("/catalog/converter/1/")
-        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
         self.assertEqual(
             response.content.decode(),
             "<body>1</body>",
@@ -74,11 +112,15 @@ class TestConverterEndpoint(TestCase):
     def test_incorrect_number(self):
         response = self.__client.get("/catalog/converter/asd/")
         self.assertEqual(
-            response.status_code, HTTPStatus.NOT_FOUND, "Status code is not 404"
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
         )
 
     def test_empty_param(self):
         response = self.__client.get("/catalog/converter/")
         self.assertEqual(
-            response.status_code, HTTPStatus.NOT_FOUND, "Status code is not 404"
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
         )

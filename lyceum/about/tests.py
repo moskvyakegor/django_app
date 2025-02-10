@@ -9,7 +9,11 @@ class TestAbout(TestCase):
 
     def test_correct_request(self):
         response = self.__client.get("/about/")
-        self.assertEqual(response.status_code, HTTPStatus.OK, "Status code is not 200")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
         self.assertEqual(
             response.content.decode(),
             "<body>О проекте</body>",
