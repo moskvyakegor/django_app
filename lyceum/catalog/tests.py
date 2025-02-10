@@ -46,7 +46,7 @@ class TestRegularEndpoint(TestCase):
         self.assertEqual(
             response.content.decode(),
             "<body>1</body>",
-            "Returned number is not correct"
+            "Returned number is not correct",
         )
 
     def test_incorrect_number(self):
