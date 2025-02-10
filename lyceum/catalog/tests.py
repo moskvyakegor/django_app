@@ -93,16 +93,16 @@ class TestRegularEndpoint(TestCase):
         response = self.__client.get("/catalog/re/001/")
         self.assertEqual(
             first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
         )
 
     def test_with_one_leading_null(self):
         response = self.__client.get("/catalog/re/01/")
         self.assertEqual(
             first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
         )
 
     def test_with_only_null(self):
@@ -141,6 +141,30 @@ class TestConverterEndpoint(TestCase):
 
     def test_empty_param(self):
         response = self.__client.get("/catalog/converter/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.NOT_FOUND,
+            msg="Status code is not 404",
+        )
+
+    def test_with_two_leading_nulls(self):
+        response = self.__client.get("/catalog/converter/001/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
+
+    def test_with_one_leading_null(self):
+        response = self.__client.get("/catalog/converter/01/")
+        self.assertEqual(
+            first=response.status_code,
+            second=HTTPStatus.OK,
+            msg="Status code is not 200",
+        )
+
+    def test_with_only_null(self):
+        response = self.__client.get("/catalog/converter/0/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.NOT_FOUND,
