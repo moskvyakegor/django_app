@@ -12,6 +12,15 @@ system_debug = getenv("DJANGO_DEBUG", "true").lower() in (
     "y",
 )
 system_allowed_hosts = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
+system_allow_reverse = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
+    "true",
+    "",
+    "True",
+    "yes",
+    "YES",
+    "1",
+    "y",
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -35,6 +44,21 @@ ALLOWED_HOSTS = (
     getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
     if not system_allowed_hosts
     else system_allowed_hosts
+)
+
+ALLOW_REVERSE = (
+    getenv("DJANGO_ALLOW_REVERSE", "true").lower()
+    in (
+        "true",
+        "",
+        "True",
+        "yes",
+        "YES",
+        "1",
+        "y",
+    )
+    if not system_allow_reverse
+    else system_allow_reverse
 )
 
 INTERNAL_IPS = [
@@ -71,6 +95,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "lyceum.middlewares.ReverseMiddlware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
@@ -110,14 +135,12 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.MinimumLengthValidator"  # noqa
+            "django.contrib.auth" ".password_validation.MinimumLengthValidator"  # noqa
         ),
     },
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.CommonPasswordValidator"  # noqa
+            "django.contrib.auth" ".password_validation.CommonPasswordValidator"  # noqa
         ),
     },
     {
