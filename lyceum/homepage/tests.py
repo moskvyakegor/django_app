@@ -1,6 +1,6 @@
 from http import HTTPStatus
 
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 
 
 class TestHomepage(TestCase):
@@ -37,3 +37,44 @@ class TestCoffee(TestCase):
             "Я чайник",
             "Content in about page is not correct",
         )
+
+
+class TestCoffeeReverse(TestCase):
+    def setUp(self):
+        self.__client = Client()
+
+    def test_enabled_middleware(self):
+        for i in range(1, 99):
+            response = self.__client.get("/coffee/")
+            self.assertEqual(
+                first=response.status_code,
+                second=HTTPStatus.IM_A_TEAPOT,
+                msg="Status code is not 418",
+            )
+            if i % 10 == 0:
+                self.assertEqual(
+                    first=response.content.decode(),
+                    second="Я кинйач",
+                    msg="Content on 10th request is not reversed",
+                )
+            else:
+                self.assertEqual(
+                    response.content.decode(),
+                    "Я чайник",
+                    "Content on non-10th request maybe reversed",
+                )
+
+    @override_settings(ALLOW_REVERSE=False)
+    def test_disabled_middleware(self):
+        for i in range(1, 99):
+            response = self.__client.get("/coffee/")
+            self.assertEqual(
+                first=response.status_code,
+                second=HTTPStatus.IM_A_TEAPOT,
+                msg="Status code is not 418",
+            )
+            self.assertEqual(
+                first=response.content.decode(),
+                second="Я чайник",
+                msg="Content on non-10th request maybe reversed",
+            )
