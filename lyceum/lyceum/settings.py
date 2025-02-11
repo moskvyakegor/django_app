@@ -96,7 +96,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # custom middleware
-    "lyceum.middleware.ReverseMiddleware",
+    "lyceum.middleware.ReverseMiddlware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
