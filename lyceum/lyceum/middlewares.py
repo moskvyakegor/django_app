@@ -4,7 +4,7 @@ from django.conf import settings
 class ReverseMiddlware:
     def __init__(self, get_response):
         self.get_response = get_response
-        self.cnt = 1
+        self.cnt = 0
 
     def __call__(self, request):
         response = self.get_response(request)
@@ -17,10 +17,10 @@ class ReverseMiddlware:
         self.cnt += 1
         if self.cnt % 10 == 0:
             original_content = response.content.decode().split()
-            reversed_resp = ""
+            reversed_resp = []
             for word in original_content:
-                reversed_resp += word[::-1] + " "
+                reversed_resp.append(word[::-1])
 
-            response.content = reversed_resp.encode()
+            response.content = " ".join(reversed_resp)
 
         return response
