@@ -96,7 +96,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # custom middleware
-    "lyceum.middleware.ReverseMiddlware",
+    "lyceum.middleware.ReverseMiddleware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
@@ -160,6 +160,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # other settings
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
 
 # django toolbar setup

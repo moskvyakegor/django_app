@@ -1,7 +1,7 @@
 from django.conf import settings
 
 
-class ReverseMiddlware:
+class ReverseMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
         self.cnt = 0
@@ -14,8 +14,9 @@ class ReverseMiddlware:
         if "coffee" not in request.path:
             return response
 
-        self.cnt += 1
-        if self.cnt % 10 == 0:
+        cnt = request.session.get("cnt", 0) + 1
+        request.session["cnt"] = cnt
+        if request.session["cnt"] % 10 == 0:
             original_content = response.content.decode().split()
             reversed_resp = []
             for word in original_content:
