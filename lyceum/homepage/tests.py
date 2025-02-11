@@ -1,3 +1,4 @@
+import threading
 from http import HTTPStatus
 
 from django.test import Client, override_settings, TestCase  # noqa: I101
@@ -43,9 +44,16 @@ class TestCoffeeReverse(TestCase):
     def setUp(self):
         self.__client = Client()
 
+    def run_test_in_thread(self, test_method):
+        for i in range(1, 10):
+            thread = threading.Thread(target=test_method)
+            thread.start()
+        thread.join()
+
     def test_default_state_middleware(self):
+        client = Client()
         for i in range(1, 99):
-            response = self.__client.get("/coffee/")
+            response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
@@ -63,6 +71,9 @@ class TestCoffeeReverse(TestCase):
                     "Я чайник",
                     "Content on non-10th request maybe reversed",
                 )
+
+    def test_default_state_middleware_multithreaded(self):
+        self.run_test_in_thread(self.test_default_state_middleware)
 
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
