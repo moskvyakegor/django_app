@@ -1,6 +1,6 @@
 from http import HTTPStatus
 
-from django.test import Client, override_settings, TestCase
+from django.test import Client, TestCase, override_settings
 
 
 class TestHomepage(TestCase):
