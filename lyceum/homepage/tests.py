@@ -1,7 +1,8 @@
-import threading
 from http import HTTPStatus
+from threading import Thread
 
-from django.test import Client, override_settings, TestCase  # noqa: I101
+from django.test import Client, TestCase
+from django.test import override_settings
 
 
 class TestHomepage(TestCase):
@@ -46,7 +47,7 @@ class TestCoffeeReverse(TestCase):
 
     def run_test_in_thread(self, test_method):
         for i in range(1, 10):
-            thread = threading.Thread(target=test_method)
+            thread = Thread(target=test_method)
             thread.start()
         thread.join()
 
