@@ -46,18 +46,18 @@ class TestCoffeeReverse(TestCase):
 
     def test_default_state_middleware(self):
         client = Client()
-        for i in range(2, 101):
+        for i in range(1, 101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
                 msg="Status code is not 418",
             )
-            if i % 10 == 0:
+            if (i + 1) % 10 == 0:
                 self.assertEqual(
                     first=response.content.decode(),
                     second="Я кинйач",
-                    msg="Content on 10th request is not reversed",
+                    msg=f"Content on 10th request is not reversed: {i}",
                 )
             else:
                 self.assertEqual(
@@ -68,8 +68,9 @@ class TestCoffeeReverse(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_disabled_middleware(self):
-        for i in range(2, 101):
-            response = self.__client.get("/coffee/")
+        client = Client()
+        for i in range(1, 101):
+            response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
@@ -83,18 +84,19 @@ class TestCoffeeReverse(TestCase):
 
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
-        for i in range(2, 101):
-            response = self.__client.get("/coffee/")
+        client = Client()
+        for i in range(1, 101):
+            response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
                 msg="Status code is not 418",
             )
-            if i % 10 == 0:
+            if (i + 1) % 10 == 0:
                 self.assertEqual(
                     first=response.content.decode(),
                     second="Я кинйач",
-                    msg="Content on 10th request is not reversed",
+                    msg=f"Content on 10th request is not reversed: {i}",
                 )
             else:
                 self.assertEqual(

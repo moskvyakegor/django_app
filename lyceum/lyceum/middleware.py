@@ -15,8 +15,8 @@ class ReverseMiddleware:
         if "coffee" not in request.path:
             return response
 
-        ReverseMiddleware.COUNT += 1
-        if ReverseMiddleware.COUNT % 10 == 0:
+        ReverseMiddleware.COUNT = (ReverseMiddleware.COUNT + 1) % 10
+        if ReverseMiddleware.COUNT == 0:
             original_content = response.content.decode().split()
             reversed_resp = []
             for word in original_content:
