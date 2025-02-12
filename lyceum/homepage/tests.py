@@ -46,7 +46,7 @@ class TestCoffeeReverse(TestCase):
 
     def test_default_state_middleware(self):
         client = Client()
-        for i in range(1, 99):
+        for i in range(2, 101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
@@ -63,12 +63,27 @@ class TestCoffeeReverse(TestCase):
                 self.assertEqual(
                     response.content.decode(),
                     "Я чайник",
-                    "Content on non-10th request maybe reversed",
+                    f"Content on non-10th request maybe reversed: {i}",
                 )
+
+    @override_settings(ALLOW_REVERSE=False)
+    def test_disabled_middleware(self):
+        for i in range(2, 101):
+            response = self.__client.get("/coffee/")
+            self.assertEqual(
+                first=response.status_code,
+                second=HTTPStatus.IM_A_TEAPOT,
+                msg="Status code is not 418",
+            )
+            self.assertEqual(
+                first=response.content.decode(),
+                second="Я чайник",
+                msg=f"Content on non-10th request maybe reversed: {i}",
+            )
 
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
-        for i in range(1, 99):
+        for i in range(2, 101):
             response = self.__client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
@@ -85,20 +100,5 @@ class TestCoffeeReverse(TestCase):
                 self.assertEqual(
                     response.content.decode(),
                     "Я чайник",
-                    "Content on non-10th request maybe reversed",
+                    f"Content on non-10th request maybe reversed: {i}",
                 )
-
-    @override_settings(ALLOW_REVERSE=False)
-    def test_disabled_middleware(self):
-        for i in range(1, 99):
-            response = self.__client.get("/coffee/")
-            self.assertEqual(
-                first=response.status_code,
-                second=HTTPStatus.IM_A_TEAPOT,
-                msg="Status code is not 418",
-            )
-            self.assertEqual(
-                first=response.content.decode(),
-                second="Я чайник",
-                msg="Content on non-10th request maybe reversed",
-            )
