@@ -1,5 +1,4 @@
 from http import HTTPStatus
-from threading import Thread
 
 from django.test import Client, TestCase
 from django.test import override_settings
