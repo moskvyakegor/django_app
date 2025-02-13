@@ -89,7 +89,6 @@ DATABASES = {
 }
 
 
-# fmt: off
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
@@ -99,14 +98,14 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.MinimumLengthValidator"
+            "django.contrib"
+            ".auth.password_validation.MinimumLengthValidator"
         ),
     },
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.CommonPasswordValidator"
+            "django.contrib"
+            ".auth.password_validation.CommonPasswordValidator"
         ),
     },
     {
@@ -116,7 +115,6 @@ AUTH_PASSWORD_VALIDATORS = [
         ),
     },
 ]
-# fmt: on
 
 
 # other settings
