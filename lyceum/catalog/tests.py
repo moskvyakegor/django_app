@@ -16,7 +16,7 @@ class TestCatalog(TestCase):
         )
         self.assertEqual(
             response.content.decode(),
-            "<body>Список элементов</body>",
+            "Список элементов",
             "Text is incorrect",
         )
 
@@ -29,7 +29,7 @@ class TestCatalog(TestCase):
         )
         self.assertEqual(
             response.content.decode(),
-            "<body>Подробно элемент</body>",
+            "Подробно элемент",
             "Text is incorrect",
         )
 
@@ -56,7 +56,7 @@ class TestRegularEndpoint(TestCase):
         )
         self.assertEqual(
             response.content.decode(),
-            "<body>1</body>",
+            "1",
             "Returned number is not correct",
         )
 
@@ -69,7 +69,7 @@ class TestRegularEndpoint(TestCase):
         )
         self.assertEqual(
             response.content.decode(),
-            "<body>100</body>",
+            "100",
             "Returned number is not correct",
         )
 
@@ -127,7 +127,7 @@ class TestConverterEndpoint(TestCase):
         )
         self.assertEqual(
             response.content.decode(),
-            "<body>1</body>",
+            "1",
             "Returned number is not correct",
         )
 

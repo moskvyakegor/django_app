@@ -2,12 +2,12 @@ from django.http import HttpResponse
 
 
 def item_list(request):
-    return HttpResponse("<body>Список элементов</body>")
+    return HttpResponse("Список элементов")
 
 
 def item_detail(request, pk: int):
-    return HttpResponse("<body>Подробно элемент</body>")
+    return HttpResponse("Подробно элемент")
 
 
 def re_number(request, number):
-    return HttpResponse(f"<body>{number}</body>")
+    return HttpResponse(f"{number}")

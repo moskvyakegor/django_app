@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 
 
@@ -12,14 +14,13 @@ class ReverseMiddleware:
         if not settings.ALLOW_REVERSE:
             return response
 
-        if "coffee" not in request.path:
-            return response
-
         ReverseMiddleware.COUNT = (ReverseMiddleware.COUNT + 1) % 10
         if ReverseMiddleware.COUNT == 0:
             original_content = response.content.decode().split()
             reversed_resp = []
             for word in original_content:
+                if not re.search(r"[а-яА-Я]", word):
+                    reversed_resp.append(word)
                 reversed_resp.append(word[::-1])
 
             response.content = " ".join(reversed_resp)
