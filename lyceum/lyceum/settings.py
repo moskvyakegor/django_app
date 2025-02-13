@@ -125,15 +125,9 @@ SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
 # django toolbar setup
 if DEBUG:
-    try:
-        import debug_toolbar
-
-        debug_toolbar.APP_NAME
-        INSTALLED_APPS += [
-            "debug_toolbar",
-        ]
-        MIDDLEWARE += [
-            "debug_toolbar.middleware.DebugToolbarMiddleware",
-        ]
-    except ModuleNotFoundError:
-        ...
+    INSTALLED_APPS += [
+        "debug_toolbar",
+    ]
+    MIDDLEWARE += [
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+    ]
