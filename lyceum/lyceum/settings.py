@@ -3,16 +3,17 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# load system env variables
-system_secret_key = getenv("DJANGO_SECRET_KEY")
-system_debug = getenv("DJANGO_DEBUG", "true").lower() in (
-    "true",
-    "1",
-    "yes",
-    "y",
-)
-system_allowed_hosts = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
-system_allow_reverse = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+load_dotenv(override=False)
+
+# common settings
+SECRET_KEY = getenv("DJANGO_SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
+DEBUG = getenv("DJANGO_DEBUG", "true").lower() in ("true", "1", "yes", "y")
+ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
+
+ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
     "true",
     "",
     "True",
@@ -20,45 +21,6 @@ system_allow_reverse = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
     "YES",
     "1",
     "y",
-)
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-load_dotenv()
-
-# common settings
-SECRET_KEY = (
-    getenv("DJANGO_SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
-    if not system_secret_key
-    else system_secret_key
-)
-
-DEBUG = (
-    getenv("DJANGO_DEBUG", "true").lower() in ("true", "1", "yes", "y")
-    if not system_debug
-    else system_debug
-)
-
-ALLOWED_HOSTS = (
-    getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
-    if not system_allowed_hosts
-    else system_allowed_hosts
-)
-
-ALLOW_REVERSE = (
-    getenv("DJANGO_ALLOW_REVERSE", "true").lower()
-    in (
-        "true",
-        "",
-        "True",
-        "yes",
-        "YES",
-        "1",
-        "y",
-    )
-    if not system_allow_reverse
-    else system_allow_reverse
 )
 
 INTERNAL_IPS = [
