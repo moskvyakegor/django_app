@@ -17,7 +17,7 @@ load_dotenv(override=False)
 
 # common settings
 SECRET_KEY = getenv("DJANGO_SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
-DEBUG = getenv("DJANGO_DEBUG", "true").lower() in ("true", "1", "yes", "y")
+DEBUG = getenv("DJANGO_DEBUG", "false").lower() in ("true", "1", "yes", "y")
 ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
 ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
