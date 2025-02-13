@@ -57,6 +57,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # custom middlewares
+    "lyceum.middleware.ReverseMiddleware"
 ]
 
 ROOT_URLCONF = "lyceum.urls"
