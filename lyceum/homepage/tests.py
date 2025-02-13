@@ -3,6 +3,8 @@ from http import HTTPStatus
 from django.test import Client, TestCase
 from django.test import override_settings
 
+from lyceum.middleware import ReverseMiddleware
+
 
 class TestHomepage(TestCase):
     def setUp(self):
@@ -43,10 +45,11 @@ class TestCoffee(TestCase):
 class TestCoffeeReverse(TestCase):
     def setUp(self):
         self.__client = Client()
+        ReverseMiddleware.COUNT = 0
 
     def test_default_state_middleware(self):
         client = Client()
-        for i in range(9, 101):
+        for i in range(101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
@@ -85,7 +88,7 @@ class TestCoffeeReverse(TestCase):
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
         client = Client()
-        for i in range(1, 101):
+        for i in range(101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
