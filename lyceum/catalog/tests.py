@@ -42,7 +42,6 @@ class TestCatalog(TestCase):
         )
 
 
-# я очень хочу избежать дублирования кода, но мои попытки оказались тщетными :(
 class TestRegularEndpoint(TestCase):
     def setUp(self):
         self.__client = Client()
