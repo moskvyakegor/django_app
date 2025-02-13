@@ -46,7 +46,7 @@ class TestCoffeeReverse(TestCase):
 
     def test_default_state_middleware(self):
         client = Client()
-        for i in range(8, 101):
+        for i in range(9, 101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,

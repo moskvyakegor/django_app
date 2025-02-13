@@ -2,6 +2,8 @@ from http import HTTPStatus
 
 from django.test import Client, TestCase
 
+from parameterized import parameterized
+
 
 class TestCatalog(TestCase):
     def setUp(self):
@@ -46,66 +48,43 @@ class TestRegularEndpoint(TestCase):
     def setUp(self):
         self.__client = Client()
 
-    def test_correct_number(self):
-        response = self.__client.get("/catalog/re/1/")
+    @parameterized.expand(
+        [
+            ("1"),
+            ("100"),
+            ("001"),
+            ("01"),
+        ]
+    )
+    def test_correct_number(self, number):
+        response = self.__client.get(f"/catalog/re/{number}/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>1</body>",
-            "Returned number is not correct",
-        )
+        if number.startswith("1"):
+            self.assertEqual(
+                response.content.decode(),
+                f"<body>{number}</body>",
+                "Returned number is not correct",
+            )
+        else:
+            self.assertEqual(
+                response.content.decode(),
+                "<body>1</body>",
+                "Returned number is not correct",
+            )
 
-    def test_correct_number_with_many_chars(self):
-        response = self.__client.get("/catalog/re/100/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>100</body>",
-            "Returned number is not correct",
-        )
-
-    def test_incorrect_number(self):
-        response = self.__client.get("/catalog/re/asd/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
-
-    def test_empty_param(self):
-        response = self.__client.get("/catalog/re/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
-
-    def test_with_two_leading_nulls(self):
-        response = self.__client.get("/catalog/re/001/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-
-    def test_with_one_leading_null(self):
-        response = self.__client.get("/catalog/re/01/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-
-    def test_with_only_null(self):
-        response = self.__client.get("/catalog/re/0/")
+    @parameterized.expand(
+        [
+            ("asd"),
+            (""),
+            ("0"),
+        ]
+    )
+    def test_incorrect_number(self, number):
+        response = self.__client.get(f"/catalog/re/{number}/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.NOT_FOUND,
@@ -117,53 +96,43 @@ class TestConverterEndpoint(TestCase):
     def setUp(self):
         self.__client = Client()
 
-    def test_correct_number(self):
-        response = self.__client.get("/catalog/converter/1/")
+    @parameterized.expand(
+        [
+            ("1"),
+            ("100"),
+            ("001"),
+            ("01"),
+        ]
+    )
+    def test_correct_number(self, number):
+        response = self.__client.get(f"/catalog/converter/{number}/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>1</body>",
-            "Returned number is not correct",
-        )
+        if number.startswith("1"):
+            self.assertEqual(
+                response.content.decode(),
+                f"<body>{number}</body>",
+                "Returned number is not correct",
+            )
+        else:
+            self.assertEqual(
+                response.content.decode(),
+                "<body>1</body>",
+                "Returned number is not correct",
+            )
 
-    def test_incorrect_number(self):
-        response = self.__client.get("/catalog/converter/asd/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
-
-    def test_empty_param(self):
-        response = self.__client.get("/catalog/converter/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
-
-    def test_with_two_leading_nulls(self):
-        response = self.__client.get("/catalog/converter/001/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-
-    def test_with_one_leading_null(self):
-        response = self.__client.get("/catalog/converter/01/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-
-    def test_with_only_null(self):
-        response = self.__client.get("/catalog/converter/0/")
+    @parameterized.expand(
+        [
+            ("asd"),
+            (""),
+            ("0"),
+        ]
+    )
+    def test_incorrect_number(self, number):
+        response = self.__client.get(f"/catalog/converter/{number}/")
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.NOT_FOUND,

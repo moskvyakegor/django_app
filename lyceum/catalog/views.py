@@ -10,4 +10,4 @@ def item_detail(request, pk: int):
 
 
 def re_number(request, number):
-    return HttpResponse(f"<body>{number}</body>")
+    return HttpResponse(f"<body>{int(number)}</body>")
