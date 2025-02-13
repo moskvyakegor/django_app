@@ -1,6 +1,13 @@
 from os import getenv
 from pathlib import Path
 
+from django.contrib.auth.password_validation import (
+    CommonPasswordValidator,
+    MinimumLengthValidator,
+    NumericPasswordValidator,
+    UserAttributeSimilarityValidator,
+)
+
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -58,7 +65,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # custom middlewares
-    "lyceum.middleware.ReverseMiddleware"
+    "lyceum.middleware.ReverseMiddleware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
@@ -91,28 +98,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": (
-            "django.contrib.auth"
-            ".password_validation.UserAttributeSimilarityValidator"
-        ),
+        "NAME": UserAttributeSimilarityValidator,
     },
     {
-        "NAME": (
-            "django.contrib"
-            ".auth.password_validation.MinimumLengthValidator"
-        ),
+        "NAME": MinimumLengthValidator,
     },
     {
-        "NAME": (
-            "django.contrib"
-            ".auth.password_validation.CommonPasswordValidator"
-        ),
+        "NAME": CommonPasswordValidator,
     },
     {
-        "NAME": (
-            "django.contrib.auth"
-            ".password_validation.NumericPasswordValidator"
-        ),
+        "NAME": NumericPasswordValidator,
     },
 ]
 
