@@ -23,9 +23,7 @@ ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
 ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
     "true",
     "",
-    "True",
     "yes",
-    "YES",
     "1",
     "y",
 )
