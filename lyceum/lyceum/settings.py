@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     # my applications
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",
+    "core.apps.CoreConfig",
     "homepage.apps.HomepageConfig",
 ]
 
