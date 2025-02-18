@@ -17,11 +17,6 @@ from django.db.models import (
 from .validators import validate_brilliant_words
 
 
-def validate_perfect_word(value):
-    words = value.lower().split()
-    return "превосходно" in words and "роскошно" in words
-
-
 class Item(Core):
     text = TextField(
         verbose_name="Текст",
@@ -64,6 +59,10 @@ class Tag(Core):
         verbose_name="Слаг",
         validators=[validate_slug],
         unique=True,
+        help_text=(
+            "Слаг может состоять только из букв "
+            "латиницы, цифр и символов - и _"
+        ),
     )
 
     class Meta:
@@ -72,11 +71,20 @@ class Tag(Core):
 
 
 class Category(Core):
-    slug = CharField(max_length=200, unique=True, validators=[validate_slug])
+    slug = CharField(
+        max_length=200,
+        unique=True,
+        validators=[validate_slug],
+        help_text=(
+            "Слаг может состоять только из букв "
+            "латиницы, цифр и символов - и _"
+        ),
+    )
     weight = IntegerField(
         verbose_name="Вес",
         default=100,
         validators=[MinValueValidator(1), MaxValueValidator(32767)],
+        help_text="Вес должен входить в диапозон от 0 до 32767",
     )
 
     class Meta:
