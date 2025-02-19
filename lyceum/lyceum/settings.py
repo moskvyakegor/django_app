@@ -35,6 +35,10 @@ USE_I18N = True
 USE_TZ = True
 
 
+FIXTURES_DIRS = [
+    "lyceum.fixtures",
+]
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
