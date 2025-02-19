@@ -5,7 +5,7 @@ def have_word_validate(word: str, value: str) -> bool:
     value = "".join(
         letter for letter in value if letter.isalnum() or letter == " "
     )
-    if word.lower() not in value.split():
+    if word not in value.split():
         return False
     return True
 
