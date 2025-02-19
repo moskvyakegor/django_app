@@ -1,3 +1,5 @@
+from catalog.validators import validate_brilliant_words
+
 from core.models import Core
 
 from django.core.validators import (
@@ -14,12 +16,10 @@ from django.db.models import (
     TextField,
 )
 
-from .validators import validate_brilliant_words
-
 
 class Item(Core):
     text = TextField(
-        verbose_name="Текст",
+        verbose_name="текст",
         validators=[validate_brilliant_words],
         help_text=(
             "Описание должно содержать в себе слова "
@@ -29,7 +29,7 @@ class Item(Core):
     category = ForeignKey(
         "Category",
         on_delete=CASCADE,
-        verbose_name="Категория",
+        verbose_name="категория",
         help_text=(
             "Выберите категорию из выпадающего списка, или "
             'создайте новую при нажатии на "плюсик" справа'
@@ -38,7 +38,7 @@ class Item(Core):
     tags = ManyToManyField(
         "Tag",
         "tags",
-        verbose_name="Теги",
+        verbose_name="теги",
         help_text=(
             "Выберите тег из списка, или создайте новый "
             'при нажатии на "плюсик" справа'
@@ -49,14 +49,15 @@ class Item(Core):
         return self.name[:15]
 
     class Meta:
-        verbose_name = "Товар"
-        verbose_name_plural = "Товары"
+        verbose_name = "товар"
+        verbose_name_plural = "товары"
+        db_table = "catalog_item"
 
 
 class Tag(Core):
     slug = CharField(
         max_length=200,
-        verbose_name="Слаг",
+        verbose_name="слаг",
         validators=[validate_slug],
         unique=True,
         help_text=(
@@ -69,8 +70,9 @@ class Tag(Core):
         return self.name[:15]
 
     class Meta:
-        verbose_name = "Тег"
-        verbose_name_plural = "Теги"
+        verbose_name = "тег"
+        verbose_name_plural = "теги"
+        db_table = "catalog_tag"
 
 
 class Category(Core):
@@ -84,7 +86,7 @@ class Category(Core):
         ),
     )
     weight = IntegerField(
-        verbose_name="Вес",
+        verbose_name="вес",
         default=100,
         validators=[MinValueValidator(1), MaxValueValidator(32767)],
         help_text="Вес должен входить в диапозон от 0 до 32767",
@@ -94,5 +96,6 @@ class Category(Core):
         return self.name[:15]
 
     class Meta:
-        verbose_name = "Категория"
-        verbose_name_plural = "Категории"
+        verbose_name = "категория"
+        verbose_name_plural = "категории"
+        db_table = "catalog_category"

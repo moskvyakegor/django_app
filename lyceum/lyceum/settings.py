@@ -58,7 +58,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # custom middlewares
-    # "lyceum.middleware.ReverseMiddleware",
+    "lyceum.middleware.ReverseMiddleware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
@@ -85,7 +85,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
-    }
+    },
 }
 
 

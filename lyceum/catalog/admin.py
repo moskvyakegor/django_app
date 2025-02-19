@@ -1,23 +1,23 @@
-from django.contrib import admin
+from catalog.models import Category, Item, Tag
 
-from .models import Category, Item, Tag
+from django.contrib import admin
 
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ("name", "is_published")
-    list_editable = ["is_published"]
-    list_display_links = ["name"]
-    filter_horizontal = ["tags"]
+    list_display = (Item.name.field.name, Item.is_published.field.name)
+    list_editable = [Item.is_published.field.name]
+    list_display_links = [Item.name.field.name]
+    filter_horizontal = [Item.tags.field.name]
 
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ["name"]
-    list_display_links = ["name"]
+    list_display = [Category.name.field.name]
+    list_display_links = [Category.name.field.name]
 
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
-    list_display = ["name"]
-    list_display_links = ["name"]
+    list_display = [Tag.name.field.name]
+    list_display_links = [Tag.name.field.name]
