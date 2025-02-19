@@ -161,6 +161,11 @@ class TestCatalogModel(TestCase):
             ("hcturetnlvlyn",),
             ("превосходнооооо",),
             ("РоСкОшНо",),
+            ("роскооошно",),
+            ("роскошный",),
+            (" ",),
+            ("ро с кошный",),
+            (""),
         ],
     )
     def test_invalid_text(self, text):
