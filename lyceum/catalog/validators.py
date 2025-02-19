@@ -1,13 +1,17 @@
+import re
 from django.core.exceptions import ValidationError
 
 
 def have_word_validate(word: str, value: str) -> bool:
-    value = "".join(
-        letter for letter in value if letter.isalnum() or letter == " "
-    )
-    if word not in value.split():
-        return False
-    return True
+    tokens = re.split(r"[^а-яёА-ЯЁ]+", value.lower())
+    tokens = [token for token in tokens if token]
+
+    if not any(token in ("превосходно", "роскошно") for token in tokens):
+        raise ValidationError(
+            'Поле должно содержать слово "превосходно" или "роскошно"'
+        )
+
+    return value
 
 
 def validate_brilliant_words(value: str):
