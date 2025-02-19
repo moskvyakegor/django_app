@@ -3,15 +3,12 @@ import re
 from django.core.exceptions import ValidationError
 
 
-def have_word_validate(word: str, value: str) -> bool:
-    tokens = re.split(r"[^а-яёА-ЯЁ]+", value.lower())
-    tokens = [token for token in tokens if token]
-
-    if not any(token in ("превосходно", "роскошно") for token in tokens):
+def have_word_validate(word: str, value: str):
+    pattern = r"(?<![а-яёА-ЯЁ])(?:превосходно|роскошно)(?![а-яёА-ЯЁ])"
+    if not re.search(pattern, value, flags=re.IGNORECASE):
         raise ValidationError(
-            'Поле должно содержать слово "превосходно" или "роскошно"',
+            'Поле должно содержать точное слово "превосходно" или "роскошно"',
         )
-
     return value
 
 
