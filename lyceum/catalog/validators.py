@@ -3,9 +3,9 @@ from django.core.exceptions import ValidationError
 
 def have_word_validate(word: str, value: str) -> bool:
     value = "".join(
-        letter for letter in value if letter.isalnum() or letter == " "
+        letter.upper() for letter in value if letter.isalnum() or letter == " "
     )
-    if word not in value.lower().split():
+    if word.upper() not in value.split():
         return False
     return True
 
