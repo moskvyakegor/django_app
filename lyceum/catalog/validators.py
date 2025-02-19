@@ -13,7 +13,7 @@ def validate_brilliant_words(value: str):
 
     if not first and not second:
         raise ValidationError(
-            'Данное поле должно содержать слово "роскошно" или "превосходно"'
+            'Данное поле должно содержать слово "роскошно" или "превосходно"',
         )
 
     return value

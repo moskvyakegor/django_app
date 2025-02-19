@@ -54,7 +54,7 @@ class TestRegularEndpoint(TestCase):
             ("100"),
             ("001"),
             ("01"),
-        ]
+        ],
     )
     def test_correct_number(self, number):
         response = self.__client.get(f"/catalog/re/{number}/")
@@ -81,7 +81,7 @@ class TestRegularEndpoint(TestCase):
             ("asd"),
             (""),
             ("0"),
-        ]
+        ],
     )
     def test_incorrect_number(self, number):
         response = self.__client.get(f"/catalog/re/{number}/")
@@ -102,7 +102,7 @@ class TestConverterEndpoint(TestCase):
             ("100"),
             ("001"),
             ("01"),
-        ]
+        ],
     )
     def test_correct_number(self, number):
         response = self.__client.get(f"/catalog/converter/{number}/")
@@ -129,7 +129,7 @@ class TestConverterEndpoint(TestCase):
             ("asd"),
             (""),
             ("0"),
-        ]
+        ],
     )
     def test_incorrect_number(self, number):
         response = self.__client.get(f"/catalog/converter/{number}/")

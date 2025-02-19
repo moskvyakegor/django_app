@@ -1,3 +1,5 @@
+from catalog.validators import validate_brilliant_words
+
 from core.models import Core
 
 from django.core.validators import (
@@ -13,8 +15,6 @@ from django.db.models import (
     ManyToManyField,
     TextField,
 )
-
-from .validators import validate_brilliant_words
 
 
 class Item(Core):
