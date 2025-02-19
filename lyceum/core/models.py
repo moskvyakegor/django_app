@@ -1,9 +1,20 @@
-from django.db import models
+from django.db.models import BooleanField, CharField, Model
 
 
-class Core(models.Model):
-    name = models.CharField(max_length=150, verbose_name="Название")
-    is_published = models.BooleanField(default=True, verbose_name="Опубликовано")
+class Core(Model):
+    name = CharField(
+        max_length=150,
+        verbose_name="Название",
+        help_text="Название должно быть до 150 символов",
+    )
+    is_published = BooleanField(
+        default=True,
+        verbose_name="Опубликовано",
+        help_text=(
+            "Если данный чекбокс выключен - то "
+            "элемент не будет показан на сайте"
+        ),
+    )
 
     class Meta:
         abstract = True

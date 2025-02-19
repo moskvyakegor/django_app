@@ -1,12 +1,6 @@
 from os import getenv
 from pathlib import Path
 
-from django.contrib.auth.password_validation import (
-    CommonPasswordValidator,
-    MinimumLengthValidator,
-    NumericPasswordValidator,
-    UserAttributeSimilarityValidator,
-)
 
 from dotenv import load_dotenv
 
@@ -35,7 +29,7 @@ INTERNAL_IPS = [
 
 
 # regional settings
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "ru-ru"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
@@ -64,7 +58,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # custom middlewares
-    "lyceum.middleware.ReverseMiddleware",
+    # "lyceum.middleware.ReverseMiddleware",
 ]
 
 ROOT_URLCONF = "lyceum.urls"
@@ -97,16 +91,27 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": UserAttributeSimilarityValidator,
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.UserAttributeSimilarityValidator"
+        ),
     },
     {
-        "NAME": MinimumLengthValidator,
+        "NAME": (
+            "django.contrib" ".auth.password_validation.MinimumLengthValidator"
+        ),
     },
     {
-        "NAME": CommonPasswordValidator,
+        "NAME": (
+            "django.contrib"
+            ".auth.password_validation.CommonPasswordValidator"
+        ),
     },
     {
-        "NAME": NumericPasswordValidator,
+        "NAME": (
+            "django.contrib.auth"
+            ".password_validation.NumericPasswordValidator"
+        ),
     },
 ]
 
