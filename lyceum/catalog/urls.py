@@ -1,7 +1,7 @@
+from django.urls import path, re_path, register_converter
+
 from catalog.converters import NumberConverter
 from catalog.views import item_detail, item_list, re_number
-
-from django.urls import path, re_path, register_converter
 
 register_converter(NumberConverter, "num")
 

@@ -5,5 +5,6 @@ exclude =
     .env
     venv
 
+application-import-names = about,core,catalog,homepage,lyceum
 inline-quotes = "
-import-order-style = pep8
+import-order-style = google

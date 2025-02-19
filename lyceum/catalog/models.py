@@ -1,7 +1,3 @@
-from catalog.validators import validate_brilliant_words
-
-from core.models import Core
-
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -15,6 +11,9 @@ from django.db.models import (
     ManyToManyField,
     TextField,
 )
+
+from catalog.validators import validate_brilliant_words
+from core.models import Core
 
 
 class Item(Core):
