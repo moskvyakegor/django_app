@@ -1,0 +1,137 @@
+[
+{
+  "model": "catalog.item",
+  "pk": 2,
+  "fields": {
+    "name": "╠рърЁю°ъш",
+    "is_published": true,
+    "text": "╨юёъю°эю яЁхъЁрёэю)",
+    "category": 2,
+    "tags": [
+      2,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 3,
+  "fields": {
+    "name": "╧■Ёх°ър",
+    "is_published": false,
+    "text": "╨юёъю°эю)",
+    "category": 3,
+    "tags": [
+      2,
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 4,
+  "fields": {
+    "name": "╩юЄыхЄъш",
+    "is_published": true,
+    "text": "1°43э21уы4Є1э2у°∙Єэь∙7Є Ёюёъю°эю\\",
+    "category": 2,
+    "tags": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 5,
+  "fields": {
+    "name": "╨єўъш",
+    "is_published": true,
+    "text": "╧ЁхъЁрёэю! ╨юёъю°эю!",
+    "category": 3,
+    "tags": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 6,
+  "fields": {
+    "name": "рьюуєё√)",
+    "is_published": true,
+    "text": "ыЎєуы№ър°4у∙56№Єуэ45°ф8ьЄэ548№ф4№ яЁхтюёїюфэю",
+    "category": 2,
+    "tags": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 2,
+  "fields": {
+    "name": "╥ху эюьхЁ юфшэ",
+    "is_published": true,
+    "slug": "tagnomerodin"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 3,
+  "fields": {
+    "name": "╥ху эюьхЁ фтр",
+    "is_published": true,
+    "slug": "tegnomertva"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 4,
+  "fields": {
+    "name": "╥ху эюьхЁ ЄЁш",
+    "is_published": true,
+    "slug": "tagtri"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 5,
+  "fields": {
+    "name": "╥ху эюьхЁ ўхЄ√Ёх",
+    "is_published": true,
+    "slug": "tag4"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 6,
+  "fields": {
+    "name": "╥ху эюьхЁ яя Є№",
+    "is_published": true,
+    "slug": "tag5"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "╩рЄхуюЁш  эюьхЁ юфшэ",
+    "is_published": true,
+    "slug": "catodin",
+    "weight": 100
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "╩рЄхуюЁш  эюьхЁ фтр",
+    "is_published": true,
+    "slug": "cat2",
+    "weight": 100
+  }
+}
+]
