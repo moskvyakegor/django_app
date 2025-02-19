@@ -2,7 +2,10 @@ from django.core.exceptions import ValidationError
 
 
 def have_word_validate(word: str, value: str) -> bool:
-    if word.lower() not in value.lower():
+    value = "".join(
+        letter for letter in value if letter.isalnum() or letter == " "
+    )
+    if word.lower() not in value.lower().split():
         return False
     return True
 
