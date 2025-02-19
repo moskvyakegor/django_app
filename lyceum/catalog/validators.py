@@ -1,4 +1,5 @@
 import re
+
 from django.core.exceptions import ValidationError
 
 
@@ -8,7 +9,7 @@ def have_word_validate(word: str, value: str) -> bool:
 
     if not any(token in ("превосходно", "роскошно") for token in tokens):
         raise ValidationError(
-            'Поле должно содержать слово "превосходно" или "роскошно"'
+            'Поле должно содержать слово "превосходно" или "роскошно"',
         )
 
     return value
