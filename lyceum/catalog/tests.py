@@ -1,5 +1,8 @@
 from http import HTTPStatus
 
+from catalog.models import Category, Item
+
+from django.core.exceptions import ValidationError
 from django.test import Client, TestCase
 
 from parameterized import parameterized
@@ -138,3 +141,78 @@ class TestConverterEndpoint(TestCase):
             second=HTTPStatus.NOT_FOUND,
             msg="Status code is not 404",
         )
+
+
+class TestCatalogModel(TestCase):
+    fixtures = ["data.json"]
+
+    @parameterized.expand(
+        [
+            ("123",),
+            ("пктмгшуктеуроскошноhcnrcyt",),
+            ("превосходноуермтукнтмегткмнтеогтнлмтке",),
+            ("р@скошно",),
+            ("rtvumervuter8tl",),
+        ],
+    )
+    def test_invalid_text(self, text):
+        with self.assertRaises(ValidationError):
+            item = Item.objects.get(pk=2)
+            item.text = text
+            item.full_clean()
+            item.save()
+
+    @parameterized.expand(
+        [
+            ("превосходно!",),
+            ("^^^^роскошно!",),
+            ("роскошно превосходно",),
+            ("!!роскошно :)прекрасно",),
+        ],
+    )
+    def test_correct_text(self, text):
+        item = Item.objects.get(pk=2)
+        item.text = text
+        item.full_clean()
+        item.save()
+
+    @parameterized.expand(
+        [
+            (-1111,),
+            (0,),
+            (100000000,),
+        ],
+    )
+    def test_invalid_category_weight(self, value):
+        with self.assertRaises(ValidationError):
+            category = Category.objects.get(pk=2)
+            category.weight = int(value)
+            category.full_clean()
+            category.save()
+
+    @parameterized.expand(
+        [
+            ("тесрьм!!",),
+            ("тест-...",),
+            ("gnrcyerk!@#$",),
+        ],
+    )
+    def test_invalid_category_slug(self, text):
+        with self.assertRaises(ValidationError):
+            category = Category.objects.get(pk=2)
+            category.slug = text
+            category.full_clean()
+            category.save()
+
+    @parameterized.expand(
+        [
+            ("test",),
+            ("tes-tsrsrf",),
+            ("test1-test3",),
+        ],
+    )
+    def test_invalid_tag_slug(self, text):
+        category = Category.objects.get(pk=2)
+        category.slug = text
+        category.full_clean()
+        category.save()
