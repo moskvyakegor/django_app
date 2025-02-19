@@ -1,0 +1,141 @@
+[
+  {
+    "model": "catalog.item",
+    "pk": 2,
+    "fields": {
+      "name": "Гойдамобиль",
+      "is_published": true,
+      "text": "Роскошно! Прекрасно! ГОООООЛ",
+      "category": 2,
+      "tags": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 3,
+    "fields": {
+      "name": "Автомобиль",
+      "is_published": false,
+      "text": "1232131231 роскошно",
+      "category": 3,
+      "tags": [
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+      "name": "Макароны",
+      "is_published": true,
+      "text": "12312312312 превосходно!",
+      "category": 3,
+      "tags": [
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+      "name": "Т-Бан",
+      "is_published": true,
+      "text": "1312312 роскошно",
+      "category": 2,
+      "tags": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 6,
+    "fields": {
+      "name": "Франция",
+      "is_published": false,
+      "text": "БЕСПЛАТНО! РОСКОШНО!",
+      "category": 2,
+      "tags": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Запрещенка",
+      "is_published": true,
+      "slug": "forbided"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Важное",
+      "is_published": true,
+      "slug": "important"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Django",
+      "is_published": true,
+      "slug": "django"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Роскошный бриллиант",
+      "is_published": true,
+      "slug": "briliant"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 6,
+    "fields": {
+      "name": "ГОООЛ",
+      "is_published": true,
+      "slug": "goida"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Алкоголь",
+      "is_published": true,
+      "slug": "alcohol",
+      "weight": 300
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "name": "Макароны",
+      "is_published": true,
+      "slug": "macarons",
+      "weight": 450
+    }
+  }
+  ]
+  
