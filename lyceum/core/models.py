@@ -6,6 +6,7 @@ class Core(Model):
         max_length=150,
         verbose_name="Название",
         help_text="Название должно быть до 150 символов",
+        unique=True,
     )
     is_published = BooleanField(
         default=True,

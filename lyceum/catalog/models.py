@@ -48,6 +48,7 @@ class Item(Core):
     class Meta:
         verbose_name = "Товар"
         verbose_name_plural = "Товары"
+        db_table = "catalog_item"
 
     def __str__(self):
         return self.name
@@ -68,6 +69,7 @@ class Tag(Core):
     class Meta:
         verbose_name = "Тег"
         verbose_name_plural = "Теги"
+        db_table = "catalog_tag"
 
 
 class Category(Core):
@@ -90,3 +92,4 @@ class Category(Core):
     class Meta:
         verbose_name = "Категория"
         verbose_name_plural = "Категории"
+        db_table = "catalog_category"
