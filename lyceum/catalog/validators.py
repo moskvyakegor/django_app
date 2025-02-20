@@ -4,7 +4,10 @@ from django.core.exceptions import ValidationError
 
 
 def have_word_validate(word: str, value: str):
-    pattern = r"(?<![а-яёА-ЯЁ])(?:превосходно|роскошно)(?![а-яёА-ЯЁ])"
+    pattern = (
+        r"(?<![a-zA-Z0-9а-яА-ЯёЁ_])"
+        r"(?:превосходно|роскошно)(?![a-zA-Z0-9а-яА-ЯёЁ_])"
+    )
     if not re.search(pattern, value, flags=re.IGNORECASE):
         raise ValidationError(
             'Поле должно содержать точное слово "превосходно" или "роскошно"',
