@@ -12,14 +12,14 @@ from django.db.models import (
     TextField,
 )
 
-from catalog.validators import validate_brilliant_words
+from catalog.validators import ValidateMustContain
 from core.models import Core
 
 
 class Item(Core):
     text = TextField(
         verbose_name="текст",
-        validators=[validate_brilliant_words],
+        validators=[ValidateMustContain("превосходно", "роскошно")],
         help_text=(
             "Описание должно содержать в себе слова "
             '"роскошно" или "превосходно"'
