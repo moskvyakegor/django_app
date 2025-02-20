@@ -31,13 +31,13 @@ class Core(Model):
         super().clean()
         self.normalized_name = normalize_name(self.name)
         field = self.__class__.objects.filter(
-            normalized_name=self.normalized_name
+            normalized_name=self.normalized_name,
         )
         if self.pk:
             field = field.exclude(pk=self.pk)
         if field.exists():
             raise ValidationError(
-                {"name": "Элемент с таким названием уже существует"}
+                {"name": "Элемент с таким названием уже существует"},
             )
 
     def save(self, *args, **kwargs):
