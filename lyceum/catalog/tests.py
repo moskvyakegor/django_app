@@ -168,6 +168,8 @@ class TestCatalogModel(TestCase):
             ("превосходный,роскошный",),
             ("роскошное",),
             ("роскош`но",),
+            ("qwerty_превосходно",),
+            ("роскошно_qwerty",),
         ],
     )
     def test_invalid_text(self, text):
