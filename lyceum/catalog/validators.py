@@ -9,21 +9,27 @@ class ValidateMustContain:
     def __init__(self, *args, **kwargs):
         self.words = args
 
-    @staticmethod
-    def have_word_validate(word: str, value: str):
+    def have_word_validate(self, word: str, value: str) -> bool:
         pattern = (
-            r"(?<![a-zA-Z0-9а-яА-ЯёЁ_])"
-            r"(?:превосходно|роскошно)(?![a-zA-Z0-9а-яА-ЯёЁ_])"
+            r"(?<![a-zA-Z0-9а-яА-ЯёЁ_])" rf"{word}(?![a-zA-Z0-9а-яА-ЯёЁ_])"
         )
         if not re.search(pattern, value, flags=re.IGNORECASE):
-            raise ValidationError(
-                'Поле должно содержать точное слово "превосходно" или "роскошно"',
-            )
-        return value
+            return False
+        return True
 
     def __call__(self, value: str):
+        values = set()
         for word in self.words:
-            self.have_word_validate(word, value)
+            result = self.have_word_validate(word, value)
+            values.add(result)
+
+        if values == {False}:
+            raise ValidationError(
+                (
+                    "Поле должно содержать одно из следующих слов: "
+                    + ", ".join(self.words)
+                ),
+            )
 
     def __eq__(self, other):
         return self.words == other.words
