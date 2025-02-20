@@ -28,6 +28,7 @@ class Core(Model):
 
     def save(self, *args, **kwargs):
         self.normalized_name = normalize_name(self.name)
+        self.full_clean()
         return super().save(*args, **kwargs)
 
     class Meta:
