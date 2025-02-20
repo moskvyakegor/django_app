@@ -1,4 +1,5 @@
 from http import HTTPStatus
+from uuid import uuid4
 
 from django.core.exceptions import ValidationError
 from django.test import Client, TestCase
@@ -241,3 +242,26 @@ class TestCatalogModel(TestCase):
         category.slug = text
         category.full_clean()
         category.save()
+
+    @parameterized.expand(
+        [
+            "cocиски",
+            "соcИски",
+            "СоСиСкИ",
+            "сосиски!",
+            "сосисkи",
+            "со сис ки",
+        ],
+    )
+    def test_duplicated_name(self, name):
+        orig_category = Category.objects.get(pk=2)
+        orig_category.name = "сосиски"
+        orig_category.save()
+
+        with self.assertRaises(ValidationError):
+            Category.objects.create(
+                name=name,
+                is_published=True,
+                slug=str(uuid4()),
+                weight=100,
+            )
