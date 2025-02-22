@@ -7,8 +7,8 @@ from django.db.models import (
     ForeignKey,
     IntegerField,
     ManyToManyField,
-    TextField,
     SlugField,
+    TextField,
 )
 
 from catalog.validators import ValidateMustContain
