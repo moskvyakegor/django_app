@@ -267,3 +267,17 @@ class TestCatalogModel(TestCase):
                 slug=str(uuid4()),
                 weight=100,
             )
+
+    @parameterized.expand(["Boва", "Вова", "Вoвa", "вова"])
+    def test_duplicated_name_second(self, name):
+        orig_category = Category.objects.get(pk=3)
+        orig_category.name = "Вова"
+        orig_category.save()
+
+        with self.assertRaises(ValidationError):
+            Category.objects.create(
+                name=name,
+                is_published=True,
+                slug=str(uuid4()),
+                weight=100,
+            )
