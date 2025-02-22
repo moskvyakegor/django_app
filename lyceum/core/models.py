@@ -29,7 +29,7 @@ class Core(Model):
 
     def clean(self):
         super().clean()
-        self.normalized_name = normalize_name(self.name)
+        self.normalized_name = normalize_name(self.name.lower())
         field = self.__class__.objects.filter(
             normalized_name=self.normalized_name,
         )
