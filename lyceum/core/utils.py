@@ -1,14 +1,25 @@
 import re
 
-from django.conf import settings
+
+CHAR_MAP = {
+    "a": "а",
+    "c": "с",
+    "e": "е",
+    "k": "к",
+    "m": "м",
+    "o": "о",
+    "p": "р",
+    "x": "х",
+    "y": "у",
+}
 
 
 def normalize_name(name: str) -> str:
     lower_name = name.lower()
     converted = []
     for ch in lower_name:
-        if ch in settings.CHAR_MAP:
-            converted.append(settings.CHAR_MAP[ch])
+        if ch in CHAR_MAP:
+            converted.append(CHAR_MAP[ch])
         else:
             converted.append(ch)
     converted_str = "".join(converted)

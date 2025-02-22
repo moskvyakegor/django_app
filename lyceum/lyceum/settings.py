@@ -22,18 +22,6 @@ ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
     "y",
 )
 
-CHAR_MAP = {
-    "a": "а",
-    "c": "с",
-    "e": "е",
-    "k": "к",
-    "m": "м",
-    "o": "о",
-    "p": "р",
-    "x": "х",
-    "y": "у",
-}
-
 INTERNAL_IPS = [
     "127.0.0.1",
     "::1",
