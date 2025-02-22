@@ -4,7 +4,7 @@ from django.http import HttpResponse
 
 
 def home(request):
-    return HttpResponse("Главная")
+    return HttpResponse("<body>Главная</body>")
 
 
 def coffee(request):

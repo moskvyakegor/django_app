@@ -18,7 +18,7 @@ class TestHomepage(TestCase):
             msg="Status code is not 200",
         )
         self.assertIn(
-            "Главная",
+            "<body>Главная</body>",
             response.content.decode(),
             "Content in about page is not correct",
         )
