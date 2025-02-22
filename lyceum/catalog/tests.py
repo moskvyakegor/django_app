@@ -2,7 +2,8 @@ from http import HTTPStatus
 from uuid import uuid4
 
 from django.core.exceptions import ValidationError
-from django.test import Client, TestCase, override_settings
+from django.test import Client, TestCase
+from django.test import override_settings
 from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
 from parameterized import parameterized
@@ -111,7 +112,7 @@ class TestConverterEndpoint(TestCase):
     @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
         response = self.__client.get(
-            reverse("converter-number", args=[number])
+            reverse("converter-number", args=[number]),
         )
         self.assertEqual(
             first=response.status_code,
