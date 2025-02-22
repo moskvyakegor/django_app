@@ -3,10 +3,6 @@ stages:
   - test
 
 flake8:
-  only:
-    - master
-    - main
-    - merge_requests
   stage: lint
   image: registry.gitlab.com/pipeline-components/flake8:latest
   script:
@@ -14,10 +10,6 @@ flake8:
     - flake8 --verbose .
 
 black:
-  only:
-    - master
-    - main
-    - merge_requests
   stage: lint
   image: registry.gitlab.com/pipeline-components/black:latest
   script:
