@@ -1,6 +1,7 @@
 from http import HTTPStatus
 
 from django.test import Client, TestCase
+from django.urls import reverse
 
 
 class TestAbout(TestCase):
@@ -8,7 +9,7 @@ class TestAbout(TestCase):
         self.__client = Client()
 
     def test_correct_request(self):
-        response = self.__client.get("/about/")
+        response = self.__client.get(reverse("about"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,

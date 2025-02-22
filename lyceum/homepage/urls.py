@@ -4,6 +4,6 @@ from homepage.views import coffee, home
 
 
 urlpatterns = [
-    path("", home),
-    path("coffee/", coffee),
+    path("", home, name="homepage"),
+    path("coffee/", coffee, name="coffee"),
 ]

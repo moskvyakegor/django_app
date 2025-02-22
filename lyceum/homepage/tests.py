@@ -2,6 +2,7 @@ from http import HTTPStatus
 
 from django.test import Client, TestCase
 from django.test import override_settings
+from django.urls import reverse
 
 from lyceum.middleware import ReverseMiddleware
 
@@ -10,15 +11,16 @@ class TestHomepage(TestCase):
     def setUp(self):
         self.__client = Client()
 
+    @override_settings(ALLOW_REVERSE=False)
     def test_correct_request(self):
-        response = self.__client.get("")
+        response = self.__client.get(reverse("homepage"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
         self.assertIn(
-            "Г",
+            "Главная",
             response.content.decode(),
             "Content in about page is not correct",
         )
@@ -29,7 +31,7 @@ class TestCoffee(TestCase):
         self.__client = Client()
 
     def test_correct_request(self):
-        response = self.__client.get("/coffee/")
+        response = self.__client.get(reverse("coffee"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.IM_A_TEAPOT,
@@ -50,7 +52,7 @@ class TestCoffeeReverse(TestCase):
     def test_default_state_middleware(self):
         client = Client()
         for i in range(101):
-            response = client.get("/coffee/")
+            response = client.get(reverse("coffee"))
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
@@ -73,7 +75,7 @@ class TestCoffeeReverse(TestCase):
     def test_enabled_middleware(self):
         client = Client()
         for i in range(101):
-            response = client.get("/coffee/")
+            response = client.get(reverse("coffee"))
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
@@ -96,7 +98,7 @@ class TestCoffeeReverse(TestCase):
     def test_disabled_middleware(self):
         client = Client()
         for i in range(101):
-            response = client.get("/coffee/")
+            response = client.get(reverse("coffee"))
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,

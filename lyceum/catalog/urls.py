@@ -7,8 +7,8 @@ register_converter(NumberConverter, "num")
 
 
 urlpatterns = [
-    path("", item_list),
-    path("<int:pk>/", item_detail),
-    re_path(r"^re/(?P<number>0*[1-9][0-9]*)/$", re_number),
-    path("converter/<num:number>/", re_number),
+    path("", item_list, name="list-items"),
+    path("<int:pk>/", item_detail, name="item-detail"),
+    re_path(r"^re/(?P<number>0*[1-9][0-9]*)/$", re_number, name="re-number"),
+    path("converter/<num:number>/", re_number, name="converter-number"),
 ]

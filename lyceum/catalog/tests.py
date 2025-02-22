@@ -2,7 +2,9 @@ from http import HTTPStatus
 from uuid import uuid4
 
 from django.core.exceptions import ValidationError
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
+from django.urls import reverse
+from django.urls.exceptions import NoReverseMatch
 from parameterized import parameterized
 
 from catalog.models import Category, Item
@@ -12,8 +14,9 @@ class TestCatalog(TestCase):
     def setUp(self):
         self.__client = Client()
 
+    @override_settings(ALLOW_REVERSE=False)
     def test_get_items(self):
-        response = self.__client.get("/catalog/")
+        response = self.__client.get(reverse("list-items"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -25,8 +28,9 @@ class TestCatalog(TestCase):
             "Text is incorrect",
         )
 
+    @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
-        response = self.__client.get("/catalog/1/")
+        response = self.__client.get(reverse("item-detail", args=[1]))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -59,8 +63,9 @@ class TestRegularEndpoint(TestCase):
             ("01"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
-        response = self.__client.get(f"/catalog/re/{number}/")
+        response = self.__client.get(reverse("re-number", args=[number]))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -87,12 +92,8 @@ class TestRegularEndpoint(TestCase):
         ],
     )
     def test_incorrect_number(self, number):
-        response = self.__client.get(f"/catalog/re/{number}/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
+        with self.assertRaises(NoReverseMatch):
+            self.__client.get(reverse("re-number", args=[number]))
 
 
 class TestConverterEndpoint(TestCase):
@@ -107,8 +108,11 @@ class TestConverterEndpoint(TestCase):
             ("01"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
-        response = self.__client.get(f"/catalog/converter/{number}/")
+        response = self.__client.get(
+            reverse("converter-number", args=[number])
+        )
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -134,13 +138,10 @@ class TestConverterEndpoint(TestCase):
             ("0"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_incorrect_number(self, number):
-        response = self.__client.get(f"/catalog/converter/{number}/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
+        with self.assertRaises(NoReverseMatch):
+            self.__client.get(reverse("converter-number", args=[number]))
 
 
 class TestCatalogModel(TestCase):

@@ -4,5 +4,5 @@ from about.views import description
 
 
 urlpatterns = [
-    path("", description),
+    path("", description, name="about"),
 ]
