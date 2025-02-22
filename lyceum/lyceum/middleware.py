@@ -4,7 +4,7 @@ from django.conf import settings
 
 
 class ReverseMiddleware:
-    COUNT = 0
+    count = 0
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -14,8 +14,8 @@ class ReverseMiddleware:
         if not settings.ALLOW_REVERSE:
             return response
 
-        ReverseMiddleware.COUNT = (ReverseMiddleware.COUNT + 1) % 10
-        if ReverseMiddleware.COUNT == 0:
+        ReverseMiddleware.count = (ReverseMiddleware.count + 1) % 10
+        if ReverseMiddleware.count == 0:
             original_content = response.content.decode().split()
             reversed_resp = []
             for word in original_content:

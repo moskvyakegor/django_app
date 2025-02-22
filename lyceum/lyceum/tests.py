@@ -9,18 +9,18 @@ from lyceum.middleware import ReverseMiddleware
 class TestCoffeeReverse(TestCase):
     def setUp(self):
         self.__client = Client()
-        ReverseMiddleware.COUNT = 0
+        ReverseMiddleware.count = 0
 
     def test_default_state_middleware(self):
         client = Client()
-        for i in range(101):
+        for i in range(1, 101):
             response = client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
                 msg="Status code is not 418",
             )
-            if (i + 1) % 10 == 0:
+            if i % 10 == 0:
                 self.assertEqual(
                     first=response.content.decode(),
                     second="Я кинйач",
