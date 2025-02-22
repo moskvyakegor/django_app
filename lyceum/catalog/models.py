@@ -1,15 +1,14 @@
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
-    validate_slug,
 )
 from django.db.models import (
     CASCADE,
-    CharField,
     ForeignKey,
     IntegerField,
     ManyToManyField,
     TextField,
+    SlugField,
 )
 
 from catalog.validators import ValidateMustContain
@@ -50,15 +49,14 @@ class Item(Core):
 
 
 class Tag(Core):
-    slug = CharField(
-        max_length=200,
-        verbose_name="слаг",
-        validators=[validate_slug],
-        unique=True,
+    slug = SlugField(
         help_text=(
             "Слаг может состоять только из букв "
             "латиницы, цифр и символов - и _"
         ),
+        max_length=200,
+        unique=True,
+        null=False,
     )
 
     class Meta:
@@ -67,14 +65,14 @@ class Tag(Core):
 
 
 class Category(Core):
-    slug = CharField(
-        max_length=200,
-        unique=True,
-        validators=[validate_slug],
+    slug = SlugField(
         help_text=(
             "Слаг может состоять только из букв "
             "латиницы, цифр и символов - и _"
         ),
+        max_length=200,
+        unique=True,
+        null=False,
     )
     weight = IntegerField(
         verbose_name="вес",
