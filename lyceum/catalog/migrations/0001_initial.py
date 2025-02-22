@@ -162,9 +162,6 @@ class Migration(migrations.Migration):
                     "text",
                     models.TextField(
                         help_text='Описание должно содержать в себе слова "роскошно" или "превосходно"',
-                        validators=[
-                            catalog.validators.validate_brilliant_words
-                        ],
                         verbose_name="текст",
                     ),
                 ),

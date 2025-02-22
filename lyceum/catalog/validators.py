@@ -33,6 +33,3 @@ class ValidateMustContain:
 
     def __eq__(self, other):
         return self.words == other.words
-
-
-def validate_brilliant_words(*args, **kwargs): ...
