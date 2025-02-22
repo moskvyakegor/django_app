@@ -47,7 +47,6 @@ class Item(Core):
     class Meta:
         verbose_name = "товар"
         verbose_name_plural = "товары"
-        db_table = "catalog_item"
 
 
 class Tag(Core):
@@ -65,7 +64,6 @@ class Tag(Core):
     class Meta:
         verbose_name = "тег"
         verbose_name_plural = "теги"
-        db_table = "catalog_tag"
 
 
 class Category(Core):
@@ -88,4 +86,3 @@ class Category(Core):
     class Meta:
         verbose_name = "категория"
         verbose_name_plural = "категории"
-        db_table = "catalog_category"
