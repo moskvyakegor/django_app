@@ -44,9 +44,6 @@ class Item(Core):
         ),
     )
 
-    def __str__(self):
-        return self.name[:15]
-
     class Meta:
         verbose_name = "товар"
         verbose_name_plural = "товары"
@@ -64,9 +61,6 @@ class Tag(Core):
             "латиницы, цифр и символов - и _"
         ),
     )
-
-    def __str__(self):
-        return self.name[:15]
 
     class Meta:
         verbose_name = "тег"
@@ -90,9 +84,6 @@ class Category(Core):
         validators=[MinValueValidator(1), MaxValueValidator(32767)],
         help_text="Вес должен входить в диапозон от 0 до 32767",
     )
-
-    def __str__(self):
-        return self.name[:15]
 
     class Meta:
         verbose_name = "категория"

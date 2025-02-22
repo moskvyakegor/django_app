@@ -42,5 +42,8 @@ class Core(Model):
         self.full_clean()
         return super().save(*args, **kwargs)
 
+    def __str__(self):
+        return self.name[:15]
+
     class Meta:
         abstract = True
