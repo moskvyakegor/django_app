@@ -1,0 +1,9 @@
+{% load static %}
+<div class="card row col-4 item-card">
+  <img src="{% static 'favicon/favicon.svg' %}" class="card-img-top" alt="Item image">
+  <div class="card-body">
+    <h5 class="card-title">{{ title }}</h5>
+    <p class="card-text">{{ description }}</p>
+    <a href="{% url 'item-detail' pk%}" class="btn btn-primary">Перейти</a>
+  </div>
+</div>

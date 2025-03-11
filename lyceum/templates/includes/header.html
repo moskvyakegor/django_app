@@ -1,0 +1,27 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+      <a class="navbar-brand" href="/">
+        <img src="{% static 'favicon/favicon.svg' %}" alt="icon" width="40" height="40">
+      </a>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'homepage' %}active disabled{% endif %}" 
+          aria-current="page" href="{% url 'homepage' %}">На главную</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active disabled{% endif %}" 
+          aria-current="page" href="{% url 'about' %}">О проекте</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'list-items' %}active disabled{% endif %}" 
+          aria-current="page" href="{% url 'list-items' %}">Список товаров</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
