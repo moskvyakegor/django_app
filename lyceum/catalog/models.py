@@ -5,13 +5,13 @@ from django.core.validators import (
 from django.db.models import (
     CASCADE,
     ForeignKey,
-    ImageField,
     IntegerField,
     ManyToManyField,
     Model,
     SlugField,
     TextField,
 )
+from sorl.thumbnail import ImageField
 
 from catalog.validators import ValidateMustContain
 from core.models import Core
@@ -51,6 +51,7 @@ class Item(Core):
         verbose_name="Главная картинка",
         null=True,
         blank=True,
+        upload_to="main_images",
     )
     images = ManyToManyField(
         "ItemImage",
@@ -59,7 +60,6 @@ class Item(Core):
             "Выберите картинку из списка, или создайте новую "
             'при нажатии на "плюсик" справа'
         ),
-        null=True,
         blank=True,
     )
 
