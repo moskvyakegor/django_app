@@ -8,6 +8,7 @@ from django.db.models import (
     ImageField,
     IntegerField,
     ManyToManyField,
+    Model,
     SlugField,
     TextField,
 )
@@ -45,6 +46,14 @@ class Item(Core):
     )
     main_image = ImageField(
         verbose_name="Главная картинка",
+    )
+    images = ManyToManyField(
+        "ItemImage",
+        verbose_name="картинки",
+        help_text=(
+            "Выберите картинку из списка, или создайте новую "
+            'при нажатии на "плюсик" справа'
+        ),
     )
 
     class Meta:
@@ -88,3 +97,16 @@ class Category(Core):
     class Meta:
         verbose_name = "категория"
         verbose_name_plural = "категории"
+
+
+class ItemImage(Model):
+    image = ImageField(
+        verbose_name="картинка",
+    )
+
+    def __str__(self):
+        return self.image.name
+
+    class Meta:
+        verbose_name = "картинка товара"
+        verbose_name_plural = "картинки товаров"

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from catalog.models import Category, Item, Tag
+from catalog.models import Category, Item, ItemImage, Tag
 
 
 @admin.register(Item)
@@ -13,7 +13,7 @@ class ItemAdmin(admin.ModelAdmin):
     ]
     list_editable = [Item.is_published.field.name]
     list_display_links = [Item.name.field.name]
-    filter_horizontal = [Item.tags.field.name]
+    filter_horizontal = [Item.tags.field.name, Item.images.field.name]
 
     def image_tag(self, obj):
         if obj.main_image:
@@ -37,3 +37,6 @@ class CategoryAdmin(admin.ModelAdmin):
 class TagAdmin(admin.ModelAdmin):
     list_display = [Tag.name.field.name]
     list_display_links = [Tag.name.field.name]
+
+
+admin.site.register(ItemImage)
