@@ -61,6 +61,8 @@ class Item(Core):
             'при нажатии на "плюсик" справа'
         ),
         blank=True,
+        related_name="images",
+        editable=False,
     )
 
     class Meta:
@@ -107,6 +109,11 @@ class Category(Core):
 
 
 class ItemImage(Model):
+    item = ForeignKey(
+        "Item",
+        on_delete=CASCADE,
+        verbose_name="товар",
+    )
     image = ImageField(
         verbose_name="картинка",
     )
