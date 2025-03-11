@@ -34,6 +34,8 @@ class Core(Model):
             normalized_name=self.normalized_name,
         )
         if field.exists():
+            if field.first().pk == self.pk:
+                return
             raise ValidationError(
                 {"name": "Элемент с таким названием уже существует"},
             )
