@@ -23,11 +23,7 @@ class TestCatalog(TestCase):
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>Список элементов</body>",
-            "Text is incorrect",
-        )
+        self.assertTemplateUsed(response, "catalog/item_list.html")
 
     @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
@@ -37,11 +33,7 @@ class TestCatalog(TestCase):
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>Подробно элемент</body>",
-            "Text is incorrect",
-        )
+        self.assertTemplateUsed(response, "catalog/item_detail.html")
 
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")

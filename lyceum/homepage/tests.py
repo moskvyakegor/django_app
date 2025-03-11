@@ -17,11 +17,7 @@ class TestHomepage(TestCase):
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertIn(
-            "<body>Главная</body>",
-            response.content.decode(),
-            "Content in about page is not correct",
-        )
+        self.assertTemplateUsed(response, "homepage/main.html")
 
 
 class TestCoffee(TestCase):

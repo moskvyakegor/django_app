@@ -15,8 +15,4 @@ class TestAbout(TestCase):
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "О проекте",
-            "Content in about page is not correct",
-        )
+        self.assertTemplateUsed(response, "about/about.html")
