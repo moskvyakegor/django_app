@@ -33,9 +33,7 @@ class Core(Model):
         field = self.__class__.objects.filter(
             normalized_name=self.normalized_name,
         )
-        if field.exists():
-            if field.first().pk == self.pk:
-                return
+        if field.exists() and field.first().pk != self.pk:
             raise ValidationError(
                 {"name": "Элемент с таким названием уже существует"},
             )
