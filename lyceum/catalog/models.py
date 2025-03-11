@@ -5,6 +5,7 @@ from django.core.validators import (
 from django.db.models import (
     CASCADE,
     ForeignKey,
+    ImageField,
     IntegerField,
     ManyToManyField,
     SlugField,
@@ -41,6 +42,9 @@ class Item(Core):
             "Выберите тег из списка, или создайте новый "
             'при нажатии на "плюсик" справа'
         ),
+    )
+    main_image = ImageField(
+        verbose_name="Главная картинка",
     )
 
     class Meta:
