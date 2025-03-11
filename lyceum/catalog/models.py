@@ -46,6 +46,8 @@ class Item(Core):
     )
     main_image = ImageField(
         verbose_name="Главная картинка",
+        null=True,
+        blank=True,
     )
     images = ManyToManyField(
         "ItemImage",
@@ -54,6 +56,8 @@ class Item(Core):
             "Выберите картинку из списка, или создайте новую "
             'при нажатии на "плюсик" справа'
         ),
+        null=True,
+        blank=True,
     )
 
     class Meta:
