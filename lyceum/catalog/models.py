@@ -17,6 +17,9 @@ from catalog.validators import ValidateMustContain
 from core.models import Core
 
 
+__all__ = ["Category", "Item", "ItemImage", "Tag"]
+
+
 class Item(Core):
     text = TextField(
         verbose_name="текст",

@@ -2,6 +2,9 @@ from django.http import HttpResponse
 from django.shortcuts import render
 
 
+__all__ = []
+
+
 def item_list(request):
     return render(request, "catalog/item_list.html")
 

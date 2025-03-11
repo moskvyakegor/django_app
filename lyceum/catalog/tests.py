@@ -11,6 +11,14 @@ from parameterized import parameterized
 from catalog.models import Category, Item
 
 
+__all__ = [
+    "TestCatalog",
+    "TestRegularEndpoint",
+    "TestConverterEndpoint",
+    "TestCatalogModel",
+]
+
+
 class TestCatalog(TestCase):
     def setUp(self):
         self.__client = Client()

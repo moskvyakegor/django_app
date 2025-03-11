@@ -3,6 +3,9 @@ import re
 from django.conf import settings
 
 
+__all__ = ["ReverseMiddleware"]
+
+
 class ReverseMiddleware:
     count = 0
 

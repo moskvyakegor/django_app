@@ -1,6 +1,9 @@
 import re
 
 
+__all__ = ["normalize_name"]
+
+
 CHAR_MAP = {
     "a": "а",
     "c": "с",

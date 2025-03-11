@@ -5,6 +5,9 @@ from django.test import override_settings
 from django.urls import reverse
 
 
+__all__ = ["TestHomepage", "TestCoffee"]
+
+
 class TestHomepage(TestCase):
     def setUp(self):
         self.__client = Client()

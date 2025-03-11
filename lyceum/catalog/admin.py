@@ -4,6 +4,9 @@ from django.utils.html import format_html
 from catalog.models import Category, Item, ItemImage, Tag
 
 
+__all__ = ["CategoryAdmin", "ItemAdmin", "TagAdmin"]
+
+
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
     list_display = [

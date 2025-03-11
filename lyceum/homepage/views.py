@@ -4,6 +4,9 @@ from django.http import HttpResponse
 from django.shortcuts import render
 
 
+__all__ = []
+
+
 def home(request):
     return render(request, "homepage/main.html")
 

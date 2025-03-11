@@ -4,6 +4,9 @@ from django.db.models import BooleanField, CharField, Model
 from core.utils import normalize_name
 
 
+__all__ = ["Core"]
+
+
 class Core(Model):
     name = CharField(
         max_length=150,

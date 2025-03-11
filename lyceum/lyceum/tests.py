@@ -6,6 +6,9 @@ from django.test import override_settings
 from lyceum.middleware import ReverseMiddleware
 
 
+__all__ = ["TestCoffeeReverse"]
+
+
 class TestCoffeeReverse(TestCase):
     def setUp(self):
         self.__client = Client()

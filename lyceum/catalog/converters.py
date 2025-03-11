@@ -1,3 +1,6 @@
+__all__ = ["NumberConverter"]
+
+
 class NumberConverter:
     regex = "0*[1-9][0-9]*"
 
