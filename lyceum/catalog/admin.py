@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from catalog.models import Category, Item, ItemImage, Tag
+from catalog.models import Category, Item, ItemImage, Tag, MainImage
 
 
 __all__ = ["CategoryAdmin", "ItemAdmin", "TagAdmin"]
@@ -25,15 +25,7 @@ class ItemAdmin(admin.ModelAdmin):
     inlines = [ItemImageAdmin]
 
     def image_tag(self, obj):
-        if obj.main_image:
-            return format_html(
-                '<img src="{}" style="height: 150px;"/>'.format(
-                    obj.main_image.url,
-                ),
-            )
-        return "-"
-
-    image_tag.short_description = "Картинка"
+        return obj.main_image.image_tmb()
 
 
 @admin.register(Category)
@@ -46,3 +38,6 @@ class CategoryAdmin(admin.ModelAdmin):
 class TagAdmin(admin.ModelAdmin):
     list_display = [Tag.name.field.name]
     list_display_links = [Tag.name.field.name]
+
+
+admin.site.register(MainImage)

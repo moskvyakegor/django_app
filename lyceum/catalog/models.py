@@ -2,6 +2,7 @@ from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
 )
+from django.core.files.base import ContentFile
 from django.db.models import (
     CASCADE,
     ForeignKey,
@@ -11,7 +12,8 @@ from django.db.models import (
     SlugField,
     TextField,
 )
-from sorl.thumbnail import ImageField
+from django.utils.safestring import mark_safe
+from sorl.thumbnail import ImageField, get_thumbnail
 
 from catalog.validators import ValidateMustContain
 from core.models import Core
@@ -47,11 +49,8 @@ class Item(Core):
             'при нажатии на "плюсик" справа'
         ),
     )
-    main_image = ImageField(
-        verbose_name="Главная картинка",
-        null=True,
-        blank=True,
-        upload_to="main_images",
+    main_image = ForeignKey(
+        "MainImage", verbose_name="главная картинка", on_delete=CASCADE
     )
     images = ManyToManyField(
         "ItemImage",
@@ -128,9 +127,34 @@ class ItemImage(Model):
 
 class MainImage(Model):
     image = ImageField(verbose_name="картинка")
+    x300_image = ImageField(
+        verbose_name="обрезанная картинка",
+        help_text="Сюда сохраняется картинка, которая сохраняется в размере 300x300",
+        blank=True,
+    )
+
+    def get_image_x300(self):
+        return get_thumbnail(self.image, "300", quality=51, crop="center")
+
+    def image_tmb(self):
+        if self.image:
+            return mark_safe(f'<img src="{self.image.url}" width=50')
+        return "Нет картинки :("
+
+    image_tmb.short_description = "превью"
+    image_tmb.allow_tags = True
 
     def __str__(self):
         return self.image.name
+
+    def save(self, *args, **kwargs):
+        if not self.id:
+            super(MainImage, self).save(*args, **kwargs)
+            resized = self.get_image_x300()
+            self.x300_image.save(
+                resized.name, ContentFile(resized.read()), True
+            )
+        super(MainImage, self).save(*args, **kwargs)
 
     class Meta:
         verbose_name = "главная картинка"
