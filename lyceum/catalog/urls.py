@@ -4,12 +4,13 @@ from catalog.converters import NumberConverter
 from catalog.views import item_detail, item_list, re_number
 
 
-__all__ = ["urlpatterns"]
+__all__ = ["app_name", "urlpatterns"]
 
 
 register_converter(NumberConverter, "num")
 
 
+app_name = "catalog"
 urlpatterns = [
     path("", item_list, name="list-items"),
     path("<int:pk>/", item_detail, name="item-detail"),
