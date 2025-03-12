@@ -9,6 +9,7 @@
     "text": "Превосходно",
     "category": 1,
     "main_image": 1,
+    "is_on_main": false,
     "tags": [
       2,
       4
@@ -26,6 +27,7 @@
     "text": "ПРЕВОСХОДНО",
     "category": 1,
     "main_image": 1,
+    "is_on_main": false,
     "tags": [
       3
     ],
@@ -42,6 +44,7 @@
     "text": "Я не знаю как правильно\r\n\r\nНо это все равно роскошно!",
     "category": 1,
     "main_image": 1,
+    "is_on_main": false,
     "tags": [
       3,
       4
@@ -56,9 +59,10 @@
     "name": "Бузулукский колбас",
     "normalized_name": "бузулукскийколбас",
     "is_published": true,
-    "text": "Роскошный колбас из города Бузулук! Это превосходно!",
+    "text": "Роскошный колбас из города Бузулук! Это превосходно! rhytvnure vetrnvujewyk ctyeruktvnke vtyewruvtnewnu eyteuklcvtneuvnueyn. ywtcuerynctvnurweyutewnytui cyneruivtnewritvnye5iutvny ecgtuercytneurwitnvewrin utycneruitcynerwuitvnuewrn vynvcuiertycnerwuivntiern uenytcewlrnytinretv",
     "category": 2,
     "main_image": 1,
+    "is_on_main": true,
     "tags": [
       1,
       4
@@ -76,6 +80,7 @@
     "text": "Роскошно!",
     "category": 2,
     "main_image": 1,
+    "is_on_main": true,
     "tags": [
       4,
       5
