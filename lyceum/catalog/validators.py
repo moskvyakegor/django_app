@@ -1,19 +1,38 @@
+import re
+
 from django.core.exceptions import ValidationError
+from django.utils.deconstruct import deconstructible
 
 
-def have_word_validate(word: str, value: str) -> bool:
-    if word.lower() not in value.lower():
-        return False
-    return True
+__all__ = ["ValidateMustContain"]
 
 
-def validate_brilliant_words(value: str):
-    first = have_word_validate("роскошно", value)
-    second = have_word_validate("превосходно", value)
+@deconstructible
+class ValidateMustContain:
+    def __init__(self, *args, **kwargs):
+        self.words = args
 
-    if not first and not second:
-        raise ValidationError(
-            'Данное поле должно содержать слово "роскошно" или "превосходно"',
+    def have_word_validate(self, word: str, value: str) -> bool:
+        pattern = (
+            r"(?<![a-zA-Z0-9а-яА-ЯёЁ_])" rf"{word}(?![a-zA-Z0-9а-яА-ЯёЁ_])"
         )
+        if not re.search(pattern, value, flags=re.IGNORECASE):
+            return False
+        return True
 
-    return value
+    def __call__(self, value: str):
+        values = set()
+        for word in self.words:
+            result = self.have_word_validate(word, value)
+            values.add(result)
+
+        if values == {False}:
+            raise ValidationError(
+                (
+                    "Поле должно содержать одно из следующих слов: "
+                    + ", ".join(self.words)
+                ),
+            )
+
+    def __eq__(self, other):
+        return self.words == other.words

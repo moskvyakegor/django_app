@@ -1,5 +1,8 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+
+
+__all__ = []
 
 
 def description(request):
-    return HttpResponse("О проекте")
+    return render(request, "about/about.html")

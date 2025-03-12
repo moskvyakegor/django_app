@@ -1,10 +1,14 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse
+from django.shortcuts import render
+
+
+__all__ = []
 
 
 def home(request):
-    return HttpResponse("Главная")
+    return render(request, "homepage/main.html")
 
 
 def coffee(request):

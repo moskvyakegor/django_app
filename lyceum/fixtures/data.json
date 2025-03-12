@@ -3,13 +3,15 @@
   "model": "catalog.item",
   "pk": 2,
   "fields": {
-    "name": "╠рърЁю°ъш",
+    "name": "Гойдамобиль",
+    "normalized_name": "гойдамобиль",
     "is_published": true,
-    "text": "╨юёъю°эю яЁхъЁрёэю)",
+    "text": "Роскошно! Прекрасно! ГОООООЛ",
     "category": 2,
+    "main_image": "гудбаи.jpg",
     "tags": [
-      2,
-      4
+      4,
+      6
     ]
   }
 },
@@ -17,12 +19,13 @@
   "model": "catalog.item",
   "pk": 3,
   "fields": {
-    "name": "╧■Ёх°ър",
+    "name": "Автомобиль",
+    "normalized_name": "автомобиль",
     "is_published": false,
-    "text": "╨юёъю°эю)",
+    "text": "1232131231 роскошно",
     "category": 3,
+    "main_image": "гудбаи.jpg",
     "tags": [
-      2,
       5,
       6
     ]
@@ -32,12 +35,15 @@
   "model": "catalog.item",
   "pk": 4,
   "fields": {
-    "name": "╩юЄыхЄъш",
+    "name": "Макароны",
+    "normalized_name": "макароны",
     "is_published": true,
-    "text": "1°43э21уы4Є1э2у°∙Єэь∙7Є Ёюёъю°эю\\",
-    "category": 2,
+    "text": "12312312312 превосходно!",
+    "category": 3,
+    "main_image": "гудбаи.jpg",
     "tags": [
-      3
+      2,
+      5
     ]
   }
 },
@@ -45,13 +51,18 @@
   "model": "catalog.item",
   "pk": 5,
   "fields": {
-    "name": "╨єўъш",
+    "name": "Т-Бан",
+    "normalized_name": "тбан",
     "is_published": true,
-    "text": "╧ЁхъЁрёэю! ╨юёъю°эю!",
-    "category": 3,
+    "text": "1312312 роскошно",
+    "category": 2,
+    "main_image": "гудбаи.jpg",
     "tags": [
+      2,
       3,
-      4
+      4,
+      5,
+      6
     ]
   }
 },
@@ -59,79 +70,98 @@
   "model": "catalog.item",
   "pk": 6,
   "fields": {
-    "name": "рьюуєё√)",
-    "is_published": true,
-    "text": "ыЎєуы№ър°4у∙56№Єуэ45°ф8ьЄэ548№ф4№ яЁхтюёїюфэю",
+    "name": "Франция",
+    "normalized_name": "франция",
+    "is_published": false,
+    "text": "БЕСПЛАТНО! РОСКОШНО!",
     "category": 2,
+    "main_image": "гудбаи.jpg",
     "tags": [
-      3,
-      4
+      2,
+      3
     ]
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "сосиски",
+    "normalized_name": "сосиски",
+    "is_published": true,
+    "slug": "123"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 2,
   "fields": {
-    "name": "╥ху эюьхЁ юфшэ",
+    "name": "Запрещенка",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "tagnomerodin"
+    "slug": "forbided"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 3,
   "fields": {
-    "name": "╥ху эюьхЁ фтр",
+    "name": "Важное",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "tegnomertva"
+    "slug": "important"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 4,
   "fields": {
-    "name": "╥ху эюьхЁ ЄЁш",
+    "name": "Django",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "tagtri"
+    "slug": "django"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 5,
   "fields": {
-    "name": "╥ху эюьхЁ ўхЄ√Ёх",
+    "name": "Роскошный бриллиант",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "tag4"
+    "slug": "briliant"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 6,
   "fields": {
-    "name": "╥ху эюьхЁ яя Є№",
+    "name": "ГОООЛ",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "tag5"
+    "slug": "goida"
   }
 },
 {
   "model": "catalog.category",
   "pk": 2,
   "fields": {
-    "name": "╩рЄхуюЁш  эюьхЁ юфшэ",
+    "name": "Алкоголь",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "catodin",
-    "weight": 100
+    "slug": "alcohol",
+    "weight": 300
   }
 },
 {
   "model": "catalog.category",
   "pk": 3,
   "fields": {
-    "name": "╩рЄхуюЁш  эюьхЁ фтр",
+    "name": "Макароны",
+    "normalized_name": null,
     "is_published": true,
-    "slug": "cat2",
-    "weight": 100
+    "slug": "macarons",
+    "weight": 450
   }
 }
 ]

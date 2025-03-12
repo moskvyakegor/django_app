@@ -1,26 +1,29 @@
-from catalog.validators import validate_brilliant_words
-
-from core.models import Core
-
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
-    validate_slug,
 )
 from django.db.models import (
     CASCADE,
-    CharField,
     ForeignKey,
     IntegerField,
     ManyToManyField,
+    Model,
+    SlugField,
     TextField,
 )
+from sorl.thumbnail import ImageField
+
+from catalog.validators import ValidateMustContain
+from core.models import Core
+
+
+__all__ = ["Category", "Item", "ItemImage", "Tag"]
 
 
 class Item(Core):
     text = TextField(
         verbose_name="текст",
-        validators=[validate_brilliant_words],
+        validators=[ValidateMustContain("превосходно", "роскошно")],
         help_text=(
             "Описание должно содержать в себе слова "
             '"роскошно" или "превосходно"'
@@ -44,46 +47,54 @@ class Item(Core):
             'при нажатии на "плюсик" справа'
         ),
     )
+    main_image = ImageField(
+        verbose_name="Главная картинка",
+        null=True,
+        blank=True,
+        upload_to="main_images",
+    )
+    images = ManyToManyField(
+        "ItemImage",
+        verbose_name="картинки",
+        help_text=(
+            "Выберите картинку из списка, или создайте новую "
+            'при нажатии на "плюсик" справа'
+        ),
+        blank=True,
+        related_name="images",
+        editable=False,
+    )
 
     class Meta:
         verbose_name = "товар"
         verbose_name_plural = "товары"
-        db_table = "catalog_item"
-
-    def __str__(self):
-        return self.name
 
 
 class Tag(Core):
-    slug = CharField(
-        max_length=200,
-        verbose_name="слаг",
-        validators=[validate_slug],
-        unique=True,
+    slug = SlugField(
         help_text=(
             "Слаг может состоять только из букв "
             "латиницы, цифр и символов - и _"
         ),
+        max_length=200,
+        unique=True,
+        null=False,
     )
-
-    def __str__(self):
-        return self.name
 
     class Meta:
         verbose_name = "тег"
         verbose_name_plural = "теги"
-        db_table = "catalog_tag"
 
 
 class Category(Core):
-    slug = CharField(
-        max_length=200,
-        unique=True,
-        validators=[validate_slug],
+    slug = SlugField(
         help_text=(
             "Слаг может состоять только из букв "
             "латиницы, цифр и символов - и _"
         ),
+        max_length=200,
+        unique=True,
+        null=False,
     )
     weight = IntegerField(
         verbose_name="вес",
@@ -92,10 +103,24 @@ class Category(Core):
         help_text="Вес должен входить в диапозон от 0 до 32767",
     )
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         verbose_name = "категория"
         verbose_name_plural = "категории"
-        db_table = "catalog_category"
+
+
+class ItemImage(Model):
+    item = ForeignKey(
+        "Item",
+        on_delete=CASCADE,
+        verbose_name="товар",
+    )
+    image = ImageField(
+        verbose_name="картинка",
+    )
+
+    def __str__(self):
+        return self.image.name
+
+    class Meta:
+        verbose_name = "картинка товара"
+        verbose_name_plural = "картинки товаров"

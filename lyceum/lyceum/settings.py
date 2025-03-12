@@ -14,7 +14,7 @@ SECRET_KEY = getenv("DJANGO_SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
 DEBUG = getenv("DJANGO_DEBUG", "false").lower() in ("true", "1", "yes", "y")
 ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
-ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
+ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "false").lower() in (
     "true",
     "",
     "yes",
@@ -34,6 +34,10 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+FIXTURE_DIRS = [
+    "fixtures",
+]
+
 
 FIXTURES_DIRS = [
     "lyceum.fixtures",
@@ -46,11 +50,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # third party applications
+    "sorl.thumbnail",
     # my applications
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",
     "core.apps.CoreConfig",
     "homepage.apps.HomepageConfig",
+    "django_cleanup.apps.CleanupConfig",
 ]
 
 MIDDLEWARE = [
@@ -70,7 +77,7 @@ ROOT_URLCONF = "lyceum.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": ["templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -96,25 +103,23 @@ DATABASES = {
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.UserAttributeSimilarityValidator"
+            "django.contrib.auth.password_validation"
+            ".UserAttributeSimilarityValidator"
         ),
     },
     {
         "NAME": (
-            "django.contrib" ".auth.password_validation.MinimumLengthValidator"
+            "django.contrib.auth.password_validation.MinimumLengthValidator"
         ),
     },
     {
         "NAME": (
-            "django.contrib"
-            ".auth.password_validation.CommonPasswordValidator"
+            "django.contrib.auth.password_validation.CommonPasswordValidator"
         ),
     },
     {
         "NAME": (
-            "django.contrib.auth"
-            ".password_validation.NumericPasswordValidator"
+            "django.contrib.auth.password_validation.NumericPasswordValidator"
         ),
     },
 ]
@@ -122,6 +127,13 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # other settings
 STATIC_URL = "static/"
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+MEDIA_ROOT = "media"
+MEDIA_URL = "/media/"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
@@ -131,6 +143,4 @@ if DEBUG:
     INSTALLED_APPS += [
         "debug_toolbar",
     ]
-    MIDDLEWARE += [
-        "debug_toolbar.middleware.DebugToolbarMiddleware",
-    ]
+    MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")

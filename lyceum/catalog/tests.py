@@ -1,39 +1,47 @@
 from http import HTTPStatus
+from uuid import uuid4
 
+from django.core.exceptions import ValidationError
 from django.test import Client, TestCase
-
+from django.test import override_settings
+from django.urls import reverse
+from django.urls.exceptions import NoReverseMatch
 from parameterized import parameterized
+
+from catalog.models import Category, Item
+
+
+__all__ = [
+    "TestCatalog",
+    "TestRegularEndpoint",
+    "TestConverterEndpoint",
+    "TestCatalogModel",
+]
 
 
 class TestCatalog(TestCase):
     def setUp(self):
         self.__client = Client()
 
+    @override_settings(ALLOW_REVERSE=False)
     def test_get_items(self):
-        response = self.__client.get("/catalog/")
+        response = self.__client.get(reverse("list-items"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>Список элементов</body>",
-            "Text is incorrect",
-        )
+        self.assertTemplateUsed(response, "catalog/item_list.html")
 
+    @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
-        response = self.__client.get("/catalog/1/")
+        response = self.__client.get(reverse("item-detail", args=[1]))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
             msg="Status code is not 200",
         )
-        self.assertEqual(
-            response.content.decode(),
-            "<body>Подробно элемент</body>",
-            "Text is incorrect",
-        )
+        self.assertTemplateUsed(response, "catalog/item_detail.html")
 
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")
@@ -56,8 +64,9 @@ class TestRegularEndpoint(TestCase):
             ("01"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
-        response = self.__client.get(f"/catalog/re/{number}/")
+        response = self.__client.get(reverse("re-number", args=[number]))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -84,12 +93,8 @@ class TestRegularEndpoint(TestCase):
         ],
     )
     def test_incorrect_number(self, number):
-        response = self.__client.get(f"/catalog/re/{number}/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
+        with self.assertRaises(NoReverseMatch):
+            self.__client.get(reverse("re-number", args=[number]))
 
 
 class TestConverterEndpoint(TestCase):
@@ -104,8 +109,11 @@ class TestConverterEndpoint(TestCase):
             ("01"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
-        response = self.__client.get(f"/catalog/converter/{number}/")
+        response = self.__client.get(
+            reverse("converter-number", args=[number]),
+        )
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -131,10 +139,145 @@ class TestConverterEndpoint(TestCase):
             ("0"),
         ],
     )
+    @override_settings(ALLOW_REVERSE=False)
     def test_incorrect_number(self, number):
-        response = self.__client.get(f"/catalog/converter/{number}/")
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.NOT_FOUND,
-            msg="Status code is not 404",
-        )
+        with self.assertRaises(NoReverseMatch):
+            self.__client.get(reverse("converter-number", args=[number]))
+
+
+class TestCatalogModel(TestCase):
+    fixtures = ["data.json"]
+
+    @parameterized.expand(
+        [
+            ("123",),
+            ("пктмгшуктеуроскошноhcnrcyt",),
+            ("превосходноуермтукнтмегткмнтеогтнлмтке",),
+            ("р@скошно",),
+            ("rtvumervuter8tl",),
+            ("роскошнопревосходно",),
+            ("роскошный;;;гсцьшлуцс",),
+            ("превосходн",),
+            ("превосходнo",),
+            ("hcturetnlvlyn",),
+            ("превосходнооооо",),
+            ("роскооошно",),
+            ("роскошный",),
+            (" ",),
+            ("ро с кошный",),
+            (""),
+            ("тесттесттест",),
+            ("превосходный",),
+            ("превосходный,роскошный",),
+            ("роскошное",),
+            ("роскош`но",),
+            ("qwerty_превосходно",),
+            ("роскошно_qwerty",),
+        ],
+    )
+    def test_invalid_text(self, text):
+        with self.assertRaises(ValidationError):
+            item = Item.objects.get(pk=2)
+            item.text = text
+            item.full_clean()
+            item.save()
+
+    @parameterized.expand(
+        [
+            ("превосходно!",),
+            ("^^^^роскошно!",),
+            ("роскошно превосходно",),
+            ("!!роскошно :)прекрасно",),
+            ("роскошно!",),
+            ("!превосходно!",),
+            ("превосходно",),
+            ("роскошно превосходно",),
+            ("роскошно пупупупуп",),
+            ("превосходно, роскошно!",),
+            ("роскошно`",),
+            ("очень прекрасно и роскошно",),
+        ],
+    )
+    def test_correct_text(self, text):
+        item = Item.objects.get(pk=2)
+        item.text = text
+        item.full_clean()
+        item.save()
+
+    @parameterized.expand(
+        [
+            (-1111,),
+            (0,),
+            (100000000,),
+        ],
+    )
+    def test_invalid_category_weight(self, value):
+        with self.assertRaises(ValidationError):
+            category = Category.objects.get(pk=2)
+            category.weight = int(value)
+            category.full_clean()
+            category.save()
+
+    @parameterized.expand(
+        [
+            ("тесрьм!!",),
+            ("тест-...",),
+            ("gnrcyerk!@#$",),
+        ],
+    )
+    def test_invalid_category_slug(self, text):
+        with self.assertRaises(ValidationError):
+            category = Category.objects.get(pk=2)
+            category.slug = text
+            category.full_clean()
+            category.save()
+
+    @parameterized.expand(
+        [
+            ("test",),
+            ("tes-tsrsrf",),
+            ("test1-test3",),
+        ],
+    )
+    def test_invalid_tag_slug(self, text):
+        category = Category.objects.get(pk=2)
+        category.slug = text
+        category.full_clean()
+        category.save()
+
+    @parameterized.expand(
+        [
+            "cocиски",
+            "соcИски",
+            "СоСиСкИ",
+            "сосиски!",
+            "сосисkи",
+            "со сис ки",
+        ],
+    )
+    def test_duplicated_name(self, name):
+        orig_category = Category.objects.get(pk=2)
+        orig_category.name = "сосиски"
+        orig_category.save()
+
+        with self.assertRaises(ValidationError):
+            Category.objects.create(
+                name=name,
+                is_published=True,
+                slug=str(uuid4()),
+                weight=100,
+            )
+
+    @parameterized.expand(["Boва", "Вова", "Вoвa", "вова"])
+    def test_duplicated_name_second(self, name):
+        orig_category = Category.objects.get(pk=3)
+        orig_category.name = "Вова"
+        orig_category.save()
+
+        with self.assertRaises(ValidationError):
+            Category.objects.create(
+                name=name,
+                is_published=True,
+                slug=str(uuid4()),
+                weight=100,
+            )

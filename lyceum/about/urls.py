@@ -1,8 +1,11 @@
+from django.urls import path
+
 from about.views import description
 
-from django.urls import path
+
+__all__ = ["urlpatterns"]
 
 
 urlpatterns = [
-    path("", description),
+    path("", description, name="about"),
 ]
