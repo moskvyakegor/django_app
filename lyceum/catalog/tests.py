@@ -67,7 +67,7 @@ class TestRegularEndpoint(TestCase):
     @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
         response = self.__client.get(
-            reverse("catalog:re-number", args=[number])
+            reverse("catalog:re-number", args=[number]),
         )
         self.assertEqual(
             first=response.status_code,
@@ -145,7 +145,7 @@ class TestConverterEndpoint(TestCase):
     def test_incorrect_number(self, number):
         with self.assertRaises(NoReverseMatch):
             self.__client.get(
-                reverse("catalog:converter-number", args=[number])
+                reverse("catalog:converter-number", args=[number]),
             )
 
 
