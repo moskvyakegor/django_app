@@ -54,6 +54,8 @@ class Item(Core):
         "MainImage",
         verbose_name="главная картинка",
         on_delete=CASCADE,
+        blank=True,
+        null=True,
     )
     images = ManyToManyField(
         "ItemImage",
@@ -137,6 +139,7 @@ class MainImage(Model):
             " которая сохраняется в размере 300x300"
         ),
         blank=True,
+        editable=False,
     )
 
     def get_image_x300(self):
