@@ -1,12 +1,15 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 
+from catalog.models import Item
+
 
 __all__ = []
 
 
 def item_list(request):
-    return render(request, "catalog/item_list.html")
+    items = Item.objects.filter(is_published=True).order_by("category__name")
+    return render(request, "catalog/item_list.html", context={"items": items})
 
 
 def item_detail(request, pk: int):

@@ -6,10 +6,9 @@
     <p>Здесь вы можете увидеть все товары, которые есть в нашем замечательном магазине!</p>
 
     <div class="row">
-        {% include 'includes/item_card.html' with title="test" description="amogus!" pk=1 %}
-        {% include 'includes/item_card.html' with title="test" description="amogus!" pk=1 %}
-        {% include 'includes/item_card.html' with title="test" description="amogus!" pk=1 %}
-        {% include 'includes/item_card.html' with title="test" description="amogus!" pk=1 %}
+        {% for item in items %}
+            {% include 'includes/item_card.html' with title=item.name description=item.text|truncatewords:10 pk=item.pk category=item.category.name tags=item.tags.all %}
+        {% endfor %}
     </div>
 
 {% endblock %}
