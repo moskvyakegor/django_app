@@ -4,6 +4,7 @@ from django.core.validators import (
     MinValueValidator,
 )
 from django.db.models import (
+    BooleanField,
     CASCADE,
     ForeignKey,
     IntegerField,
@@ -67,6 +68,10 @@ class Item(Core):
         blank=True,
         related_name="images",
         editable=False,
+    )
+    is_on_main = BooleanField(
+        verbose_name="отображать на главной",
+        default=False,
     )
 
     class Meta:
