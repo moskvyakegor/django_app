@@ -1,8 +1,8 @@
+from django.core.files.base import ContentFile
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
 )
-from django.core.files.base import ContentFile
 from django.db.models import (
     CASCADE,
     ForeignKey,
@@ -13,7 +13,8 @@ from django.db.models import (
     TextField,
 )
 from django.utils.safestring import mark_safe
-from sorl.thumbnail import ImageField, get_thumbnail
+from sorl.thumbnail import get_thumbnail
+from sorl.thumbnail import ImageField
 
 from catalog.validators import ValidateMustContain
 from core.models import Core
@@ -50,7 +51,9 @@ class Item(Core):
         ),
     )
     main_image = ForeignKey(
-        "MainImage", verbose_name="главная картинка", on_delete=CASCADE
+        "MainImage",
+        verbose_name="главная картинка",
+        on_delete=CASCADE,
     )
     images = ManyToManyField(
         "ItemImage",
@@ -129,7 +132,10 @@ class MainImage(Model):
     image = ImageField(verbose_name="картинка")
     x300_image = ImageField(
         verbose_name="обрезанная картинка",
-        help_text="Сюда сохраняется картинка, которая сохраняется в размере 300x300",
+        help_text=(
+            "Сюда сохраняется картинка,"
+            " которая сохраняется в размере 300x300"
+        ),
         blank=True,
     )
 
@@ -152,7 +158,9 @@ class MainImage(Model):
             super(MainImage, self).save(*args, **kwargs)
             resized = self.get_image_x300()
             self.x300_image.save(
-                resized.name, ContentFile(resized.read()), True
+                resized.name,
+                ContentFile(resized.read()),
+                True,
             )
         super(MainImage, self).save(*args, **kwargs)
 
