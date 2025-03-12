@@ -14,7 +14,7 @@ class TestHomepage(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_correct_request(self):
-        response = self.__client.get(reverse("homepage"))
+        response = self.__client.get(reverse("homepage:index"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -28,7 +28,7 @@ class TestCoffee(TestCase):
         self.__client = Client()
 
     def test_correct_request(self):
-        response = self.__client.get(reverse("coffee"))
+        response = self.__client.get(reverse("homepage:coffee"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.IM_A_TEAPOT,

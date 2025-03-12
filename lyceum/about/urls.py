@@ -8,5 +8,5 @@ __all__ = ["app_name", "urlpatterns"]
 
 app_name = "about"
 urlpatterns = [
-    path("", description, name="about"),
+    path("", description, name="index"),
 ]

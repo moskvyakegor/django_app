@@ -25,7 +25,7 @@ class TestCatalog(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_get_items(self):
-        response = self.__client.get(reverse("list-items"))
+        response = self.__client.get(reverse("catalog:list-items"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -35,7 +35,7 @@ class TestCatalog(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
-        response = self.__client.get(reverse("item-detail", args=[1]))
+        response = self.__client.get(reverse("catalog:item-detail", args=[1]))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -66,7 +66,9 @@ class TestRegularEndpoint(TestCase):
     )
     @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
-        response = self.__client.get(reverse("re-number", args=[number]))
+        response = self.__client.get(
+            reverse("catalog:re-number", args=[number])
+        )
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.OK,
@@ -94,7 +96,7 @@ class TestRegularEndpoint(TestCase):
     )
     def test_incorrect_number(self, number):
         with self.assertRaises(NoReverseMatch):
-            self.__client.get(reverse("re-number", args=[number]))
+            self.__client.get(reverse("catalog:re-number", args=[number]))
 
 
 class TestConverterEndpoint(TestCase):
@@ -112,7 +114,7 @@ class TestConverterEndpoint(TestCase):
     @override_settings(ALLOW_REVERSE=False)
     def test_correct_number(self, number):
         response = self.__client.get(
-            reverse("converter-number", args=[number]),
+            reverse("catalog:converter-number", args=[number]),
         )
         self.assertEqual(
             first=response.status_code,
@@ -142,7 +144,9 @@ class TestConverterEndpoint(TestCase):
     @override_settings(ALLOW_REVERSE=False)
     def test_incorrect_number(self, number):
         with self.assertRaises(NoReverseMatch):
-            self.__client.get(reverse("converter-number", args=[number]))
+            self.__client.get(
+                reverse("catalog:converter-number", args=[number])
+            )
 
 
 class TestCatalogModel(TestCase):
