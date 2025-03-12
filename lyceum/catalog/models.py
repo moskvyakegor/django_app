@@ -129,7 +129,7 @@ class ItemImage(Model):
 
 
 class MainImage(Model):
-    image = ImageField(verbose_name="картинка")
+    image = ImageField(verbose_name="картинка", upload_to="main_images")
     x300_image = ImageField(
         verbose_name="обрезанная картинка",
         help_text=(

@@ -179,4 +179,5 @@ cython_debug/
 .DS_Store
 
 # media folder
-lyceum/media/*
+lyceum/media/cache/*
+lyceum/media/main_images/*

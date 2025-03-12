@@ -1,167 +1,174 @@
 [
 {
   "model": "catalog.item",
+  "pk": 1,
+  "fields": {
+    "name": "Колбасное изделие",
+    "normalized_name": "колбасноеизделие",
+    "is_published": true,
+    "text": "Превосходно",
+    "category": 1,
+    "main_image": 1,
+    "tags": [
+      2,
+      4
+    ],
+    "images": []
+  }
+},
+{
+  "model": "catalog.item",
   "pk": 2,
   "fields": {
-    "name": "Гойдамобиль",
-    "normalized_name": "гойдамобиль",
+    "name": "Сосисочное изделие",
+    "normalized_name": "сосисочноеизделие",
     "is_published": true,
-    "text": "Роскошно! Прекрасно! ГОООООЛ",
-    "category": 2,
-    "main_image": "гудбаи.jpg",
+    "text": "ПРЕВОСХОДНО",
+    "category": 1,
+    "main_image": 1,
     "tags": [
-      4,
-      6
-    ]
+      3
+    ],
+    "images": []
   }
 },
 {
   "model": "catalog.item",
   "pk": 3,
   "fields": {
-    "name": "Автомобиль",
-    "normalized_name": "автомобиль",
-    "is_published": false,
-    "text": "1232131231 роскошно",
-    "category": 3,
-    "main_image": "гудбаи.jpg",
+    "name": "Сальчичон",
+    "normalized_name": "сальчичон",
+    "is_published": true,
+    "text": "Я не знаю как правильно\r\n\r\nНо это все равно роскошно!",
+    "category": 1,
+    "main_image": 1,
     "tags": [
-      5,
-      6
-    ]
+      3,
+      4
+    ],
+    "images": []
   }
 },
 {
   "model": "catalog.item",
   "pk": 4,
   "fields": {
-    "name": "Макароны",
-    "normalized_name": "макароны",
+    "name": "Бузулукский колбас",
+    "normalized_name": "бузулукскийколбас",
     "is_published": true,
-    "text": "12312312312 превосходно!",
-    "category": 3,
-    "main_image": "гудбаи.jpg",
+    "text": "Роскошный колбас из города Бузулук! Это превосходно!",
+    "category": 2,
+    "main_image": 1,
     "tags": [
-      2,
-      5
-    ]
+      1,
+      4
+    ],
+    "images": []
   }
 },
 {
   "model": "catalog.item",
   "pk": 5,
   "fields": {
-    "name": "Т-Бан",
-    "normalized_name": "тбан",
+    "name": "Докторская колбаса",
+    "normalized_name": "докторскаяколбаса",
     "is_published": true,
-    "text": "1312312 роскошно",
+    "text": "Роскошно!",
     "category": 2,
-    "main_image": "гудбаи.jpg",
+    "main_image": 1,
     "tags": [
-      2,
-      3,
       4,
-      5,
-      6
-    ]
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 6,
-  "fields": {
-    "name": "Франция",
-    "normalized_name": "франция",
-    "is_published": false,
-    "text": "БЕСПЛАТНО! РОСКОШНО!",
-    "category": 2,
-    "main_image": "гудбаи.jpg",
-    "tags": [
-      2,
-      3
-    ]
+      5
+    ],
+    "images": []
   }
 },
 {
   "model": "catalog.tag",
   "pk": 1,
   "fields": {
-    "name": "сосиски",
-    "normalized_name": "сосиски",
+    "name": "Популярно",
+    "normalized_name": "популярно",
     "is_published": true,
-    "slug": "123"
+    "slug": "popular"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 2,
   "fields": {
-    "name": "Запрещенка",
-    "normalized_name": null,
+    "name": "Актуально",
+    "normalized_name": "актуально",
     "is_published": true,
-    "slug": "forbided"
+    "slug": "actual"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 3,
   "fields": {
-    "name": "Важное",
-    "normalized_name": null,
+    "name": "Новое",
+    "normalized_name": "новое",
     "is_published": true,
-    "slug": "important"
+    "slug": "new"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 4,
   "fields": {
-    "name": "Django",
-    "normalized_name": null,
+    "name": "Интересное",
+    "normalized_name": "интересное",
     "is_published": true,
-    "slug": "django"
+    "slug": "interesting"
   }
 },
 {
   "model": "catalog.tag",
   "pk": 5,
   "fields": {
-    "name": "Роскошный бриллиант",
-    "normalized_name": null,
+    "name": "Выбор редакции",
+    "normalized_name": "выборредакции",
     "is_published": true,
-    "slug": "briliant"
+    "slug": "choose-of-redaction"
   }
 },
 {
-  "model": "catalog.tag",
-  "pk": 6,
+  "model": "catalog.category",
+  "pk": 1,
   "fields": {
-    "name": "ГОООЛ",
-    "normalized_name": null,
+    "name": "Сосисоны",
+    "normalized_name": "сосисоны",
     "is_published": true,
-    "slug": "goida"
+    "slug": "sosiski",
+    "weight": 1233
   }
 },
 {
   "model": "catalog.category",
   "pk": 2,
   "fields": {
-    "name": "Алкоголь",
-    "normalized_name": null,
+    "name": "Колбаски",
+    "normalized_name": "колбаски",
     "is_published": true,
-    "slug": "alcohol",
-    "weight": 300
+    "slug": "kolbski",
+    "weight": 100
   }
 },
 {
-  "model": "catalog.category",
-  "pk": 3,
+  "model": "catalog.itemimage",
+  "pk": 1,
   "fields": {
-    "name": "Макароны",
-    "normalized_name": null,
-    "is_published": true,
-    "slug": "macarons",
-    "weight": 450
+    "item": 1,
+    "image": "Снимок_экрана_2025-03-08_в_17.42.12.png"
+  }
+},
+{
+  "model": "catalog.mainimage",
+  "pk": 1,
+  "fields": {
+    "image": "Снимок_экрана_2024-11-06_в_17.39.47.png",
+    "x300_image": "cache/19/d3/19d3badca0b177cb550c3ac2ebd6f626_UOJcIQ4.jpg"
   }
 }
 ]

@@ -260,7 +260,7 @@ class TestCatalogModel(TestCase):
         ],
     )
     def test_duplicated_name(self, name):
-        orig_category = Category.objects.get(pk=2)
+        orig_category = Category.objects.get(pk=1)
         orig_category.name = "сосиски"
         orig_category.save()
 
@@ -274,7 +274,7 @@ class TestCatalogModel(TestCase):
 
     @parameterized.expand(["Boва", "Вова", "Вoвa", "вова"])
     def test_duplicated_name_second(self, name):
-        orig_category = Category.objects.get(pk=3)
+        orig_category = Category.objects.get(pk=2)
         orig_category.name = "Вова"
         orig_category.save()
 
