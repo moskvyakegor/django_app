@@ -124,3 +124,14 @@ class ItemImage(Model):
     class Meta:
         verbose_name = "картинка товара"
         verbose_name_plural = "картинки товаров"
+
+
+class MainImage(Model):
+    image = ImageField(verbose_name="картинка")
+
+    def __str__(self):
+        return self.image.name
+
+    class Meta:
+        verbose_name = "главная картинка"
+        verbose_name_plural = "главные картинки"

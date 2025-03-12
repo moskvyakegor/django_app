@@ -126,10 +126,16 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # other settings
-STATIC_URL = "static/"
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-]
+if DEBUG:
+    STATIC_URL = "static/"
+    STATICFILES_DIRS = [
+        BASE_DIR / "static_dev",
+    ]
+else:
+    STATIC_URL = "static/"
+    STATICFILES_DIRS = [
+        BASE_DIR / "static",
+    ]
 
 MEDIA_ROOT = "media"
 MEDIA_URL = "/media/"
