@@ -1,9 +1,17 @@
 {% load static %}
-<div class="card row col-4 item-card">
+<div class="card row col-4 m-2">
+  <div class="card-header item-card">
+    {{ category }}
+  </div>
   <img src="{% static 'favicon/favicon.svg' %}" class="card-img-top" alt="Item image">
   <div class="card-body">
     <h5 class="card-title">{{ title }}</h5>
     <p class="card-text">{{ description }}</p>
+    <p class="card-text">
+      {% for tag in tags %}
+        <small class="text-body-secondary border border-dark rounded">{{ tag.name }}</small>
+      {% endfor %}
+    </p>
     <a href="{% url 'catalog:item-detail' pk%}" class="btn btn-primary">Перейти</a>
   </div>
 </div>
