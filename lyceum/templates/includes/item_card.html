@@ -6,7 +6,7 @@
   <img src="{{ item.main_image.image.url }}" class="card-img-top" alt="Item image">
   <div class="card-body">
     <h5 class="card-title">{{ item.name }}</h5>
-    <p class="card-text">{{ item.text|truncatewords:10 }}</p>
+    <p class="card-text">{{ item.text|safe|truncatewords:10 }}</p>
     <p class="card-text">
       {% for tag in item.tags.all %}
         <small class="text-body-secondary border border-dark rounded">{{ tag.name }}</small>
