@@ -125,10 +125,19 @@ class ItemImage(Model):
     )
     image = ImageField(
         verbose_name="картинка",
+        upload_to="item_subimages",
     )
 
     def __str__(self):
         return self.image.name
+
+    def save(self, *args, **kwargs):
+        if not self.pk:
+            super(ItemImage, self).save(*args, **kwargs)
+            self.item.images.add(self)
+            self.item.save()
+        else:
+            super(ItemImage, self).save(*args, **kwargs)
 
     class Meta:
         verbose_name = "картинка товара"
