@@ -9,6 +9,8 @@ __all__ = ["TestHomepage", "TestCoffee"]
 
 
 class TestHomepage(TestCase):
+    fixtures = ["data.json"]
+
     def setUp(self):
         self.__client = Client()
 
@@ -21,6 +23,11 @@ class TestHomepage(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "homepage/main.html")
+        self.assertEqual(
+            len(response.context["items"]),
+            2,
+            "Count of elements on catalog page is not 2",
+        )
 
 
 class TestCoffee(TestCase):

@@ -12,7 +12,15 @@ def item_list(request):
         Item.objects.filter(is_published=True)
         .order_by("category__name")
         .select_related("category", "main_image")
-        .only("id", "name", "text", "tags__name", "category__name")
+        .prefetch_related("tags", "images")
+        .only(
+            "id",
+            "name",
+            "text",
+            "tags__name",
+            "category__name",
+            "main_image__image",
+        )
     )
     return render(request, "catalog/item_list.html", context={"items": items})
 

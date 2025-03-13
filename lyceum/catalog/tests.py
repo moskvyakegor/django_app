@@ -34,6 +34,11 @@ class TestCatalog(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "catalog/item_list.html")
+        self.assertEqual(
+            len(response.context["items"]),
+            5,
+            "Count of elements on catalog page is not 5",
+        )
 
     @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
@@ -44,6 +49,13 @@ class TestCatalog(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "catalog/item_detail.html")
+
+        item = Item.objects.get(pk=1)
+        self.assertEqual(
+            item.name,
+            response.context["item"].name,
+            "Names are not correct",
+        )
 
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")
