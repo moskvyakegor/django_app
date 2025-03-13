@@ -20,6 +20,8 @@ __all__ = [
 
 
 class TestCatalog(TestCase):
+    fixtures = ["data.json"]
+
     def setUp(self):
         self.__client = Client()
 
