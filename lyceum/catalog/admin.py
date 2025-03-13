@@ -24,7 +24,9 @@ class ItemAdmin(admin.ModelAdmin):
     inlines = [ItemImageAdmin]
 
     def image_tag(self, obj):
-        return obj.main_image.image_tmb()
+        if obj.main_image:
+            return obj.main_image.image_tmb()
+        return "Нет изображения"
 
 
 @admin.register(Category)
