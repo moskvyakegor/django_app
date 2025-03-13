@@ -7,7 +7,7 @@
 
     <div class="row">
         {% for item in items %}
-            {% include 'includes/item_card.html' with title=item.name description=item.text|truncatewords:10 pk=item.pk category=item.category.name tags=item.tags.all %}
+            {% include 'includes/item_card.html' with item=item %}
         {% endfor %}
     </div>
 

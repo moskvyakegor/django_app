@@ -8,9 +8,9 @@
         <div id="carouselExample" class="carousel slide col">
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img src="{{ main_img }}" class="d-block w-100" alt="Main image">
+                    <img src="{{ item.main_image.image.url }}" class="d-block w-100" alt="Main image">
                 </div>
-                {% for img in imgs %}
+                {% for img in item.images.all %}
                 <div class="carousel-item">
                     <img src="{{ img.image.url }}" class="d-block w-100" alt="Item image">
                 </div>
@@ -38,7 +38,7 @@
             <div class="container">
                 <h3>Теги</h3>
                 <p>
-                    {% for tag in tags %}
+                    {% for tag in item.tags.all %}
                         <small class="text-body-secondary">{{ tag.name }}</small>
                     {% endfor %}
                 </p>
