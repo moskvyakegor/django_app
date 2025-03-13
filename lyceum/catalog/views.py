@@ -1,5 +1,5 @@
 from django.http import HttpResponse, HttpResponseNotFound
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from catalog.models import Item
 
@@ -12,18 +12,15 @@ def item_list(request):
         Item.objects.filter(is_published=True)
         .order_by("category__name")
         .select_related("category", "main_image")
+        .only("id", "name", "text", "tags__name", "category__name")
     )
     return render(request, "catalog/item_list.html", context={"items": items})
 
 
 def item_detail(request, pk: int):
-    item = (
-        Item.objects.filter(pk=pk, is_published=True)
-        .select_related("category", "main_image")
-        .prefetch_related("tags", "images")
-    ).first()
-    if not item:
-        return HttpResponseNotFound("Товар не найден")
+    item = get_object_or_404(Item, pk=pk)
+    if not item.is_published:
+        return HttpResponseNotFound("Товар не найден, либо он выключен")
     return render(
         request,
         "catalog/item_detail.html",

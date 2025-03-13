@@ -10,8 +10,12 @@ __all__ = []
 
 
 def home(request):
-    items = Item.objects.filter(is_on_main=True, is_published=True).order_by(
-        Item.name.field.name,
+    items = (
+        Item.objects.filter(is_on_main=True, is_published=True)
+        .order_by(
+            Item.name.field.name,
+        )
+        .only("id", "name", "text", "tags__name", "category__name")
     )
     return render(request, "homepage/main.html", context={"items": items})
 

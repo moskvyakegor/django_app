@@ -50,6 +50,7 @@ class Item(Core):
             "Выберите тег из списка, или создайте новый "
             'при нажатии на "плюсик" справа'
         ),
+        related_query_name="tag",
     )
     main_image = ForeignKey(
         "MainImage",
@@ -57,6 +58,7 @@ class Item(Core):
         on_delete=CASCADE,
         blank=True,
         null=True,
+        related_query_name="main_image",
     )
     images = ManyToManyField(
         "ItemImage",
@@ -122,6 +124,7 @@ class ItemImage(Model):
         "Item",
         on_delete=CASCADE,
         verbose_name="товар",
+        related_query_name="item",
     )
     image = ImageField(
         verbose_name="картинка",
