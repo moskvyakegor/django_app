@@ -26,9 +26,6 @@ def item_list(request):
 
 
 def item_detail(request, pk: int):
-    # item = get_object_or_404(Item, pk=pk)
-    # if not item.is_published:
-    #     return HttpResponseNotFound("Товар не найден, либо он выключен")
     return render(
         request,
         "catalog/item_detail.html",

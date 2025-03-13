@@ -50,13 +50,6 @@ class TestCatalog(TestCase):
         )
         self.assertTemplateUsed(response, "catalog/item_detail.html")
 
-        # item = Item.objects.get(pk=1)
-        # self.assertEqual(
-        #     item.name,
-        #     response.context["item"].name,
-        #     "Names are not correct",
-        # )
-
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")
         self.assertEqual(
