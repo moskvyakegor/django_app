@@ -1,4 +1,4 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import get_object_or_404, render
 
 from catalog.models import Item, ItemImage
@@ -14,6 +14,8 @@ def item_list(request):
 
 def item_detail(request, pk: int):
     item = get_object_or_404(Item, pk=pk)
+    if not item.is_published:
+        return HttpResponseNotFound("Item is not found")
     item_images = ItemImage.objects.filter(item=item).all()
     return render(
         request,
