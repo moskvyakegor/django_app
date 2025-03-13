@@ -1,7 +1,7 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
-from catalog.models import Item
+from catalog.models import Item, ItemImage
 
 
 __all__ = []
@@ -13,10 +13,16 @@ def item_list(request):
 
 
 def item_detail(request, pk: int):
+    item = get_object_or_404(Item, pk=pk)
+    item_images = ItemImage.objects.filter(item=item).all()
     return render(
         request,
         "catalog/item_detail.html",
-        context={"title": "test"},
+        context={
+            "item": item,
+            "main_img": item.main_image.image.url,
+            "imgs": item_images.all(),
+        },
     )
 
 
