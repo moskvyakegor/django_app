@@ -8,6 +8,8 @@ urlpatterns = [
     path("catalog/", include("catalog.urls")),
     path("about/", include("about.urls")),
     path("admin/", admin.site.urls),
+    # third party apps
+    path("tinymce/", include("tinymce.urls")),
 ]
 
 if settings.DEBUG:

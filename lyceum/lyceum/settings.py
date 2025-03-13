@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # third party applications
     "sorl.thumbnail",
+    "tinymce",
     # my applications
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",

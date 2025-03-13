@@ -16,6 +16,7 @@ from django.db.models import (
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 from sorl.thumbnail import ImageField
+from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
 from core.models import Core
@@ -25,7 +26,7 @@ __all__ = ["Category", "Item", "ItemImage", "Tag"]
 
 
 class Item(Core):
-    text = TextField(
+    text = HTMLField(
         verbose_name="текст",
         validators=[ValidateMustContain("превосходно", "роскошно")],
         help_text=(
