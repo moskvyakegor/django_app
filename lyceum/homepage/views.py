@@ -18,7 +18,12 @@ def home(request):
         .select_related("category", "main_image")
         .prefetch_related("tags", "images")
         .only(
-            "id", "name", "text", "tags__name", "category__name", "main_image"
+            "id",
+            "name",
+            "text",
+            "tags__name",
+            "category__name",
+            "main_image",
         )
     )
     return render(request, "homepage/main.html", context={"items": items})
