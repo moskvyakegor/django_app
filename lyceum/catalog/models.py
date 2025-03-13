@@ -11,7 +11,6 @@ from django.db.models import (
     ManyToManyField,
     Model,
     SlugField,
-    TextField,
 )
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
