@@ -29,6 +29,20 @@
         <div class="col">
             <h1>{{ item.name}}</h1>
             <p>{{ item.text }}</p>
+
+            <div class="container">
+                <h3>Категория</h3>
+                <p>{{ item.category.name }}</p>
+            </div>
+
+            <div class="container">
+                <h3>Теги</h3>
+                <p>
+                    {% for tag in tags %}
+                        <small class="text-body-secondary">{{ tag.name }}</small>
+                    {% endfor %}
+                </p>
+            </div>
         </div>
 
     </div>

@@ -24,6 +24,7 @@ def item_detail(request, pk: int):
             "item": item,
             "main_img": item.main_image.image.url,
             "imgs": item_images.all(),
+            "tags": item.tags.all(),
         },
     )
 
