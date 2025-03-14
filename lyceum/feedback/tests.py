@@ -1,4 +1,4 @@
-from http import HTTPStatus as status
+from http import HTTPStatus
 
 from django.test import TestCase
 from django.urls import reverse
@@ -52,12 +52,16 @@ class FeedbackTests(TestCase):
         )
 
         self.assertEqual(
-            status.OK, response.status_code, "Status code is not 200"
+            HTTPStatus.OK,
+            response.status_code,
+            "Status code is not 200",
         )
         self.assertContains(
             response,
             text="success",
         )
         self.assertTemplateUsed(
-            response, "feedback/feedback.html", "Feedback template not used..."
+            response,
+            "feedback/feedback.html",
+            "Feedback template not used...",
         )
