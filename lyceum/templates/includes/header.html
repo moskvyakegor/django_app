@@ -21,6 +21,10 @@
           <a class="nav-link {% if request.resolver_match.view_name == 'catalog:list-items' %}active disabled{% endif %}" 
           aria-current="page" href="{% url 'catalog:list-items' %}">Список товаров</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.view_name == 'feedback:feedback' %}active disabled{% endif %}" 
+          aria-current="page" href="{% url 'feedback:feedback' %}">Обратная связь</a>
+        </li>
       </ul>
     </div>
   </div>
