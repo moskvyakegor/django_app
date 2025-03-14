@@ -11,3 +11,9 @@ class FeedbackForm(ModelForm):
             Feedback.mail.field.name,
             Feedback.text.field.name,
         ]
+
+        labels = {
+            Feedback.name.field.name: "Имя",
+            Feedback.mail.field.name: "Почта",
+            Feedback.text.field.name: "Сообщение",
+        }
