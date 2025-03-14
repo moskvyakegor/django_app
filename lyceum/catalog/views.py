@@ -11,7 +11,7 @@ def item_list(request):
     items = (
         Item.objects.filter(is_published=True)
         .order_by("category__name")
-        .only("name", "text", "category", "main_image", "is_published")
+        .only("name", "text", "category", "main_image")
         .select_related("category", "main_image")
         .prefetch_related("tags", "images")
     )

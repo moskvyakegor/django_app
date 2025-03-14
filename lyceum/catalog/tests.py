@@ -45,6 +45,19 @@ class TestCatalog(TestCase):
             f"got {len(items)}",
         )
 
+    def test_items_count_in_context(self):
+        response = self.__client.get(reverse("catalog:list-items"))
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn("items", response.context)
+        items = list(response.context["items"])
+
+        published_items = list(Item.objects.filter(is_published=True))
+        self.assertEqual(
+            len(items),
+            len(published_items),
+            "Number of items in context doesn't match published items count",
+        )
+
     def test_items_type_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
         self.assertEqual(response.status_code, HTTPStatus.OK)
