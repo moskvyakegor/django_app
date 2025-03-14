@@ -34,11 +34,29 @@ class TestCatalog(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "catalog/item_list.html")
+
+        self.assertIn("items", response.context)
+        items = response.context["items"]
+        expected_count = Item.objects.filter(is_published=True).count()
         self.assertEqual(
-            len(response.context["items"]),
-            5,
-            "Count of elements on catalog page is not 5",
+            first=len(items),
+            second=expected_count,
+            msg=f"Expected {expected_count} items in context, "
+            f"got {len(items)}",
         )
+
+    def test_items_type_in_context(self):
+        response = self.__client.get(reverse("catalog:list-items"))
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn("items", response.context)
+        items = response.context["items"]
+        for item in items:
+            self.assertIsInstance(
+                item,
+                Item,
+                msg=f"Expected item to be an instance of Item model, "
+                f"got {type(item).__name__}",
+            )
 
     @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):

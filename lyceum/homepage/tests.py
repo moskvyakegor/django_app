@@ -4,6 +4,8 @@ from django.test import Client, TestCase
 from django.test import override_settings
 from django.urls import reverse
 
+from catalog.models import Item
+
 
 __all__ = ["TestHomepage", "TestCoffee"]
 
@@ -23,10 +25,17 @@ class TestHomepage(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "homepage/main.html")
+        self.assertIn("items", response.context)
+        items = response.context["items"]
+        expected_count = Item.objects.filter(
+            is_on_main=True,
+            is_published=True,
+        ).count()
         self.assertEqual(
-            len(response.context["items"]),
-            2,
-            "Count of elements on catalog page is not 2",
+            first=len(items),
+            second=expected_count,
+            msg=f"Expected {expected_count} items in context, "
+            f"got {len(items)}",
         )
 
 
