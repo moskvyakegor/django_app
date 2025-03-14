@@ -15,8 +15,6 @@ def home(request):
         .order_by(
             Item.name.field.name,
         )
-        .select_related("category", "main_image")
-        .prefetch_related("tags", "images")
         .only(
             "id",
             "name",
@@ -25,6 +23,8 @@ def home(request):
             "category__name",
             "main_image",
         )
+        .select_related("category", "main_image")
+        .prefetch_related("tags", "images")
     )
     return render(request, "homepage/main.html", context={"items": items})
 
