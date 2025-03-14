@@ -6,6 +6,12 @@
 
 <h1>Обратная связь</h1>
 
+{% if success %}
+<div class="alert alert-success" role="alert">
+  Спасибо!
+</div>
+{% endif %}
+
 <form method="post" class="container">
     {% csrf_token %}
     {{ form|as_bootstrap }}
