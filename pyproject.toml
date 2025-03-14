@@ -1,5 +1,5 @@
 [tool.flake8]
-application-import-names = ["about", "catalog", "core", "homepage", "lyceum"]
+application-import-names = ["about", "catalog", "core", "homepage", "feedback", "lyceum"]
 exclude = ["migrations", "venv"]
 import-order-style = "google"
 inline-quotes = "double"

@@ -3,6 +3,9 @@ from django.contrib import admin
 from feedback.models import Feedback
 
 
+__all__ = ["FeedbackAdmin"]
+
+
 @admin.register(Feedback)
 class FeedbackAdmin(admin.ModelAdmin):
     list_display = ["name", "mail", "text"]

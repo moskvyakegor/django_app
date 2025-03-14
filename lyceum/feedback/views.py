@@ -1,7 +1,9 @@
 from django.shortcuts import render
 
-from feedback.models import Feedback
 from feedback.forms import FeedbackForm
+
+
+__all__ = []
 
 
 def feedback(request):

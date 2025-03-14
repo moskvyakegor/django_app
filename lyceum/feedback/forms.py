@@ -3,6 +3,9 @@ from django.forms import ModelForm
 from feedback.models import Feedback
 
 
+__all__ = ["FeedbackForm"]
+
+
 class FeedbackForm(ModelForm):
     class Meta:
         model = Feedback

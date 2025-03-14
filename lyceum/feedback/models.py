@@ -7,6 +7,9 @@ from django.db.models import (
 from core.models import Core
 
 
+__all__ = ["Feedback"]
+
+
 class Feedback(Core):
     text = TextField(
         verbose_name="текст сообщения",
