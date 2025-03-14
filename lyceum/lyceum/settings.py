@@ -51,12 +51,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # third party applications
+    "django_forms_bootstrap",
     "sorl.thumbnail",
     "tinymce",
     # my applications
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",
     "core.apps.CoreConfig",
+    "feedback.apps.FeedbackConfig",
     "homepage.apps.HomepageConfig",
     "django_cleanup.apps.CleanupConfig",
 ]

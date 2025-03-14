@@ -5,8 +5,10 @@ from django.urls import include, path
 
 urlpatterns = [
     path("", include("homepage.urls")),
-    path("catalog/", include("catalog.urls")),
     path("about/", include("about.urls")),
+    path("catalog/", include("catalog.urls")),
+    path("feedback/", include("feedback.urls")),
+    # django admin
     path("admin/", admin.site.urls),
     # third party apps
     path("tinymce/", include("tinymce.urls")),
