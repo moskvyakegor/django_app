@@ -137,6 +137,11 @@ STATICFILES_DIRS = [
 MEDIA_ROOT = "media"
 MEDIA_URL = "/media/"
 
+# mail settings
+SENDER_MAIL = getenv("DJANGO_MAIL", "goida@timka.space")
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = BASE_DIR / "send_mail"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
