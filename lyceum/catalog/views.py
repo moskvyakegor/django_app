@@ -39,6 +39,7 @@ def item_detail(request, pk: int):
                 ),
             ),
         )
+        .defer(Item.is_published.field.name)
     )
 
     item = get_object_or_404(queryset, pk=pk)
