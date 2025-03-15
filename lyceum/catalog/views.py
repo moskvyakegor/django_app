@@ -19,7 +19,9 @@ def item_list(request):
         .select_related("category", "main_image")
         .prefetch_related("tags", "images")
     )
-    return render(request, "catalog/item_list.html", context={"items": items})
+    return render(
+        request, "catalog/item_list.html", context={"items": list(items)}
+    )
 
 
 def item_detail(request, pk: int):
