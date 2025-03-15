@@ -9,7 +9,11 @@ __all__ = ["Core"]
 
 class PublishedManager(Manager):
     def published(self):
-        return self.get_queryset().filter(is_published=True)
+        return (
+            self.get_queryset()
+            .filter(is_published=True)
+            .exclude("is_published")
+        )
 
 
 class Core(Model):
