@@ -72,6 +72,14 @@ class TestCatalog(TestCase):
                 f"got {type(item).__name__}",
             )
 
+    def test_that_is_published_field_is_not_appear(self):
+        response = self.client.get(reverse("catalog:item-detail", args=[1]))
+        self.assertFalse(
+            Item.is_published.field.name
+            in response.context["item"].__dict__.keys(),
+            "State has is_published field",
+        )
+
     @override_settings(ALLOW_REVERSE=False)
     def test_success_get_single_item(self):
         response = self.__client.get(reverse("catalog:item-detail", args=[1]))

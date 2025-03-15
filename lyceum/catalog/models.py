@@ -50,6 +50,7 @@ class ItemManager(PublishedManager):
                 ),
             )
             .only(
+                Item.id.field.name,
                 Item.name.field.name,
                 Item.text.field.name,
                 Item.main_image.field.name,
@@ -57,7 +58,6 @@ class ItemManager(PublishedManager):
                 f"{Item.category.field.name}__{Category.name.field.name}",
                 f"{Item.tags.field.name}__{Tag.name.field.name}",
             )
-            .defer(Item.is_published.field.name)
         )
 
     def on_main(self):
