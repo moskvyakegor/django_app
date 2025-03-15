@@ -25,7 +25,7 @@ def item_detail(request, pk: int):
                 ItemImage.image.field.name,
                 ItemImage.item.field.name,
             ),
-        )
+        ),
     )
 
     item = get_object_or_404(queryset, pk=pk)
