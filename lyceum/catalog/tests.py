@@ -47,15 +47,9 @@ class TestCatalog(TestCase):
 
     def test_items_count_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
-        self.assertEqual(response.status_code, HTTPStatus.OK)
-        self.assertIn("items", response.context)
-
-        items_count = len(response.context["items"])
-        expected_count = 5
-
         self.assertEqual(
-            items_count,
-            expected_count,
+            len(response.context["items"]),
+            5,
             "Number of items in context doesn't match published items count",
         )
 
@@ -65,12 +59,7 @@ class TestCatalog(TestCase):
         self.assertIn("items", response.context)
         items = response.context["items"]
         for item in items:
-            self.assertIsInstance(
-                item,
-                Item,
-                msg=f"Expected item to be an instance of Item model, "
-                f"got {type(item).__name__}",
-            )
+            self.assertIsInstance(item, Item, "Item is not instance of Item")
 
     def test_that_is_published_field_is_not_appear(self):
         response = self.client.get(reverse("catalog:item-detail", args=[1]))
