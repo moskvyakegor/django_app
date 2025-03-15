@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError
-from django.db.models import BooleanField, CharField, Model
+from django.db.models import BooleanField, CharField, Manager, Model
 
 from core.utils import normalize_name
 
@@ -7,7 +7,14 @@ from core.utils import normalize_name
 __all__ = ["Core"]
 
 
+class PublishedManager(Manager):
+    def published(self):
+        return self.get_queryset().filter(is_published=True)
+
+
 class Core(Model):
+    objects = PublishedManager()
+
     name = CharField(
         max_length=150,
         verbose_name="название",

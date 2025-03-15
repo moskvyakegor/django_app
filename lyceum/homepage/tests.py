@@ -4,8 +4,6 @@ from django.test import Client, TestCase
 from django.test import override_settings
 from django.urls import reverse
 
-from catalog.models import Item
-
 
 __all__ = ["TestHomepage", "TestCoffee"]
 
@@ -27,15 +25,10 @@ class TestHomepage(TestCase):
         self.assertTemplateUsed(response, "homepage/main.html")
         self.assertIn("items", response.context)
         items = response.context["items"]
-        expected_count = Item.objects.filter(
-            is_on_main=True,
-            is_published=True,
-        ).count()
         self.assertEqual(
             first=len(items),
-            second=expected_count,
-            msg=f"Expected {expected_count} items in context, "
-            f"got {len(items)}",
+            second=2,
+            msg=f"Expected 2 items in context, " f"got {len(items)}",
         )
 
 

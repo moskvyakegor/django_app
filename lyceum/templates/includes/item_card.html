@@ -3,7 +3,7 @@
   <div class="card-header item-card">
     {{ item.category.name }}
   </div>
-  <img src="{{ item.main_image.image.url }}" class="card-img-top" alt="Item image">
+  <img src="{{ item.main_image.x300_image.url }}" class="card-img-top" alt="Item image">
   <div class="card-body">
     <h5 class="card-title">{{ item.name }}</h5>
     <p class="card-text">{{ item.text|truncatewords_html:10|safe }}</p>

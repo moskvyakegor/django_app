@@ -10,6 +10,7 @@ from django.db.models import (
     IntegerField,
     ManyToManyField,
     Model,
+    Prefetch,
     SlugField,
 )
 from django.utils.safestring import mark_safe
@@ -18,13 +19,61 @@ from sorl.thumbnail import ImageField
 from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
-from core.models import Core
+from core.models import Core, PublishedManager
 
 
 __all__ = ["Category", "Item", "ItemImage", "Tag"]
 
 
+class ItemManager(PublishedManager):
+    def published(self):
+        return (
+            self.get_queryset()
+            .filter(
+                is_published=True,
+                category__is_published=True,
+            )
+            .order_by(
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                Item.name.field.name,
+            )
+            .select_related(
+                Item.category.field.name,
+                Item.main_image.field.name,
+            )
+            .prefetch_related(
+                Prefetch(
+                    Item.tags.field.name,
+                    queryset=Tag.objects.filter(is_published=True).only(
+                        Tag.name.field.name,
+                    ),
+                ),
+            )
+            .only(
+                Item.name.field.name,
+                Item.text.field.name,
+                Item.main_image.field.name,
+                Item.category.field.name,
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                f"{Item.tags.field.name}__{Tag.name.field.name}",
+            )
+        )
+
+    def on_main(self):
+        return (
+            self.published()
+            .filter(
+                is_on_main=True,
+            )
+            .order_by(
+                Item.name.field.name,
+            )
+        )
+
+
 class Item(Core):
+    objects = ItemManager()
+
     text = HTMLField(
         verbose_name="текст",
         validators=[ValidateMustContain("превосходно", "роскошно")],
@@ -95,6 +144,7 @@ class Tag(Core):
     class Meta:
         verbose_name = "тег"
         verbose_name_plural = "теги"
+        ordering = ("slug",)
 
 
 class Category(Core):
@@ -117,6 +167,7 @@ class Category(Core):
     class Meta:
         verbose_name = "категория"
         verbose_name_plural = "категории"
+        ordering = ("weight", "id")
 
 
 class ItemImage(Model):

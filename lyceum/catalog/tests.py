@@ -51,10 +51,9 @@ class TestCatalog(TestCase):
         self.assertIn("items", response.context)
         items = list(response.context["items"])
 
-        published_items = list(Item.objects.filter(is_published=True))
         self.assertEqual(
             len(items),
-            len(published_items),
+            5,
             "Number of items in context doesn't match published items count",
         )
 

@@ -12,27 +12,7 @@ __all__ = []
 
 
 def home(request):
-    items = (
-        Item.objects.filter(
-            is_on_main=True,
-            is_published=True,
-            category__is_published=True,
-        )
-        .order_by(
-            Item.name.field.name,
-        )
-        .only(
-            "id",
-            "name",
-            "text",
-            "tags__name",
-            "category__name",
-            "main_image",
-        )
-        .exclude(tags__is_published=False)
-        .select_related("category", "main_image")
-        .prefetch_related("tags", "images")
-    )
+    items = Item.objects.on_main()
     return render(request, "homepage/main.html", context={"items": items})
 
 
