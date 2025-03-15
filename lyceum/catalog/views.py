@@ -20,7 +20,9 @@ def item_list(request):
         .prefetch_related("tags", "images")
     )
     return render(
-        request, "catalog/item_list.html", context={"items": list(items)}
+        request,
+        "catalog/item_list.html",
+        context={"items": list(items)},
     )
 
 
