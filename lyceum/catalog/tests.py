@@ -49,11 +49,13 @@ class TestCatalog(TestCase):
         response = self.__client.get(reverse("catalog:list-items"))
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertIn("items", response.context)
-        items = list(response.context["items"])
+
+        items_count = len(response.context["items"])
+        expected_count = 5
 
         self.assertEqual(
-            len(items),
-            5,
+            items_count,
+            expected_count,
             "Number of items in context doesn't match published items count",
         )
 
