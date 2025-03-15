@@ -27,7 +27,8 @@ def item_detail(request, pk: int):
             Item.category.field.name,
             f"{Item.category.field.name}__{Category.name.field.name}",
             f"{Item.tags.field.name}__{Tag.name.field.name}",
-            f"{Item.images.field.related_query_name()}__{ItemImage.image.field.name}",
+            f"{Item.images.field.related_query_name()}__"
+            f"{ItemImage.image.field.name}",
         )
         .prefetch_related(
             Prefetch(
