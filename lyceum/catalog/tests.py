@@ -79,6 +79,10 @@ class TestCatalog(TestCase):
             msg="Status code is not 200",
         )
         self.assertTemplateUsed(response, "catalog/item_detail.html")
+        self.assertIn("item", response.context)
+        item = response.context["item"]
+        self.assertIsInstance(item, Item)
+        self.assertNotIn("is_published", response.context)
 
     def test_get_item_with_string_id(self):
         response = self.__client.get("/catalog/asd/")
