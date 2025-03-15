@@ -57,6 +57,7 @@ class ItemManager(PublishedManager):
                 f"{Item.category.field.name}__{Category.name.field.name}",
                 f"{Item.tags.field.name}__{Tag.name.field.name}",
             )
+            .defer(Item.is_published.field.name)
         )
 
     def on_main(self):
