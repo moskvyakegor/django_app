@@ -9,7 +9,11 @@ __all__ = []
 
 def item_list(request):
     items = (
-        Item.objects.filter(is_published=True)
+        Item.objects.filter(
+            is_published=True,
+            category__is_published=True,
+        )
+        .exclude(tags__is_published=False)
         .order_by("category__name")
         .only("name", "text", "category", "main_image")
         .select_related("category", "main_image")

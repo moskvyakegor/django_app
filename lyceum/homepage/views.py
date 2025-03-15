@@ -13,7 +13,11 @@ __all__ = []
 
 def home(request):
     items = (
-        Item.objects.filter(is_on_main=True, is_published=True)
+        Item.objects.filter(
+            is_on_main=True,
+            is_published=True,
+            category__is_published=True,
+        )
         .order_by(
             Item.name.field.name,
         )
@@ -25,6 +29,7 @@ def home(request):
             "category__name",
             "main_image",
         )
+        .exclude(tags__is_published=False)
         .select_related("category", "main_image")
         .prefetch_related("tags", "images")
     )
