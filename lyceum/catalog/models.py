@@ -128,6 +128,7 @@ class Item(Core):
     class Meta:
         verbose_name = "товар"
         verbose_name_plural = "товары"
+        default_related_name = "items"
 
 
 class Tag(Core):

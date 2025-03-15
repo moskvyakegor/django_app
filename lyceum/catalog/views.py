@@ -1,7 +1,8 @@
+from django.db.models import Prefetch
 from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import get_object_or_404, render
 
-from catalog.models import Item
+from catalog.models import Item, ItemImage
 
 
 __all__ = []
@@ -17,7 +18,17 @@ def item_list(request):
 
 
 def item_detail(request, pk: int):
-    item = get_object_or_404(Item, pk=pk)
+    queryset = Item.objects.published().prefetch_related(
+        Prefetch(
+            Item.images.field.related_query_name(),
+            queryset=ItemImage.objects.only(
+                ItemImage.image.field.name,
+                ItemImage.item.field.name,
+            ),
+        )
+    )
+
+    item = get_object_or_404(queryset, pk=pk)
     if not item.is_published:
         return HttpResponseNotFound("Товар не найден, либо выключен")
     return render(
