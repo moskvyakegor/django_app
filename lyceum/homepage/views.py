@@ -33,7 +33,7 @@ def echo_submit(request):
             request,
             "homepage/submit_echo.html",
             context={"text": form.cleaned_data["text"]},
-            status=301,
+            status=HTTPStatus.MOVED_PERMANENTLY,
         )
     return render(
         request,
