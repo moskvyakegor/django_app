@@ -20,6 +20,7 @@ def coffee(request):
     return HttpResponse(content="Я чайник", status=HTTPStatus.IM_A_TEAPOT)
 
 
+@require_http_methods(["GET"])
 def echo(request):
     form = EchoForm()
     return render(request, "homepage/echo.html", context={"form": form})
