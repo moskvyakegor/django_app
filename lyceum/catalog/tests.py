@@ -47,11 +47,7 @@ class TestCatalog(TestCase):
 
     def test_items_count_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
-        self.assertEqual(
-            len(response.context["items"]),
-            5,
-            "Number of items in context doesn't match published items count",
-        )
+        self.assertEqual(len(response.context["items"]), 5)
 
     def test_items_type_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
