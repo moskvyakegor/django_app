@@ -18,6 +18,7 @@ class ValidateMustContain:
         )
         if not re.search(pattern, value, flags=re.IGNORECASE):
             return False
+
         return True
 
     def __call__(self, value: str):

@@ -218,6 +218,7 @@ class MainImage(Model):
     def image_tmb(self):
         if self.image:
             return mark_safe(f'<img src="{self.image.url}" width=50')
+
         return "Нет картинки :("
 
     image_tmb.short_description = "превью"
@@ -235,6 +236,7 @@ class MainImage(Model):
                 ContentFile(resized.read()),
                 True,
             )
+
         super(MainImage, self).save(*args, **kwargs)
 
     class Meta:

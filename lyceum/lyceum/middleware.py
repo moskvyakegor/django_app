@@ -24,6 +24,7 @@ class ReverseMiddleware:
             for word in original_content:
                 if not re.search(r"[а-яА-Я]", word):
                     reversed_resp.append(word)
+
                 reversed_resp.append(word[::-1])
 
             response.content = " ".join(reversed_resp)

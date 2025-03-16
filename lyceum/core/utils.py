@@ -28,5 +28,6 @@ def normalize_name(name: str) -> str:
             converted.append(CHAR_MAP[ch])
         else:
             converted.append(ch)
+
     converted_str = "".join(converted)
     return re.sub(r"[^а-я0-9]", "", converted_str)

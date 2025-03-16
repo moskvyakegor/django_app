@@ -26,6 +26,7 @@ class ItemAdmin(admin.ModelAdmin):
     def image_tag(self, obj):
         if obj.main_image:
             return obj.main_image.image_tmb()
+
         return "Нет изображения"
 
 

@@ -35,6 +35,7 @@ def echo_submit(request):
             context={"text": form.cleaned_data["text"]},
             status=HTTPStatus.MOVED_PERMANENTLY,
         )
+
     return render(
         request,
         "homepage/submit_echo.html",

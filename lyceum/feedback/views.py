@@ -21,6 +21,7 @@ def feedback(request):
             fail_silently=False,
         )
         success = True
+
     return render(
         request,
         "feedback/feedback.html",
