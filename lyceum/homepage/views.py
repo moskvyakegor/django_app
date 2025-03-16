@@ -30,15 +30,6 @@ def echo(request):
 def echo_submit(request):
     form = EchoForm(request.POST)
     if form.is_valid():
-        return render(
-            request,
-            "homepage/submit_echo.html",
-            context={"text": form.cleaned_data["text"]},
-            status=HTTPStatus.MOVED_PERMANENTLY,
-        )
+        return HttpResponse(form.cleaned_data["text"])
 
-    return render(
-        request,
-        "homepage/submit_echo.html",
-        context={"text": form.cleaned_data["text"]},
-    )
+    return HttpResponse("Invalid form", status=HTTPStatus.BAD_REQUEST)

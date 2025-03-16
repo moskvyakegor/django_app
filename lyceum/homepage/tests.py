@@ -48,3 +48,45 @@ class TestCoffee(TestCase):
             "Я чайник",
             "Content in about page is not correct",
         )
+
+
+class TestEcho(TestCase):
+    def get_csrf_token(self):
+        response = self.client.get(reverse("homepage:echo"))
+        return response.context["csrf_token"]
+
+    def test_correct_form(self):
+        csrf_token = self.get_csrf_token()
+        response = self.client.post(
+            reverse("homepage:submit_echo"),
+            data={"text": "Hello, world!", "csrfmiddlewaretoken": csrf_token},
+        )
+        self.assertEqual(
+            response.status_code,
+            HTTPStatus.OK,
+            "Status code is not 200",
+        )
+
+    def test_get_request_to_submit(self):
+        csrf_token = self.get_csrf_token()
+        response = self.client.get(
+            reverse("homepage:submit_echo"),
+            data={"text": "Hello, world!", "csrfmiddlewaretoken": csrf_token},
+        )
+        self.assertEqual(
+            response.status_code,
+            HTTPStatus.METHOD_NOT_ALLOWED,
+            "Status code is not 405",
+        )
+
+    def test_empty_form(self):
+        csrf_token = self.get_csrf_token()
+        response = self.client.post(
+            reverse("homepage:submit_echo"),
+            data={"csrfmiddlewaretoken": csrf_token},
+        )
+        self.assertEqual(
+            response.status_code,
+            HTTPStatus.BAD_REQUEST,
+            "Status code is not 400",
+        )

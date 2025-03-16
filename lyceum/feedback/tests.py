@@ -52,16 +52,7 @@ class FeedbackTests(TestCase):
         )
 
         self.assertEqual(
-            HTTPStatus.OK,
+            HTTPStatus.FOUND,
             response.status_code,
-            "Status code is not 200",
-        )
-        self.assertContains(
-            response,
-            text="success",
-        )
-        self.assertTemplateUsed(
-            response,
-            "feedback/feedback.html",
-            "Feedback template not used...",
+            "Status code is not 302",
         )
