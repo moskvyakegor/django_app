@@ -28,7 +28,7 @@ class TestHomepage(TestCase):
         self.assertEqual(
             first=len(items),
             second=2,
-            msg=f"Expected 2 items in context, " f"got {len(items)}",
+            msg=f"Expected 2 items in context, got {len(items)}",
         )
 
 

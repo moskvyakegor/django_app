@@ -1,5 +1,3 @@
-from http import HTTPStatus
-
 from django.test import TestCase
 from django.urls import reverse
 
@@ -107,15 +105,18 @@ class FeedbackTests(TestCase):
         self.assertEqual(
             form.fields.get("name").help_text,
             response.context["form"].fields.get("name").help_text,
-            "Help texts in response context and initial form are different (name)",
+            "Help texts in response context and initial "
+            "form are different (name)",
         )
         self.assertEqual(
             form.fields.get("text").help_text,
             response.context["form"].fields.get("text").help_text,
-            "Help texts in response context and initial form are different (text)",
+            "Help texts in response context and initial "
+            "form are different (text)",
         )
         self.assertEqual(
             form.fields.get("mail").help_text,
             response.context["form"].fields.get("mail").help_text,
-            "Help texts in response context and initial form are different (mail)",
+            "Help texts in response context and initial "
+            "form are different (mail)",
         )

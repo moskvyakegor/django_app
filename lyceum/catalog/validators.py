@@ -13,9 +13,7 @@ class ValidateMustContain:
         self.words = args
 
     def have_word_validate(self, word: str, value: str) -> bool:
-        pattern = (
-            r"(?<![a-zA-Z0-9а-яА-ЯёЁ_])" rf"{word}(?![a-zA-Z0-9а-яА-ЯёЁ_])"
-        )
+        pattern = rf"(?<![a-zA-Z0-9а-яА-ЯёЁ_]){word}(?![a-zA-Z0-9а-яА-ЯёЁ_])"
         if not re.search(pattern, value, flags=re.IGNORECASE):
             return False
 

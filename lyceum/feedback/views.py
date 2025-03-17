@@ -24,7 +24,9 @@ def feedback(request):
             )
         else:
             messages.add_message(request, messages.ERROR, form.errors)
+
         return redirect("feedback:feedback")
+
     return render(
         request,
         "feedback/feedback.html",
