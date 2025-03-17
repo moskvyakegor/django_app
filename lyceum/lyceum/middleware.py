@@ -19,7 +19,9 @@ class ReverseMiddleware:
 
         ReverseMiddleware.count = (ReverseMiddleware.count + 1) % 10
         if ReverseMiddleware.count == 0:
-            original_content = response.content.decode().split()
+            original_content = response.content.decode(
+                encoding="utf-8"
+            ).split()
             reversed_resp = []
             for word in original_content:
                 if not re.search(r"[а-яА-Я]", word):

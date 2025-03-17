@@ -87,6 +87,6 @@ class TestEcho(TestCase):
         )
         self.assertEqual(
             response.status_code,
-            HTTPStatus.BAD_REQUEST,
-            "Status code is not 400",
+            HTTPStatus.OK,
+            "Status code is not 200",
         )
