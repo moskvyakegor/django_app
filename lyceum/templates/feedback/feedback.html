@@ -6,10 +6,12 @@
 
 <h1>Обратная связь</h1>
 
-{% if success %}
-<div class="alert alert-success" role="alert">
-  Спасибо!
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }}" role="alert">
+  {{ message }}
 </div>
+{% endfor %}
 {% endif %}
 
 <form method="post" class="container">
