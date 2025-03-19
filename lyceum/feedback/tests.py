@@ -79,6 +79,7 @@ class FeedbackTests(TestCase):
                 "text": "Превосходно! Роскошно!",
                 "csrfmiddlewaretoken": csrf_token,
             },
+            follow=True,
         )
 
         self.assertTrue(

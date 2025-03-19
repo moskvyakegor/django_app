@@ -14,6 +14,7 @@ class Feedback(Model):
     name = CharField(
         verbose_name="имя пользователя",
         null=True,
+        max_length=150,
     )
     text = TextField(
         verbose_name="текст сообщения",
