@@ -1,16 +1,20 @@
 from django.db.models import (
+    CharField,
     DateTimeField,
     EmailField,
+    Model,
     TextField,
 )
-
-from core.models import Core
 
 
 __all__ = ["Feedback"]
 
 
-class Feedback(Core):
+class Feedback(Model):
+    name = CharField(
+        verbose_name="имя пользователя",
+        null=True,
+    )
     text = TextField(
         verbose_name="текст сообщения",
     )

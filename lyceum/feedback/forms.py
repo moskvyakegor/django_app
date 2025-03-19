@@ -12,6 +12,8 @@ class FeedbackForm(ModelForm):
         for field in self.visible_fields():
             field.field.widget.attrs["class"] = "form-control"
 
+        self.fields[Feedback.name.field.name].required = False
+
     class Meta:
         model = Feedback
         fields = [

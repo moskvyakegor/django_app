@@ -3,7 +3,6 @@ from django.urls import reverse
 
 from feedback.forms import FeedbackForm
 
-
 __all__ = ["FeedbackTests"]
 
 
@@ -47,9 +46,11 @@ class FeedbackTests(TestCase):
                 "text": "Превосходно! Роскошно!",
                 "csrfmiddlewaretoken": csrf_token,
             },
+            follow=True,
         )
 
         self.assertRedirects(response, reverse("feedback:feedback"))
+        self.assertContains(response, "success")
 
     def test_submitting_invalid_mail(self):
         response = self.client.get(reverse("feedback:feedback"))

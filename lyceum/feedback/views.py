@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
+from django.urls import reverse
 
 from feedback.forms import FeedbackForm
 
@@ -21,7 +22,7 @@ def feedback(request):
                 [form.cleaned_data["mail"]],
                 fail_silently=False,
             )
-            return redirect("feedback:feedback")
+            return redirect(reverse("feedback:feedback"))
 
     return render(
         request,
