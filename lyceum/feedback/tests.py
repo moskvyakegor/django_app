@@ -64,7 +64,7 @@ class FeedbackTests(TestCase):
                 "csrfmiddlewaretoken": csrf_token,
             },
         )
-        self.assertTrue(response.context['form'].has_error('mail'))
+        self.assertTrue(response.context["form"].has_error("mail"))
 
     def test_long_name(self):
         response = self.client.get(reverse("feedback:feedback"))

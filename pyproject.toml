@@ -1,6 +1,6 @@
 [tool.flake8]
 application-import-names = ["about", "catalog", "core", "homepage", "feedback", "lyceum"]
-exclude = ["migrations", "venv"]
+exclude = ["migrations", "venv", ".venv"]
 import-order-style = "google"
 inline-quotes = "double"
 
