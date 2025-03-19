@@ -11,7 +11,6 @@ __all__ = []
 
 def feedback(request):
     form = FeedbackForm(request.POST or None)
-    success = False
     if request.method == "POST":
         if form.is_valid():
             messages.add_message(request, messages.SUCCESS, "Спасибо!")
@@ -22,13 +21,10 @@ def feedback(request):
                 [form.cleaned_data["mail"]],
                 fail_silently=False,
             )
-        else:
-            messages.add_message(request, messages.ERROR, form.errors)
-
-        return redirect("feedback:feedback")
+            return redirect("feedback:feedback")
 
     return render(
         request,
         "feedback/feedback.html",
-        context={"form": form, "success": success},
+        context={"form": form},
     )

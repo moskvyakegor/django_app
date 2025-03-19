@@ -59,17 +59,12 @@ class FeedbackTests(TestCase):
             reverse("feedback:feedback"),
             {
                 "name": "Danila Eremin",
-                "mail": "goida@timka",
+                "mail": "goida",
                 "text": "Превосходно! Роскошно!",
                 "csrfmiddlewaretoken": csrf_token,
             },
         )
-
-        self.assertIn(
-            "mail",
-            str(response.context["errors"]),
-            "Form has not been submitted successfully",
-        )
+        self.assertTrue(response.context['form'].has_error('mail'))
 
     def test_long_name(self):
         response = self.client.get(reverse("feedback:feedback"))
@@ -85,10 +80,9 @@ class FeedbackTests(TestCase):
             },
         )
 
-        self.assertIn(
-            "name",
-            str(response.context["errors"]),
-            "Form has not been submitted successfully",
+        self.assertTrue(
+            response.context["form"].has_error("name"),
+            "Form has been submitted successfully",
         )
 
     def test_form_help_texts(self):
