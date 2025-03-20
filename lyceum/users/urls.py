@@ -10,7 +10,7 @@ from django.contrib.auth.views import (
 )
 from django.urls import path, reverse_lazy
 
-from users.views import activate, profile, signup
+from users.views import activate, get_user, profile, signup
 
 
 __all__ = ("app_name", "urlpatterns")
@@ -87,5 +87,10 @@ urlpatterns = [
         "activate/<str:username>/",
         activate,
         name="activate",
+    ),
+    path(
+        "<int:user_id>/",
+        get_user,
+        name="user",
     ),
 ]

@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from users.forms import EditProfileForm, SignUpForm
+from users.forms import EditProfileForm, SignUpForm, ViewProfileForm
 from users.models import Profile, User
 
 
@@ -42,6 +42,19 @@ def signup(request):
         )
 
     return render(request, "users/signup.html", {"form": form})
+
+
+def get_user(request, user_id: int):
+    profile = get_object_or_404(Profile, user_id=user_id)
+    form = ViewProfileForm(
+        None,
+        instance=profile,
+    )
+    return render(
+        request,
+        "users/user.html",
+        {"form": form, "profile": profile},
+    )
 
 
 @login_required

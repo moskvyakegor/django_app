@@ -38,6 +38,44 @@ class SignUpForm(Form):
         return cleaned_data
 
 
+class ViewProfileForm(ModelForm):
+    username = CharField(max_length=150, label="Имя пользователя")
+    first_name = CharField(max_length=150, label="Имя", initial="не указано")
+    last_name = CharField(
+        max_length=150, label="Фамилия", initial="не указано"
+    )
+    email = CharField(max_length=254, label="Email")
+
+    class Meta:
+        model = Profile
+        exclude = (
+            Profile.id.field.name,
+            Profile.user.field.name,
+            Profile.image.field.name,
+        )
+
+        widgets = {
+            Profile.birthday.field.name: DateInput(
+                attrs={"type": "date"},
+                format="%Y-%m-%d",  # Добавляем явный формат
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["birthday"].initial = self.instance.birthday
+        if (
+            self.instance
+            and hasattr(self.instance, "user")
+            and self.instance.user
+        ):
+            self.fields["username"].initial = self.instance.user.username
+            self.fields["email"].initial = self.instance.user.email
+
+        for field in self.visible_fields():
+            field.field.disabled = True
+
+
 class EditProfileForm(ModelForm):
     username = CharField(max_length=150, label="Имя пользователя")
     email = CharField(max_length=254, label="Email")

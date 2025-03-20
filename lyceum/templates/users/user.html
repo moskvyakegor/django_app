@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load bootstrap_tags %}
+
+{% block content %}
+
+<h1>Пользователь</h1>
+<div class="row">
+
+        <div class="col">
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" class="card-img-bottom img-thumbnail" alt="Аватарка">
+            {% else %}
+                <img src="{% static 'favicon/favicon.svg' %}" class="img-thumbnail" alt="No image">
+            {% endif %}
+        </div>
+
+        <div class="col">
+            <h1>Основная информация</h1>
+            {{ form|as_bootstrap }}
+        </div>
+
+    </div>
+
+{% endblock%}
