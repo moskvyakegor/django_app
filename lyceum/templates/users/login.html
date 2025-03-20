@@ -9,6 +9,8 @@
     {% csrf_token %}
     {{ form|as_bootstrap }}
     <button type="submit" class="btn btn-primary m-3">Войти</button>
+
+    <a href="{% url 'users:signup' %}" class="btn btn-secondary">Зарегистрироваться</a>
 </form>
 
 {% endblock%}
