@@ -5,4 +5,4 @@ __all__ = ["EchoForm"]
 
 
 class EchoForm(Form):
-    text = CharField(label="Текст", max_length=100)
+    text = CharField(label="Текст", max_length=1024)

@@ -4,6 +4,8 @@ from django.test import Client, TestCase
 from django.test import override_settings
 from django.urls import reverse
 
+from lyceum.middleware import ReverseMiddleware
+
 
 __all__ = ["TestHomepage", "TestCoffee"]
 
@@ -90,3 +92,35 @@ class TestEcho(TestCase):
             HTTPStatus.OK,
             "Status code is not 200",
         )
+
+    def test_strange_string(self):
+        ReverseMiddleware.count = 0
+        valid_answer = (
+            "тевирП, этo почтi-итчоп Pуcский тскет@, отсорп≈ каК-от "
+            "ос спецü ималовмис:) ¡иррос∑! Hу ёще зар ¡иррос! "
+            "акижЁ ен иледив?"
+        )
+
+        for i in range(101):
+            resp = self.client.get(reverse("homepage:echo"))
+            csrf_token = str(resp.context["csrf_token"])
+
+            response = self.client.post(
+                reverse("homepage:submit_echo"),
+                data={
+                    "text": (
+                        "Привет, этo почтi-почти Pуcский текст@, "
+                        "просто≈ Как-то со спецü символами:) ¡сорри∑! "
+                        "Hу ещё раз ¡сорри! Ёжика не видели?"
+                    ),
+                    "csrfmiddlewaretoken": csrf_token,
+                },
+            )
+
+            if (i + 1) % 10 == 0:
+                self.assertEqual(
+                    response.content.decode(),
+                    valid_answer,
+                    "Content on 10th request is not reversed or"
+                    f" reversed invalid: {i}",
+                )

@@ -32,4 +32,4 @@ def echo_submit(request):
     if form.is_valid():
         return HttpResponse(form.cleaned_data["text"])
 
-    return HttpResponse("")
+    return HttpResponse(form.errors["text"])
