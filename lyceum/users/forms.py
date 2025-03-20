@@ -5,6 +5,11 @@ __all__ = ("SignUpForm",)
 
 
 class SignUpForm(Form):
+    def __init__(self, *args, **kwargs):
+        super(SignUpForm, self).__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs["class"] = "form-control"
+
     username = CharField(max_length=150, label="Имя пользователя")
     password_1 = CharField(widget=PasswordInput, label="Пароль")
     password_2 = CharField(
