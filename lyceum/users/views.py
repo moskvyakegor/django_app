@@ -5,6 +5,9 @@ from users.forms import SignUpForm
 from users.models import User
 
 
+__all__ = ()
+
+
 def signup(request):
     form = SignUpForm(request.POST or None)
     if form.is_valid():
@@ -18,4 +21,5 @@ def signup(request):
             ...  # todo add sending activation emails
 
         return render(request, "users/signup_done.html", {"user": user})
+
     return render(request, "users/signup.html", {"form": form})

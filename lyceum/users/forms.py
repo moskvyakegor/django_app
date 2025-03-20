@@ -1,4 +1,7 @@
-from django.forms import Form, PasswordInput, CharField, ValidationError
+from django.forms import CharField, Form, PasswordInput, ValidationError
+
+
+__all__ = ("SignUpForm",)
 
 
 class SignUpForm(Form):
@@ -11,8 +14,11 @@ class SignUpForm(Form):
 
     def clean(self):
         cleaned_data = super().clean()
+
         password_1 = cleaned_data.get("password_1")
         password_2 = cleaned_data.get("password_2")
+
         if password_1 != password_2:
             raise ValidationError("Пароли не совпадают")
+
         return cleaned_data

@@ -22,7 +22,8 @@ ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", str(DEBUG)).lower() in (
     "y",
 )
 DEFAULT_USER_IS_ACTIVE = getenv(
-    "DJANGO_DEFAULT_USER_IS_ACTIVE", "true"
+    "DJANGO_DEFAULT_USER_IS_ACTIVE",
+    "true",
 ).lower() in (
     "true",
     "",

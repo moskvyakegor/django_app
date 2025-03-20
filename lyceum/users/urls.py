@@ -1,12 +1,12 @@
 from django.contrib.auth.views import (
     LoginView,
     LogoutView,
+    PasswordChangeDoneView,
     PasswordChangeView,
     PasswordResetCompleteView,
-    PasswordChangeDoneView,
-    PasswordResetView,
-    PasswordResetDoneView,
     PasswordResetConfirmView,
+    PasswordResetDoneView,
+    PasswordResetView,
 )
 from django.urls import path, reverse_lazy
 
@@ -44,7 +44,7 @@ urlpatterns = [
     path(
         "password_change_done/",
         PasswordChangeDoneView.as_view(
-            template_name="users/password_change_done.html"
+            template_name="users/password_change_done.html",
         ),
         name="password_change_done",
     ),
@@ -59,7 +59,7 @@ urlpatterns = [
     path(
         "password_reset_done/",
         PasswordResetDoneView.as_view(
-            template_name="users/password_reset_done.html"
+            template_name="users/password_reset_done.html",
         ),
         name="password_reset_done",
     ),
@@ -74,7 +74,7 @@ urlpatterns = [
     path(
         "password_reset_complete/",
         PasswordResetCompleteView.as_view(
-            template_name="users/password_reset_complete.html"
+            template_name="users/password_reset_complete.html",
         ),
         name="password_reset_complete",
     ),
