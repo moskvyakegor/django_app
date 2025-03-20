@@ -1,11 +1,25 @@
+from datetime import datetime, timedelta, timezone
+
 from django.conf import settings
-from django.shortcuts import render
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, render
 
 from users.forms import SignUpForm
 from users.models import User
 
 
 __all__ = ()
+
+
+def activate(request, username: str):
+    user = get_object_or_404(User, username=username)
+    if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(hours=12):
+        messages.error(request, "Ссылка на активацию уже протухла :(")
+        return render(request, "users/activations/fail.html")
+    user.is_active = True
+    user.save()
+    return render(request, "users/activations/success.html")
 
 
 def signup(request):
@@ -23,3 +37,8 @@ def signup(request):
         return render(request, "users/signup_done.html", {"user": user})
 
     return render(request, "users/signup.html", {"form": form})
+
+
+@login_required
+def profile(request):
+    return render(request, "users/profile.html")
