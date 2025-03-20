@@ -3,9 +3,9 @@ from datetime import datetime, timedelta, timezone
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, render, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 
-from users.forms import SignUpForm, EditProfileForm
+from users.forms import EditProfileForm, SignUpForm
 from users.models import Profile, User
 
 
@@ -48,7 +48,9 @@ def signup(request):
 def profile(request):
     profile = get_object_or_404(Profile, user=request.user)
     form = EditProfileForm(
-        request.POST or None, files=request.FILES or None, instance=profile
+        request.POST or None,
+        files=request.FILES or None,
+        instance=profile,
     )
     if form.is_valid():
         form.save()
@@ -56,5 +58,7 @@ def profile(request):
         return redirect("users:profile")
 
     return render(
-        request, "users/profile.html", {"form": form, "profile": profile}
+        request,
+        "users/profile.html",
+        {"form": form, "profile": profile},
     )

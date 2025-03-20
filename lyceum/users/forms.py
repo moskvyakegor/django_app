@@ -1,13 +1,13 @@
 from django.forms import (
     CharField,
+    DateInput,
     Form,
+    ModelForm,
     PasswordInput,
     ValidationError,
-    ModelForm,
-    DateInput,
 )
 
-from users.models import User, Profile
+from users.models import Profile
 
 
 __all__ = ("SignUpForm",)
