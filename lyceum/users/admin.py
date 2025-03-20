@@ -3,6 +3,9 @@ from django.contrib import admin, auth
 from users.models import Profile
 
 
+__all__ = ("ProfileInline", "UserAdmin")
+
+
 class ProfileInline(admin.TabularInline):
     model = Profile
     extra = 1

@@ -2,6 +2,9 @@ from django.contrib.auth.models import User
 from django.db import models
 
 
+__all__ = ("User", "Profile")
+
+
 class User(User):
     class Meta:
         proxy = True

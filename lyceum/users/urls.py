@@ -2,6 +2,10 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
 
+__all__ = ("app_name", "urlpatterns")
+
+
+app_name = "users"
 urlpatterns = [
     path(
         "login/",
