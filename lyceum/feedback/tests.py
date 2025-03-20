@@ -1,5 +1,3 @@
-from http import HTTPStatus
-
 from django.test import TestCase
 from django.urls import reverse
 
@@ -51,7 +49,8 @@ class FeedbackTests(TestCase):
             follow=True,
         )
 
-        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertRedirects(response, reverse("feedback:feedback"))
+        self.assertContains(response, "success")
 
     def test_submitting_invalid_mail(self):
         response = self.client.get(reverse("feedback:feedback"))
