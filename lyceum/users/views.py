@@ -17,6 +17,7 @@ def activate(request, username: str):
     if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(hours=12):
         messages.error(request, "Ссылка на активацию уже протухла :(")
         return render(request, "users/activations/fail.html")
+
     user.is_active = True
     user.save()
     return render(request, "users/activations/success.html")
