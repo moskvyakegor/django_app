@@ -1,0 +1,36 @@
+from django.contrib.auth.models import User
+from django.db import models
+
+
+class User(User):
+    class Meta:
+        proxy = True
+
+
+class Profile(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name="пользователь",
+    )
+    birthday = models.DateField(
+        null=True,
+        blank=True,
+        verbose_name="дата рождения",
+    )
+    image = models.ImageField(
+        verbose_name="аватарка",
+        upload_to="users/",
+    )
+    coffee_count = models.IntegerField(
+        verbose_name="количество выпитого кофе",
+        default=0,
+        null=False,
+    )
+
+    def __str__(self):
+        return self.user.username
+
+    class Meta:
+        verbose_name = "профиль"
+        verbose_name_plural = "профили"

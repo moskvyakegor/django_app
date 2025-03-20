@@ -9,6 +9,7 @@ urlpatterns = [
     path("about/", include("about.urls")),
     path("catalog/", include("catalog.urls")),
     path("feedback/", include("feedback.urls")),
+    path("users/", include("users.urls")),
     # django admin
     path("admin/", admin.site.urls),
     # third party apps

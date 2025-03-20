@@ -1,7 +1,7 @@
 from os import getenv
 from pathlib import Path
 
-
+from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -60,6 +60,8 @@ INSTALLED_APPS = [
     "core.apps.CoreConfig",
     "feedback.apps.FeedbackConfig",
     "homepage.apps.HomepageConfig",
+    "users.apps.UsersConfig",
+    # another third-party applications
     "django_cleanup.apps.CleanupConfig",
 ]
 
@@ -152,3 +154,9 @@ if DEBUG:
         "debug_toolbar",
     ]
     MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
+
+
+# auth
+LOGIN_URL = reverse_lazy("users:login")
+LOGIN_REDIRECT_URL = reverse_lazy("homepage:index")
+LOGOUT_REDIRECT_URL = reverse_lazy("homepage:index")

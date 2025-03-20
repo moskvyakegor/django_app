@@ -182,6 +182,7 @@ cython_debug/
 lyceum/media/cache/*
 lyceum/media/main_images/*
 lyceum/media/item_subimages/*
+lyceum/media/users/*
 
 # mail 
 lyceum/send_mail/*
