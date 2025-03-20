@@ -42,7 +42,9 @@ class ViewProfileForm(ModelForm):
     username = CharField(max_length=150, label="Имя пользователя")
     first_name = CharField(max_length=150, label="Имя", initial="не указано")
     last_name = CharField(
-        max_length=150, label="Фамилия", initial="не указано"
+        max_length=150,
+        label="Фамилия",
+        initial="не указано",
     )
     email = CharField(max_length=254, label="Email")
 
