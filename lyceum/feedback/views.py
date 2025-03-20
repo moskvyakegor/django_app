@@ -13,7 +13,7 @@ __all__ = []
 def feedback(request):
     form = FeedbackForm(request.POST or None)
     if request.method == "POST":
-        messages.add_message(request, messages.SUCCESS, "Спасибо!")
+        messages.success(request, "Спасибо!")
         if form.is_valid():
             send_mail(
                 "Feedback",
