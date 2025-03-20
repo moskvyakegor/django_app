@@ -51,11 +51,15 @@ class EditProfileForm(ModelForm):
         )
 
         widgets = {
-            Profile.birthday.field.name: DateInput(attrs={"type": "date"}),
+            Profile.birthday.field.name: DateInput(
+                attrs={"type": "date"},
+                format="%Y-%m-%d",  # Добавляем явный формат
+            ),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["birthday"].initial = self.instance.birthday
         if (
             self.instance
             and hasattr(self.instance, "user")
