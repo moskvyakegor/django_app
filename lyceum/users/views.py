@@ -35,7 +35,11 @@ def signup(request):
         if not user.is_active:
             ...  # todo add sending activation emails
 
-        return render(request, "users/signup_done.html", {"user": user})
+        return render(
+            request,
+            "users/signup_success.html",
+            {"username": user.username},
+        )
 
     return render(request, "users/signup.html", {"form": form})
 
