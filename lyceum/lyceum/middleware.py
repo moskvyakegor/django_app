@@ -19,16 +19,26 @@ class ReverseMiddleware:
 
         ReverseMiddleware.count = (ReverseMiddleware.count + 1) % 10
         if ReverseMiddleware.count == 0:
-            original_content = response.content.decode(
-                encoding="utf-8",
-            ).split()
-            reversed_resp = []
-            for word in original_content:
-                if not re.search(r"[а-яА-Я]", word):
-                    reversed_resp.append(word)
+            if hasattr(response, "content") and response.content:
+                try:
+                    content_str = response.content.decode("utf-8")
 
-                reversed_resp.append(word[::-1])
+                    original_content = content_str.split()
+                    reversed_resp = []
 
-            response.content = " ".join(reversed_resp)
+                    for word in original_content:
+                        if re.search(r"[а-яА-Я]", word):
+                            reversed_resp.append(word[::-1])
+                        else:
+                            reversed_resp.append(word)
+
+                    new_content = " ".join(reversed_resp).encode("utf-8")
+
+                    response.content = new_content
+
+                    if "Content-Length" in response:
+                        response["Content-Length"] = str(len(new_content))
+                except UnicodeDecodeError:
+                    pass
 
         return response
