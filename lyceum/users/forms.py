@@ -1,4 +1,13 @@
-from django.forms import CharField, Form, PasswordInput, ValidationError
+from django.forms import (
+    CharField,
+    Form,
+    PasswordInput,
+    ValidationError,
+    ModelForm,
+    DateInput,
+)
+
+from users.models import User, Profile
 
 
 __all__ = ("SignUpForm",)
@@ -27,3 +36,44 @@ class SignUpForm(Form):
             raise ValidationError("Пароли не совпадают")
 
         return cleaned_data
+
+
+class EditProfileForm(ModelForm):
+    username = CharField(max_length=150, label="Имя пользователя")
+    email = CharField(max_length=254, label="Email")
+
+    class Meta:
+        model = Profile
+        exclude = (
+            Profile.id.field.name,
+            Profile.user.field.name,
+            Profile.coffee_count.field.name,
+        )
+
+        widgets = {
+            Profile.birthday.field.name: DateInput(attrs={"type": "date"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if (
+            self.instance
+            and hasattr(self.instance, "user")
+            and self.instance.user
+        ):
+            self.fields["username"].initial = self.instance.user.username
+            self.fields["email"].initial = self.instance.user.email
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+
+        if hasattr(profile, "user") and profile.user:
+            profile.user.username = self.cleaned_data["username"]
+            profile.user.email = self.cleaned_data["email"]
+            if commit:
+                profile.user.save()
+
+        if commit:
+            profile.save()
+
+        return profile

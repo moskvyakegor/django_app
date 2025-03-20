@@ -3,10 +3,10 @@ from datetime import datetime, timedelta, timezone
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 
-from users.forms import SignUpForm
-from users.models import User
+from users.forms import SignUpForm, EditProfileForm
+from users.models import Profile, User
 
 
 __all__ = ()
@@ -46,4 +46,15 @@ def signup(request):
 
 @login_required
 def profile(request):
-    return render(request, "users/profile.html")
+    profile = get_object_or_404(Profile, user=request.user)
+    form = EditProfileForm(
+        request.POST or None, files=request.FILES or None, instance=profile
+    )
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Профиль успешно обновлён")
+        return redirect("users:profile")
+
+    return render(
+        request, "users/profile.html", {"form": form, "profile": profile}
+    )

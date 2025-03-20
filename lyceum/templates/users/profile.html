@@ -1,8 +1,31 @@
 {% extends 'base.html' %}
+{% load static %}
 {% load bootstrap_tags %}
 
 {% block content %}
 
-<h1>Скоро тут будет профиль...</h1>
+<h1>Профиль</h1>
+<div class="row">
+
+        <div class="col">
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" class="card-img-bottom img-thumbnail" alt="Аватарка">
+            {% else %}
+                <img src="{% static 'favicon/favicon.svg' %}" class="img-thumbnail" alt="No image">
+            {% endif %}
+
+            <button class="btn btn-primary">Изменить</button>
+        </div>
+
+        <div class="col">
+            <h1>Редактирование</h1>
+            <form method="post" class="container" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form|as_bootstrap }}
+                <button type="submit" class="btn btn-primary m-3">Изменить</button>
+            </form>
+        </div>
+
+    </div>
 
 {% endblock%}

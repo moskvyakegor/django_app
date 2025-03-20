@@ -24,6 +24,8 @@ class Profile(models.Model):
     image = models.ImageField(
         verbose_name="аватарка",
         upload_to="users/",
+        blank=True,
+        null=True,
     )
     coffee_count = models.IntegerField(
         verbose_name="количество выпитого кофе",
