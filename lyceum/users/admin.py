@@ -15,6 +15,8 @@ class ProfileInline(admin.TabularInline):
 class UserAdmin(admin.ModelAdmin):
     inlines = (ProfileInline,)
 
+    readonly_fields = ("date_joined", "last_login")
+
 
 admin.site.unregister(auth.models.User)
 admin.site.register(auth.models.User, UserAdmin)
