@@ -6,6 +6,14 @@
 
 <h1>Обратная связь</h1>
 
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}" role="alert">
+    {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
+
 <form method="post" class="container">
     {% csrf_token %}
     {{ form }}

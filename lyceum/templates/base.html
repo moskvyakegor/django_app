@@ -13,14 +13,6 @@
 {% include 'includes/header.html' %}
 
     <div class="container">
-
-    {% if messages %}
-    {% for message in messages %}
-    <div class="alert alert-{{ message.tags }}" role="alert">
-    {{ message }}
-    </div>
-    {% endfor %}
-    {% endif %}
         {% block content %}
             Странно, что вы увидели это, очень странно...
         {% endblock %}
