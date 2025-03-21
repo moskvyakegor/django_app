@@ -17,7 +17,30 @@
 
         <div class="col">
             <h1>Основная информация</h1>
-            {{ form|as_bootstrap }}
+            
+            <div class="container">
+                <h3>Полное имя</h3>
+                {% if user.get_full_name %}
+                    <p>{{ user.get_full_name }}</p>
+                {% else %}
+                    <p><i>не указано</i></p>
+                {% endif %}
+            </div>
+
+            <div class="container">
+                <h3>Почта</h3>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="container">
+                <h3>День рождения</h3>
+                <p>{{ profile.birthday|date:"d M Y" }}</p>
+            </div>
+            
+            <div class="container">
+                <h3>Сколько кофе выпил</h3>
+                <p>{{ profile.coffee_count }}</p>
+            </div>
         </div>
 
     </div>

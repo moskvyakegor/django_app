@@ -52,14 +52,11 @@ def signup(request):
 
 def get_user(request, user_id: int):
     profile = get_object_or_404(Profile, user_id=user_id)
-    form = ViewProfileForm(
-        None,
-        instance=profile,
-    )
+    user = get_object_or_404(User, id=user_id)
     return render(
         request,
         "users/user.html",
-        {"form": form, "profile": profile},
+        {"profile": profile, "user": user},
     )
 
 
