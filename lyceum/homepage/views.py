@@ -3,12 +3,12 @@ from http import HTTPStatus
 
 from django.contrib import messages
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
 from homepage.forms import EchoForm
-from users.models import Profile
+from users.models import User, Profile
 
 
 __all__ = []
@@ -20,20 +20,21 @@ def home(request):
 
 
 def activate(request, username: str):
-    if datetime.now(tz=timezone.utc) - request.user.date_joined > timedelta(
+    user = get_object_or_404(User, username=username)
+    if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(
         hours=12,
     ):
         messages.error(request, "Ссылка на активацию уже протухла :(")
         return render(request, "users/activations/fail.html")
 
-    request.user.is_active = True
-    request.user.save()
+    user.is_active = True
+    user.save()
 
     Profile.objects.create(
         birthday=None,
         image=None,
         coffee_count=0,
-        user=request.user,
+        user=user,
     )
     return render(request, "users/activations/success.html")
 
