@@ -34,7 +34,8 @@ def signup(request):
             )
         except IntegrityError:
             messages.error(
-                request, "Пользователь с таким именем уже существует"
+                request,
+                "Пользователь с таким именем уже существует",
             )
             return render(request, "users/signup.html", {"form": form})
 

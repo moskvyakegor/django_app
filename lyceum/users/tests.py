@@ -73,7 +73,7 @@ class ActivateTests(TestCase):
         user = User.objects.create_user(username="test", password="test123")
 
         response = self.client.get(
-            reverse("users:activate", args=[user.username])
+            reverse("users:activate", args=[user.username]),
         )
         self.assertTemplateUsed(
             response,
@@ -87,7 +87,7 @@ class ActivateTests(TestCase):
         user.save()
 
         response = self.client.get(
-            reverse("users:activate", args=[user.username])
+            reverse("users:activate", args=[user.username]),
         )
         self.assertTemplateUsed(
             response,
