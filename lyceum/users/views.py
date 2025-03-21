@@ -20,7 +20,10 @@ def activate(request, username: str):
 
     user.is_active = True
     Profile.objects.create(
-        birthday=None, image=None, coffee_count=0, user=user
+        birthday=None,
+        image=None,
+        coffee_count=0,
+        user=user,
     )
     user.save()
     return render(request, "users/activations/success.html")
@@ -77,3 +80,8 @@ def profile(request):
         "users/profile.html",
         {"form": form, "profile": profile},
     )
+
+
+def get_users(request):
+    users = User.objects.filter(is_active=True)
+    return render(request, "users/user_list.html", {"users": users})
