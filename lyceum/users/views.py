@@ -19,12 +19,6 @@ def activate(request, username: str):
         return render(request, "users/activations/fail.html")
 
     user.is_active = True
-    Profile.objects.create(
-        birthday=None,
-        image=None,
-        coffee_count=0,
-        user=user,
-    )
     user.save()
     return render(request, "users/activations/success.html")
 
@@ -39,6 +33,13 @@ def signup(request):
 
         user.is_active = settings.DEFAULT_USER_IS_ACTIVE
         user.save()
+
+        Profile.objects.create(
+            birthday=None,
+            image=None,
+            coffee_count=0,
+            user=user,
+        )
 
         return render(
             request,
