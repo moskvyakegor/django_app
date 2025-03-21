@@ -27,7 +27,7 @@ class Profile(models.Model):
         blank=True,
         null=True,
     )
-    coffee_count = models.IntegerField(
+    coffee_count = models.PositiveIntegerField(
         verbose_name="количество выпитого кофе",
         default=0,
         null=False,
