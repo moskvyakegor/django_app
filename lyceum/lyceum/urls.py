@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.auth import urls as auth_urls
 from django.urls import include, path
 
 
@@ -10,6 +11,7 @@ urlpatterns = [
     path("catalog/", include("catalog.urls")),
     path("feedback/", include("feedback.urls")),
     path("users/", include("users.urls")),
+    path("users/", include(auth_urls)),
     # django admin
     path("admin/", admin.site.urls),
     # third party apps
