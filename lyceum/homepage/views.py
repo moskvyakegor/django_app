@@ -8,7 +8,7 @@ from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
 from homepage.forms import EchoForm
-from users.models import User, Profile
+from users.models import Profile, User
 
 
 __all__ = []
