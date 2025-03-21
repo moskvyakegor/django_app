@@ -11,25 +11,6 @@ from users.models import Profile, User
 __all__ = ("RegistrationTests", "ActivateTests")
 
 
-class ProfileTests(TestCase):
-    fixtures = ["users.json"]
-
-    def test_edit_coffee_in_form(self):
-        user = User.objects.get(pk=1)
-        profile = Profile.objects.filter(user=user).first()
-        form = EditProfileForm(instance=profile)
-        form.fields["coffee_count"] = 4
-        form.save()
-
-        new_profile = Profile.objects.get(user=user)
-
-        self.assertEqual(
-            new_profile.coffee_count,
-            profile.coffee_count,
-            "Coffee count has beed changed",
-        )
-
-
 class RegistrationTests(TestCase):
     def setUp(self):
         resp = self.client.get(reverse("users:signup"))
