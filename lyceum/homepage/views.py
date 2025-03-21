@@ -1,10 +1,13 @@
+from datetime import datetime, timezone, timedelta
 from http import HTTPStatus
 
+from django.contrib import messages
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
+from users.models import User
 from homepage.forms import EchoForm
 
 
@@ -14,6 +17,17 @@ __all__ = []
 def home(request):
     items = Item.objects.on_main()
     return render(request, "homepage/main.html", context={"items": items})
+
+
+def activate(request, username: str):
+    user = get_object_or_404(User, username=username)
+    if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(hours=12):
+        messages.error(request, "Ссылка на активацию уже протухла :(")
+        return render(request, "users/activations/fail.html")
+
+    user.is_active = True
+    user.save()
+    return render(request, "users/activations/success.html")
 
 
 def coffee(request):

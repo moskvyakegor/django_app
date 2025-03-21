@@ -4,10 +4,30 @@ from http import HTTPStatus
 from django.test import TestCase
 from django.urls import reverse
 
-from users.models import User
+from users.models import Profile, User
+from users.forms import EditProfileForm
 
 
 __all__ = ("RegistrationTests", "ActivateTests")
+
+
+class ProfileTests(TestCase):
+    fixtures = ["users.json"]
+
+    def test_edit_coffee_in_form(self):
+        user = User.objects.get(pk=1)
+        profile = Profile.objects.filter(user=user).first()
+        form = EditProfileForm(instance=profile)
+        form.fields["coffee_count"] = 4
+        form.save()
+
+        new_profile = Profile.objects.get(user=user)
+
+        self.assertEqual(
+            new_profile.coffee_count,
+            profile.coffee_count,
+            "Coffee count has beed changed",
+        )
 
 
 class RegistrationTests(TestCase):
@@ -73,7 +93,7 @@ class ActivateTests(TestCase):
         user = User.objects.create_user(username="test", password="test123")
 
         response = self.client.get(
-            reverse("users:activate", args=[user.username]),
+            reverse("homepage:activate", args=[user.username]),
         )
         self.assertTemplateUsed(
             response,
@@ -87,7 +107,7 @@ class ActivateTests(TestCase):
         user.save()
 
         response = self.client.get(
-            reverse("users:activate", args=[user.username]),
+            reverse("homepage:activate", args=[user.username]),
         )
         self.assertTemplateUsed(
             response,
@@ -95,5 +115,7 @@ class ActivateTests(TestCase):
         )
 
     def test_unknown_user_activate(self):
-        response = self.client.get(reverse("users:activate", args=["unknown"]))
+        response = self.client.get(
+            reverse("homepage:activate", args=["unknown"])
+        )
         self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)

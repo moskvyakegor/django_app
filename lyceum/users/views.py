@@ -13,17 +13,6 @@ from users.models import Profile, User
 __all__ = ()
 
 
-def activate(request, username: str):
-    user = get_object_or_404(User, username=username)
-    if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(hours=12):
-        messages.error(request, "Ссылка на активацию уже протухла :(")
-        return render(request, "users/activations/fail.html")
-
-    user.is_active = True
-    user.save()
-    return render(request, "users/activations/success.html")
-
-
 def signup(request):
     form = SignUpForm(request.POST or None)
     if form.is_valid():
