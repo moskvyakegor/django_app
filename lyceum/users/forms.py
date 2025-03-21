@@ -37,6 +37,8 @@ class EditProfileForm(UserChangeForm):
         super().__init__(*args, **kwargs)
         if "password" in self.fields:
             del self.fields["password"]
+        if "coffee_count" in self.fields:
+            del self.fields["coffee_count"]
 
         for field in self.visible_fields():
             field.field.widget.attrs["class"] = "form-control"
