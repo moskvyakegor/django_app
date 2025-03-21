@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
 
 from users.forms import EditProfileForm, SignUpForm
@@ -26,10 +27,16 @@ def activate(request, username: str):
 def signup(request):
     form = SignUpForm(request.POST or None)
     if form.is_valid():
-        user = User.objects.create_user(
-            username=form.cleaned_data["username"],
-            password=form.cleaned_data["password_1"],
-        )
+        try:
+            user = User.objects.create_user(
+                username=form.cleaned_data["username"],
+                password=form.cleaned_data["password_1"],
+            )
+        except IntegrityError:
+            messages.error(
+                request, "Пользователь с таким именем уже существует"
+            )
+            return render(request, "users/signup.html", {"form": form})
 
         user.is_active = settings.DEFAULT_USER_IS_ACTIVE
         user.save()
