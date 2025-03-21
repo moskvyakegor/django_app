@@ -20,13 +20,14 @@ def home(request):
 
 
 def activate(request, username: str):
-    user = get_object_or_404(User, username=username)
-    if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(hours=12):
+    if datetime.now(tz=timezone.utc) - request.user.date_joined > timedelta(
+        hours=12
+    ):
         messages.error(request, "Ссылка на активацию уже протухла :(")
         return render(request, "users/activations/fail.html")
 
-    user.is_active = True
-    user.save()
+    request.user.is_active = True
+    request.user.save()
     return render(request, "users/activations/success.html")
 
 
