@@ -19,6 +19,9 @@ def activate(request, username: str):
         return render(request, "users/activations/fail.html")
 
     user.is_active = True
+    Profile.objects.create(
+        birthday=None, image=None, coffee_count=0, user=user
+    )
     user.save()
     return render(request, "users/activations/success.html")
 
@@ -29,11 +32,10 @@ def signup(request):
         user = User.objects.create_user(
             username=form.cleaned_data["username"],
             password=form.cleaned_data["password_1"],
-            is_active=settings.DEFAULT_USER_IS_ACTIVE,
         )
 
-        if not user.is_active:
-            ...  # todo add sending activation emails
+        user.is_active = settings.DEFAULT_USER_IS_ACTIVE
+        user.save()
 
         return render(
             request,
