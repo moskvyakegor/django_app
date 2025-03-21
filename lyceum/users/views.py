@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from users.forms import EditProfileForm, SignUpForm, ViewProfileForm
+from users.forms import EditProfileForm, SignUpForm
 from users.models import Profile, User
 
 
