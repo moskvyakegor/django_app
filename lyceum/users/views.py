@@ -1,5 +1,3 @@
-from datetime import datetime, timedelta, timezone
-
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -19,7 +17,7 @@ def signup(request):
         try:
             user = User.objects.create_user(
                 username=form.cleaned_data["username"],
-                password=form.cleaned_data["password_1"],
+                password=form.cleaned_data["password1"],
             )
         except IntegrityError:
             messages.error(
@@ -63,7 +61,7 @@ def profile(request):
     form = EditProfileForm(
         request.POST or None,
         files=request.FILES or None,
-        instance=profile,
+        instance=request.user,
     )
     if form.is_valid():
         form.save()

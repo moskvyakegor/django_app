@@ -4,8 +4,8 @@ from http import HTTPStatus
 from django.test import TestCase
 from django.urls import reverse
 
-from users.models import Profile, User
 from users.forms import EditProfileForm
+from users.models import Profile, User
 
 
 __all__ = ("RegistrationTests", "ActivateTests")
@@ -116,6 +116,6 @@ class ActivateTests(TestCase):
 
     def test_unknown_user_activate(self):
         response = self.client.get(
-            reverse("homepage:activate", args=["unknown"])
+            reverse("homepage:activate", args=["unknown"]),
         )
         self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)

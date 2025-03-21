@@ -1,4 +1,4 @@
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 
 from django.contrib import messages
@@ -7,8 +7,8 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
-from users.models import User
 from homepage.forms import EchoForm
+from users.models import User
 
 
 __all__ = []
