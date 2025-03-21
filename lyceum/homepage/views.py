@@ -8,7 +8,7 @@ from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
 from homepage.forms import EchoForm
-from users.models import User
+from users.models import Profile
 
 
 __all__ = []
@@ -28,6 +28,13 @@ def activate(request, username: str):
 
     request.user.is_active = True
     request.user.save()
+
+    Profile.objects.create(
+        birthday=None,
+        image=None,
+        coffee_count=0,
+        user=request.user,
+    )
     return render(request, "users/activations/success.html")
 
 

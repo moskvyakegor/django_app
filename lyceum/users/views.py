@@ -29,13 +29,6 @@ def signup(request):
         user.is_active = settings.DEFAULT_USER_IS_ACTIVE
         user.save()
 
-        Profile.objects.create(
-            birthday=None,
-            image=None,
-            coffee_count=0,
-            user=user,
-        )
-
         return render(
             request,
             "users/signup_success.html",
