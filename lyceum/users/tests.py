@@ -4,8 +4,7 @@ from http import HTTPStatus
 from django.test import TestCase
 from django.urls import reverse
 
-from users.forms import EditProfileForm
-from users.models import Profile, User
+from users.models import User
 
 
 __all__ = ("RegistrationTests", "ActivateTests")
