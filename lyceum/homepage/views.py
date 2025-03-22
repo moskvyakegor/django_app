@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_http_methods
@@ -39,7 +40,12 @@ def activate(request, username: str):
     return render(request, "users/activations/success.html")
 
 
+@login_required
 def coffee(request):
+    profile = get_object_or_404(Profile, user=request.user)
+    profile.coffee_count += 1
+    profile.save()
+
     return HttpResponse(content="Я чайник", status=HTTPStatus.IM_A_TEAPOT)
 
 

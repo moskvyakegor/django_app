@@ -35,8 +35,14 @@ class TestHomepage(TestCase):
 
 
 class TestCoffee(TestCase):
+    fixtures = ["users.json"]
+
     def setUp(self):
         self.__client = Client()
+        self.__client.post(
+            reverse("users:login"),
+            data={"username": "timka", "password": "rubin4041"},
+        )
 
     def test_correct_request(self):
         response = self.__client.get(reverse("homepage:coffee"))
