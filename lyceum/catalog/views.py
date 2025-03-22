@@ -9,19 +9,16 @@ __all__ = []
 
 
 def item_list(request):
-    items = Item.objects.published()
-    items_categories = {}
-
-    for item in items:
-        try:
-            items_categories[item.category].append(item)
-        except KeyError:
-            items_categories[item.category] = [item]
+    items = (
+        Item.objects.published()
+        .select_related("category")
+        .order_by("category__name")
+    )
 
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": items_categories.items()},
+        context={"items": items},
     )
 
 

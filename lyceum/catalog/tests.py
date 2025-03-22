@@ -37,7 +37,7 @@ class TestCatalog(TestCase):
 
         self.assertIn("items", response.context)
         items = response.context["items"]
-        expected_count = Category.objects.filter(is_published=True).count()
+        expected_count = Item.objects.filter(is_published=True).count()
         self.assertEqual(
             first=len(items),
             second=expected_count,
@@ -47,7 +47,7 @@ class TestCatalog(TestCase):
 
     def test_items_count_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
-        self.assertEqual(len(response.context["items"]), 2)
+        self.assertEqual(len(response.context["items"]), 5)
 
     def test_items_type_in_context(self):
         response = self.__client.get(reverse("catalog:list-items"))
@@ -56,12 +56,10 @@ class TestCatalog(TestCase):
         items = response.context["items"]
         for item in items:
             self.assertIsInstance(
-                item[0],
-                Category,
-                "Category is not instance of Category",
+                item,
+                Item,
+                "Item is not instance of Item",
             )
-            for i in item[1]:
-                self.assertIsInstance(i, Item, "Item is not instance of Item")
 
     def test_that_is_published_field_is_not_appear(self):
         response = self.client.get(reverse("catalog:item-detail", args=[1]))
