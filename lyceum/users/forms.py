@@ -3,7 +3,6 @@ from django.forms import (
     CharField,
     DateInput,
     ImageField,
-    HiddenInput,
 )
 
 from users.models import Profile, User
