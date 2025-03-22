@@ -3,6 +3,7 @@ from django.forms import (
     CharField,
     DateInput,
     ImageField,
+    HiddenInput,
 )
 
 from users.models import Profile, User
@@ -29,17 +30,15 @@ class EditProfileForm(UserChangeForm):
     birthday = CharField(
         widget=DateInput(attrs={"type": "date"}),
         required=False,
-        label="Дата рождения",
+        label="День рождения",
     )
     image = ImageField(required=False, label="Аватарка")
+    coffee_count = CharField(disabled=True, label="Выпито кофе")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if "password" in self.fields:
             del self.fields["password"]
-
-        if "coffee_count" in self.fields:
-            del self.fields["coffee_count"]
 
         for field in self.visible_fields():
             field.field.widget.attrs["class"] = "form-control"
@@ -51,6 +50,7 @@ class EditProfileForm(UserChangeForm):
             )
             self.fields["first_name"].initial = profile.user.first_name
             self.fields["last_name"].initial = profile.user.last_name
+            self.fields["coffee_count"].initial = profile.coffee_count
 
     class Meta:
         model = User

@@ -99,3 +99,20 @@ class ActivateTests(TestCase):
             reverse("homepage:activate", args=["unknown"]),
         )
         self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+
+
+class ProfileTests(TestCase):
+    fixtures = ["users.json"]
+
+    def test_editing_coffee_count(self):
+        user = User.objects.get(pk=1)
+        self.client.force_login(user)
+
+        response = self.client.post(
+            reverse("users:profile"),
+            {"coffee_count": 10},
+        )
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+        user.refresh_from_db()
+        self.assertNotEqual(user.profile.coffee_count, 10)
