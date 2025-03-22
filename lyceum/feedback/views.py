@@ -22,6 +22,7 @@ def feedback(request):
                 [form.cleaned_data["mail"]],
                 fail_silently=False,
             )
+            form.save()
             return redirect(reverse("feedback:feedback"))
 
     return render(
