@@ -4,21 +4,24 @@ from django.test import Client, TestCase
 from django.test import override_settings
 
 from lyceum.middleware import ReverseMiddleware
+from users.models import User
 
 
 __all__ = ["TestCoffeeReverse"]
 
 
 class TestCoffeeReverse(TestCase):
+    fixtures = ["users.json"]
+
     def setUp(self):
         self.__client = Client()
+        self.__client.force_login(user=User.objects.get(pk=1))
         ReverseMiddleware.count = 0
 
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
-        client = Client()
         for i in range(101):
-            response = client.get("/coffee/")
+            response = self.__client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,
@@ -39,9 +42,8 @@ class TestCoffeeReverse(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_disabled_middleware(self):
-        client = Client()
         for i in range(101):
-            response = client.get("/coffee/")
+            response = self.__client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
                 second=HTTPStatus.IM_A_TEAPOT,

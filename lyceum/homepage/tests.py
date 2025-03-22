@@ -5,6 +5,7 @@ from django.test import override_settings
 from django.urls import reverse
 
 from lyceum.middleware import ReverseMiddleware
+from users.models import User
 
 
 __all__ = ["TestHomepage", "TestCoffee"]
@@ -39,10 +40,8 @@ class TestCoffee(TestCase):
 
     def setUp(self):
         self.__client = Client()
-        self.__client.post(
-            reverse("users:login"),
-            data={"username": "timka", "password": "rubin4041"},
-        )
+        user = User.objects.get(pk=1)
+        self.__client.force_login(user)
 
     def test_correct_request(self):
         response = self.__client.get(reverse("homepage:coffee"))
