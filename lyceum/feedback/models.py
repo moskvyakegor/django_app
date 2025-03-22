@@ -3,11 +3,18 @@ from django.db.models import (
     DateTimeField,
     EmailField,
     Model,
+    TextChoices,
     TextField,
 )
 
 
 __all__ = ["Feedback"]
+
+
+class FeedbackStatus(TextChoices):
+    received = "received", "получено"
+    processing = "processing", "в обработке"
+    done = "done", "ответ дан"
 
 
 class Feedback(Model):
@@ -25,6 +32,13 @@ class Feedback(Model):
     )
     mail = EmailField(
         verbose_name="почта пользователя",
+    )
+    status = CharField(
+        verbose_name="статус",
+        null=False,
+        default=FeedbackStatus.received,
+        choices=FeedbackStatus.choices,
+        max_length=20,
     )
 
     def __str__(self):
