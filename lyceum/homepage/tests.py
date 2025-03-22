@@ -36,15 +36,8 @@ class TestHomepage(TestCase):
 
 
 class TestCoffee(TestCase):
-    fixtures = ["users.json"]
-
-    def setUp(self):
-        self.__client = Client()
-        user = User.objects.get(pk=1)
-        self.__client.force_login(user)
-
     def test_correct_request(self):
-        response = self.__client.get(reverse("homepage:coffee"))
+        response = self.client.get(reverse("homepage:coffee"))
         self.assertEqual(
             first=response.status_code,
             second=HTTPStatus.IM_A_TEAPOT,
