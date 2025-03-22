@@ -31,9 +31,9 @@ class FeedbackStatusLogAdmin(admin.ModelAdmin):
         StatusLog.from_status.field.name,
         StatusLog.to_status.field.name,
         StatusLog.user.field.name,
-        StatusLog.time.field.name,
+        StatusLog.timestamp.field.name,
     )
-    ordering = ("-time",)
+    ordering = ("-timestamp",)
 
     def has_add_permission(self, request):
         return False

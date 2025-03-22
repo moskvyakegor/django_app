@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db.models import (
     CASCADE,
     CharField,
@@ -21,11 +22,11 @@ class FeedbackStatus(TextChoices):
 
 class StatusLog(Model):
     user = ForeignKey(
-        "users.User",
+        User,
         on_delete=CASCADE,
         verbose_name="кто изменил статус",
     )
-    time = DateTimeField(
+    timestamp = DateTimeField(
         auto_now=True,
         verbose_name="время изменения",
     )
