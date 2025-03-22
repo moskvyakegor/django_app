@@ -10,10 +10,18 @@ __all__ = []
 
 def item_list(request):
     items = Item.objects.published()
+    items_categories = {}
+
+    for item in items:
+        try:
+            items_categories[item.category].append(item)
+        except KeyError:
+            items_categories[item.category] = [item]
+
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": list(items)},
+        context={"items": items_categories.items()},
     )
 
 

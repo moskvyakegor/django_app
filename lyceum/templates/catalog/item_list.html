@@ -6,8 +6,12 @@
     <p>Здесь вы можете увидеть все товары, которые есть в нашем замечательном магазине!</p>
 
     <div class="row">
-        {% for item in items %}
-            {% include 'includes/item_card.html' with item=item %}
+        {% for category, items in items %}
+            <h2>{{ category.name }}</h2>
+
+            {% for item in items %}
+                {% include 'includes/item_card.html' with item=item %}
+            {% endfor %}
         {% endfor %}
     </div>
 
