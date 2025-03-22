@@ -40,10 +40,11 @@ def activate(request, username: str):
 
 
 def coffee(request):
-    profile = Profile.objects.filter(user=request.user).first()
-    if profile:
-        profile.coffee_count += 1
-        profile.save()
+    if request.user.id:
+        profile = Profile.objects.filter(user=request.user).first()
+        if profile:
+            profile.coffee_count += 1
+            profile.save()
 
     return HttpResponse(content="Я чайник", status=HTTPStatus.IM_A_TEAPOT)
 
