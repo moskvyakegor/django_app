@@ -16,7 +16,10 @@ class FeedbackForm(ModelForm):
 
     class Meta:
         model = Feedback
-        exclude = [Feedback.id.field.name]
+        exclude = (
+            Feedback.id.field.name,
+            Feedback.status.field.name,
+        )
 
         labels = {
             Feedback.name.field.name: "Имя",
