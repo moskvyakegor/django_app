@@ -1,8 +1,8 @@
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.forms import (
-    CharField,
     DateInput,
-    ImageField,
+    Form,
+    ModelForm,
 )
 
 from users.models import Profile, User
@@ -11,45 +11,57 @@ from users.models import Profile, User
 __all__ = ("SignUpForm",)
 
 
-class SignUpForm(UserCreationForm):
+class BootstrapForm(Form):
     def __init__(self, *args, **kwargs):
-        super(SignUpForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         for field in self.visible_fields():
             field.field.widget.attrs["class"] = "form-control"
 
+
+class SignUpForm(UserCreationForm, BootstrapForm):
     class Meta:
         model = User
         fields = (User.username.field.name,)
 
-    def save(self):
-        super(SignUpForm, self).save()
+
+class EditProfileForm(
+    ModelForm,
+    BootstrapForm,
+):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance and self.instance.birthday:
+            if hasattr(self.instance.birthday, "strftime"):
+                self.initial[Profile.birthday.field.name] = (
+                    self.instance.birthday.strftime("%Y-%m-%d")
+                )
+
+        self.fields[Profile.coffee_count.field.name].disabled = True
+
+    class Meta:
+        model = Profile
+        fields = (
+            Profile.birthday.field.name,
+            Profile.image.field.name,
+            Profile.coffee_count.field.name,
+        )
+
+        widgets = {
+            Profile.birthday.field.name: DateInput(
+                attrs={"type": "date"},
+                format="%Y-%m-%d",
+            ),
+        }
 
 
-class EditProfileForm(UserChangeForm):
-    birthday = CharField(
-        widget=DateInput(attrs={"type": "date"}),
-        required=False,
-        label="День рождения",
-    )
-    image = ImageField(required=False, label="Аватарка")
-    coffee_count = CharField(disabled=True, label="Выпито кофе")
-
+class EditUserForm(
+    UserChangeForm,
+):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if "password" in self.fields:
             del self.fields["password"]
-
-        for field in self.visible_fields():
-            field.field.widget.attrs["class"] = "form-control"
-
-        if self.instance and hasattr(self.instance, "profile"):
-            profile = self.instance.profile
-            self.fields["birthday"].initial = profile.birthday.strftime(
-                "%Y-%m-%d",
-            )
-            self.fields["first_name"].initial = profile.user.first_name
-            self.fields["last_name"].initial = profile.user.last_name
-            self.fields["coffee_count"].initial = profile.coffee_count
 
     class Meta:
         model = User
@@ -60,20 +72,3 @@ class EditProfileForm(UserChangeForm):
             User.last_name.field.name,
         )
         exclude = (User.password.field.name,)
-
-    def save(self, commit=True):
-        user = super().save(commit=False)
-
-        if commit:
-            user.save()
-
-            profile, created = Profile.objects.get_or_create(user=user)
-            if self.cleaned_data["birthday"]:
-                profile.birthday = self.cleaned_data["birthday"]
-
-            if self.cleaned_data["image"]:
-                profile.image = self.cleaned_data["image"]
-
-            profile.save()
-
-        return user

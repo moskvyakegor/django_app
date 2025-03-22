@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
 
-from users.forms import EditProfileForm, SignUpForm
+from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
 
 
@@ -51,20 +51,29 @@ def get_user(request, user_id: int):
 @login_required
 def profile(request):
     profile = get_object_or_404(Profile, user=request.user)
-    form = EditProfileForm(
+    user_form = EditUserForm(
         request.POST or None,
         files=request.FILES or None,
         instance=request.user,
     )
-    if form.is_valid():
-        form.save()
+    profile_form = EditProfileForm(
+        request.POST or None,
+        files=request.FILES or None,
+        instance=profile,
+    )
+    if user_form.is_valid():
+        user_form.save()
         messages.success(request, "Профиль успешно обновлён")
+        if profile_form.is_valid():
+            profile_form.save()
+            return redirect("users:profile")
+
         return redirect("users:profile")
 
     return render(
         request,
         "users/profile.html",
-        {"form": form, "profile": profile},
+        {"form": user_form, "profile_form": profile_form, "profile": profile},
     )
 
 
