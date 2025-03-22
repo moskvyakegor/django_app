@@ -5,7 +5,6 @@ from django.test import override_settings
 from django.urls import reverse
 
 from lyceum.middleware import ReverseMiddleware
-from users.models import User
 
 
 __all__ = ["TestHomepage", "TestCoffee"]
