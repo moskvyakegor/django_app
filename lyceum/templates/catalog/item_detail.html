@@ -7,12 +7,14 @@
 
         <div id="carouselExample" class="carousel slide col">
             <div class="carousel-inner">
+            {% if item.main_image %}
                 <div class="carousel-item active">
                     <a href="{% url 'download:get_image' item.main_image.image.name %}">
                         <img src="{{ item.main_image.image.url }}" class="d-block w-100" alt="Main image">
                     </a>
                     <p>Для скачивания просто нажмите на картинку</p>
                 </div>
+            {% endif %}
                 {% if item.images %}
                     {% for img in item.images.all %}
                     <div class="carousel-item">
