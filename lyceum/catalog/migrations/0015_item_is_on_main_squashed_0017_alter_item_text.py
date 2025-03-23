@@ -43,24 +43,6 @@ class Migration(migrations.Migration):
             ),
         ),
         migrations.AlterField(
-            model_name="item",
-            name="tags",
-            field=models.ManyToManyField(
-                help_text='Выберите тег из списка, или создайте новый при нажатии на "плюсик" справа',
-                related_name="tags",
-                related_query_name="tag",
-                to="catalog.tag",
-                verbose_name="теги",
-            ),
-        ),
-        migrations.AlterField(
-            model_name="itemimage",
-            name="image",
-            field=sorl.thumbnail.fields.ImageField(
-                upload_to="item_subimages", verbose_name="картинка"
-            ),
-        ),
-        migrations.AlterField(
             model_name="itemimage",
             name="item",
             field=models.ForeignKey(
