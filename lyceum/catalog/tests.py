@@ -2,10 +2,8 @@ from http import HTTPStatus
 from uuid import uuid4
 
 from django.core.exceptions import ValidationError
-from django.db import connection
 from django.test import Client, TestCase
 from django.test import override_settings
-from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
 from parameterized import parameterized
@@ -93,24 +91,62 @@ class TestCatalog(TestCase):
             msg="Status code is not 404",
         )
 
-    def test_prefetched_objects_reduce_queries(self):
-        with CaptureQueriesContext(connection) as ctx_no_prefetch:
-            items = Item.objects.all()
-            for item in items:
-                category_name = item.category.name
-                self.assertIsNotNone(category_name)
-
-        with CaptureQueriesContext(connection) as ctx_prefetch:
-            items = Item.objects.select_related("category").all()
-            for item in items:
-                category_name = item.category.name
-                self.assertIsNotNone(category_name)
-
-        self.assertLess(
-            len(ctx_prefetch.captured_queries),
-            len(ctx_no_prefetch.captured_queries),
-            "Prefetching did not reduce the number of database queries",
+    def test_is_published_not_in_item_detail(self):
+        response = self.__client.get(reverse("catalog:item-detail", args=[1]))
+        item = response.context["item"]
+        self.assertNotIn(
+            "is_published",
+            item.__dict__,
+            "is_published field should not be accessible in the item object",
         )
+
+    def test_images_are_loaded_in_item_detail(self):
+        response = self.__client.get(reverse("catalog:item-detail", args=[1]))
+        item = response.context["item"]
+        self.assertIn(
+            "images",
+            item.__dict__["_prefetched_objects_cache"],
+            "Images should be loaded with the item",
+        )
+
+    def test_tags_are_loaded_in_item_detail(self):
+        response = self.__client.get(reverse("catalog:item-detail", args=[1]))
+        item = response.context["item"]
+        self.assertIn(
+            "tags",
+            item.__dict__["_prefetched_objects_cache"],
+            "Tags should be loaded with the item",
+        )
+
+    def test_images_are_not_loaded_in_catalog(self):
+        response = self.__client.get(reverse("catalog:list-items"))
+        items = response.context["items"]
+        for item in items:
+            self.assertNotIn(
+                "images",
+                item.__dict__["_prefetched_objects_cache"],
+                "Images should be loaded with the item",
+            )
+
+    def test_tags_are_loaded_in_catalog(self):
+        response = self.__client.get(reverse("catalog:list-items"))
+        items = response.context["items"]
+        for item in items:
+            self.assertIn(
+                "tags",
+                item.__dict__["_prefetched_objects_cache"],
+                "Images should be loaded with the item",
+            )
+
+    def test_is_published_not_in_catalog(self):
+        response = self.__client.get(reverse("catalog:list-items"))
+        items = response.context["items"]
+        for item in items:
+            self.assertNotIn(
+                "is_published",
+                item.__dict__,
+                "is_published field should not be accessible in the item",
+            )
 
 
 class TestRegularEndpoint(TestCase):
