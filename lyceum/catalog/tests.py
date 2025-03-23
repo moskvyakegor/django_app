@@ -6,6 +6,7 @@ from django.test import Client, TestCase
 from django.test import override_settings
 from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
+from django.utils import timezone
 from parameterized import parameterized
 
 from catalog.models import Category, Item
@@ -147,6 +148,66 @@ class TestCatalog(TestCase):
                 item.__dict__,
                 "is_published field should not be accessible in the item",
             )
+
+
+class TestDifferentCatalogPages(TestCase):
+    fixtures = ["data.json"]
+
+    def test_unverified_items(self):
+        response = self.client.get(reverse("catalog:list-items"))
+        items = response.context["items"]
+        self.assertEqual(
+            len(items),
+            5,
+            "There should be 5 items in the context",
+        )
+
+    def test_friday_items(self):
+        # initial
+        response = self.client.get(reverse("catalog:friday-items"))
+        items = response.context["items"]
+        self.assertEqual(
+            len(items),
+            0,
+            "There should be 5 items in the context",
+        )
+
+        # change edited at friday
+        Item.objects.filter(pk=1).update(
+            updated_at=timezone.datetime(
+                2025,
+                3,
+                21,
+                0,
+                12,
+                0,
+                tzinfo=timezone.get_current_timezone(),
+            ),
+        )
+
+        # test friday items
+        response = self.client.get(reverse("catalog:friday-items"))
+        items = response.context["items"]
+        self.assertEqual(
+            len(items),
+            1,
+            "There should be 1 item in the context",
+        )
+
+    def test_new_items(self):
+        Item.objects.create(
+            name="Test item",
+            text="Test text роскошно",
+            is_published=True,
+            category=Category.objects.get(pk=1),
+        )
+        response = self.client.get(reverse("catalog:new-items"))
+        items = response.context["items"]
+        self.assertEqual(
+            len(items),
+            1,
+            "There should be 1 item in the context",
+        )
 
 
 class TestRegularEndpoint(TestCase):
