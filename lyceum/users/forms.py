@@ -19,7 +19,7 @@ class BootstrapForm(Form):
 
 
 class SignUpForm(UserCreationForm, BootstrapForm):
-    class Meta:
+    class Meta(UserCreationForm.Meta):
         model = User
         fields = (User.username.field.name,)
 
@@ -63,7 +63,7 @@ class EditUserForm(
         if "password" in self.fields:
             del self.fields["password"]
 
-    class Meta:
+    class Meta(UserChangeForm.Meta):
         model = User
         fields = (
             User.username.field.name,
