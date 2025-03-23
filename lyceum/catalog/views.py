@@ -40,6 +40,15 @@ def friday_items(request):
     )
 
 
+def unverified_items(request):
+    items = Item.objects.unverified()
+    return render(
+        request,
+        "catalog/item_list.html",
+        context={"items": items},
+    )
+
+
 def item_detail(request, pk: int):
     queryset = Item.objects.published().prefetch_related(
         Prefetch(

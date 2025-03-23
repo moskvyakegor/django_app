@@ -9,6 +9,7 @@ from django.db.models import (
     BooleanField,
     CASCADE,
     DateTimeField,
+    F,
     ForeignKey,
     IntegerField,
     ManyToManyField,
@@ -16,8 +17,8 @@ from django.db.models import (
     Prefetch,
     SlugField,
 )
-from django.utils.safestring import mark_safe
 from django.utils import timezone
+from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 from sorl.thumbnail import ImageField
 from tinymce.models import HTMLField
@@ -88,6 +89,9 @@ class ItemManager(PublishedManager):
             .order_by("-updated_at")[:5]
         )
 
+    def unverified(self):
+        return self.published().filter(created_at=F("updated_at"))
+
 
 class Item(Core):
     objects = ItemManager()
@@ -154,6 +158,9 @@ class Item(Core):
         null=True,
         blank=True,
     )
+
+    def save(self, *args, **kwargs):
+        super(Item, self).save(*args, **kwargs)
 
     class Meta:
         verbose_name = "товар"
