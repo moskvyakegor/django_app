@@ -1,8 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from feedback.models import Feedback
 from feedback.forms import FeedbackForm
+from feedback.models import Feedback
 
 
 __all__ = ["FeedbackTests"]
