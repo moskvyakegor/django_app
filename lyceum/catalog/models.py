@@ -6,6 +6,7 @@ from django.core.validators import (
 from django.db.models import (
     BooleanField,
     CASCADE,
+    DateTimeField,
     ForeignKey,
     IntegerField,
     ManyToManyField,
@@ -123,6 +124,14 @@ class Item(Core):
     is_on_main = BooleanField(
         verbose_name="отображать на главной",
         default=False,
+    )
+    created_at = DateTimeField(
+        verbose_name="дата создания",
+        auto_now_add=True,
+    )
+    updated_at = DateTimeField(
+        verbose_name="дата обновления",
+        auto_now=True,
     )
 
     class Meta:
