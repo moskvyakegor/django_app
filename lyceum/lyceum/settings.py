@@ -74,7 +74,6 @@ INSTALLED_APPS = [
     "users.apps.UsersConfig",
     # another third-party applications
     "django_cleanup.apps.CleanupConfig",
-    "django_extensions",
 ]
 
 MIDDLEWARE = [
