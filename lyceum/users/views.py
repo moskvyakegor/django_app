@@ -56,7 +56,15 @@ def get_user(request, user_id: int):
 
 @login_required
 def profile(request):
-    profile = get_object_or_404(Profile, user=request.user)
+    profile = Profile.objects.filter(user=request.user).first()
+    if not profile:
+        profile = Profile.objects.create(
+            birthday=None,
+            image=None,
+            coffee_count=0,
+            user=request.user,
+        )
+
     user_form = EditUserForm(
         request.POST or None,
         files=request.FILES or None,
