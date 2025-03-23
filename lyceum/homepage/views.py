@@ -30,12 +30,6 @@ def activate(request, username: str):
     user.is_active = True
     user.save()
 
-    Profile.objects.create(
-        birthday=None,
-        image=None,
-        coffee_count=0,
-        user=user,
-    )
     return render(request, "users/activations/success.html")
 
 
