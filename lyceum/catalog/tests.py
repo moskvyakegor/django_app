@@ -2,8 +2,10 @@ from http import HTTPStatus
 from uuid import uuid4
 
 from django.core.exceptions import ValidationError
+from django.db import connection
 from django.test import Client, TestCase
 from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
 from parameterized import parameterized
@@ -89,6 +91,25 @@ class TestCatalog(TestCase):
             first=response.status_code,
             second=HTTPStatus.NOT_FOUND,
             msg="Status code is not 404",
+        )
+
+    def test_prefetched_objects_reduce_queries(self):
+        with CaptureQueriesContext(connection) as ctx_no_prefetch:
+            items = Item.objects.all()
+            for item in items:
+                category_name = item.category.name
+                self.assertIsNotNone(category_name)
+
+        with CaptureQueriesContext(connection) as ctx_prefetch:
+            items = Item.objects.select_related("category").all()
+            for item in items:
+                category_name = item.category.name
+                self.assertIsNotNone(category_name)
+
+        self.assertLess(
+            len(ctx_prefetch.captured_queries),
+            len(ctx_no_prefetch.captured_queries),
+            "Prefetching did not reduce the number of database queries",
         )
 
 
