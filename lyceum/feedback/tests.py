@@ -1,7 +1,9 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from feedback.models import Feedback
 from feedback.forms import FeedbackForm
+
 
 __all__ = ["FeedbackTests"]
 
@@ -51,6 +53,13 @@ class FeedbackTests(TestCase):
 
         self.assertRedirects(response, reverse("feedback:feedback"))
         self.assertContains(response, "success")
+
+        feedbacks_cnt = Feedback.objects.count()
+        self.assertEqual(
+            feedbacks_cnt,
+            1,
+            f"Expected 1 feedback, got {feedbacks_cnt}",
+        )
 
     def test_submitting_invalid_mail(self):
         response = self.client.get(reverse("feedback:feedback"))
