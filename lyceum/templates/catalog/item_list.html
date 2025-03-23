@@ -6,14 +6,15 @@
     <p>Здесь вы можете увидеть все товары, которые есть в нашем замечательном магазине!</p>
 
     <div class="row">
-        {% regroup items|dictsort:"category.name" by category as category_list %}
-        {% for category_group in category_list %}
-            <h2>{{ category_group.grouper.name }}</h2>
-
-            {% for item in category_group.list %}
+        {% with current_category=None %}
+            {% for item in items %}
+                {% ifchanged item.category.name %}
+                    <h2>{{ item.category.name }}</h2>
+                {% endifchanged %}
+                
                 {% include 'includes/item_card.html' with item=item %}
             {% endfor %}
-        {% endfor %}
+        {% endwith %}
     </div>
 
 {% endblock %}
