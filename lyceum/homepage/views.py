@@ -8,7 +8,7 @@ from django.views.decorators.http import require_http_methods
 
 from catalog.models import Item
 from homepage.forms import EchoForm
-from users.models import Profile, User
+from users.models import User
 
 
 __all__ = []
@@ -35,10 +35,8 @@ def activate(request, username: str):
 
 def coffee(request):
     if request.user.id:
-        profile = Profile.objects.filter(user=request.user).first()
-        if profile:
-            profile.coffee_count += 1
-            profile.save()
+        request.user.profile.coffee_count += 1
+        request.user.profile.save()
 
     return HttpResponse(content="Я чайник", status=HTTPStatus.IM_A_TEAPOT)
 
