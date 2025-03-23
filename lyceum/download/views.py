@@ -16,8 +16,8 @@ def get_image(request, image_path):
     elif image_path.startswith("item_images"):
         get_object_or_404(ItemImage, image=image_path)
 
-    full_path = os.path.join(settings.MEDIA_ROOT, image_path)
-    if not os.path.exists(full_path):
+    full_path = settings.MEDIA_ROOT / image_path
+    if not full_path.exists():
         raise Http404("Image file not found")
 
     return FileResponse(open(full_path, "rb"), as_attachment=True)
