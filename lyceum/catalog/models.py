@@ -145,10 +145,14 @@ class Item(Core):
     created_at = DateTimeField(
         verbose_name="дата создания",
         auto_now_add=True,
+        null=True,
+        blank=True,
     )
     updated_at = DateTimeField(
         verbose_name="дата обновления",
         auto_now=True,
+        null=True,
+        blank=True,
     )
 
     class Meta:
