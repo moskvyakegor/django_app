@@ -9,11 +9,7 @@ __all__ = []
 
 
 def item_list(request):
-    items = (
-        Item.objects.published()
-        .select_related("category")
-        .order_by("category__name")
-    )
+    items = Item.objects.published()
 
     return render(
         request,

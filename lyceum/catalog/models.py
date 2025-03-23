@@ -53,6 +53,8 @@ class ItemManager(PublishedManager):
         queryset = queryset.prefetch_related(
             Prefetch(Item.tags.field.name, queryset=tag_queryset),
         )
+        queryset = queryset.select_related("category")
+        queryset = queryset.order_by("category__name")
 
         return queryset.only(
             Item.id.field.name,
