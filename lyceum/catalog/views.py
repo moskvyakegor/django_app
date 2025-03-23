@@ -22,6 +22,15 @@ def item_list(request):
     )
 
 
+def new_items(request):
+    items = Item.objects.new()
+    return render(
+        request,
+        "catalog/item_list.html",
+        context={"items": items},
+    )
+
+
 def item_detail(request, pk: int):
     queryset = Item.objects.published().prefetch_related(
         Prefetch(

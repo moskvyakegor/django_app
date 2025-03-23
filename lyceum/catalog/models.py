@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.core.files.base import ContentFile
 from django.core.validators import (
     MaxValueValidator,
@@ -15,6 +17,7 @@ from django.db.models import (
     SlugField,
 )
 from django.utils.safestring import mark_safe
+from django.utils import timezone
 from sorl.thumbnail import get_thumbnail
 from sorl.thumbnail import ImageField
 from tinymce.models import HTMLField
@@ -69,6 +72,13 @@ class ItemManager(PublishedManager):
             .order_by(
                 Item.name.field.name,
             )
+        )
+
+    def new(self):
+        return (
+            self.published()
+            .filter(created_at__gte=timezone.now() - timedelta(days=7))
+            .order_by("?")[:5]
         )
 
 
