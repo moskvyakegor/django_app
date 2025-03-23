@@ -1,10 +1,9 @@
 from django.http import FileResponse
-from django.shortcuts import render
 
 from catalog.models import ItemImage, MainImage
 
 
-__all__ = ("download_item_image", "download_main_image", "get_image")
+__all__ = ("get_image",)
 
 
 def get_image(request, image_path):
