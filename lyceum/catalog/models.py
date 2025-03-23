@@ -81,6 +81,13 @@ class ItemManager(PublishedManager):
             .order_by("?")[:5]
         )
 
+    def friday(self):
+        return (
+            self.published()
+            .filter(updated_at__week_day=6)
+            .order_by("-updated_at")[:5]
+        )
+
 
 class Item(Core):
     objects = ItemManager()
