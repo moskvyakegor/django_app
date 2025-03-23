@@ -1,9 +1,9 @@
 from django.urls import path
 
-from download.views import download_image
+from download.views import get_image
 
 app_name = "download"
 
 urlpatterns = [
-    path("<str:image_path>/", download_image, name="download_image"),
+    path("<path:image_path>", get_image, name="get_image"),
 ]

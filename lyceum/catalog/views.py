@@ -57,6 +57,7 @@ def item_detail(request, pk: int):
     )
 
     item = get_object_or_404(queryset, pk=pk)
+    print(item.main_image.image.name.split("/")[-1])
     return render(
         request,
         "catalog/item_detail.html",
