@@ -6,6 +6,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_http_methods
 
+from catalog.models import Item
 from homepage.forms import EchoForm
 from users.models import User
 
