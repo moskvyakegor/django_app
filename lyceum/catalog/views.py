@@ -1,9 +1,5 @@
-from django.db.models import Prefetch
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, render
-
-from catalog.models import Category, Item, ItemImage
-
+from django.shortcuts import render
 
 __all__ = []
 
