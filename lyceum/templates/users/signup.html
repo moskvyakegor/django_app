@@ -1,9 +1,8 @@
 {% extends 'base.html' %}
-{% load i18n %}
 
 {% block content %}
 
-<h1>{% trans "Регистрация" %}</h1>
+<h1>Регистрация</h1>
 
 {% if messages %}
     {% for message in messages %}
@@ -16,7 +15,7 @@
 <form method="post" class="container">
     {% csrf_token %}
     {{ form }}
-    <button type="submit" class="btn btn-primary m-3">{% trans "Зарегистрироваться" %}</button>
+    <button type="submit" class="btn btn-primary m-3">Зарегистрироваться</button>
 </form>
 
 {% endblock%}

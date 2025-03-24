@@ -1,6 +1,5 @@
 {% extends 'base.html' %}
 {% load static %}
-{% load i18n %}
 
 {% block content %}
 
@@ -10,7 +9,7 @@
             <div class="carousel-inner">
             <div class="carousel-item active">
                     <img src="{% static 'favicon/favicon.svg' %}" class="d-block w-100" alt="Main image">
-                    <p>{% trans "Для скачивания просто нажмите на картинку" %}</p>
+                    <p>Для скачивания просто нажмите на картинку</p>
                 </div>
                 {% if item.images %}
                     {% for img in item.images.all %}
@@ -18,18 +17,18 @@
                         <a href="{% url 'download:get_image' img.image.name %}">
                             <img src="{{ img.image.url }}" class="d-block w-100" alt="Item image">
                         </a>
-                        <p>{% trans "Для скачивания просто нажмите на картинку" %}</p>
+                        <p>Для скачивания просто нажмите на картинку</p>
                     </div>
                     {% endfor %}
                 {% endif %}
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">{% trans "Предыдущее" %}</span>
+                <span class="visually-hidden">Предыдущее</span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">{% trans "Следующее" %}</span>
+                <span class="visually-hidden">Дальше</span>
             </button>
         </div>
 
@@ -38,12 +37,12 @@
             <p>123123213213123</p>
 
             <div class="container">
-                <h3>{% trans "Категория" %}</h3>
+                <h3>Категория</h3>
                 <p>123213213123123123123213</p>
             </div>
 
             <div class="container">
-                <h3>{% trans "Теги" %}</h3>
+                <h3>Теги</h3>
                 <p>
                     <small class="text-body-secondary">12321321</small>
                 </p>
