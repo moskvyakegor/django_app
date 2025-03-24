@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Пользователь</h1>
+<h1>{% trans "Пользователь" %}</h1>
 <div class="row">
 
         <div class="col">
@@ -16,29 +17,29 @@
         </div>
 
         <div class="col">
-            <h1>Основная информация</h1>
+            <h1>{% trans "Основная информация" %}</h1>
             
             <div class="container">
-                <h3>Полное имя</h3>
+                <h3>{% trans "Полное имя" %}</h3>
                 {% if user.get_full_name %}
                     <p>{{ user.get_full_name }}</p>
                 {% else %}
-                    <p><i>не указано</i></p>
+                    <p><i>{% trans "не указано" %}</i></p>
                 {% endif %}
             </div>
 
             <div class="container">
-                <h3>Почта</h3>
+                <h3>{% trans "Почта" %}</h3>
                 <p>{{ user.email }}</p>
             </div>
 
             <div class="container">
-                <h3>День рождения</h3>
+                <h3>{% trans "День рождения" %}</h3>
                 <p>{{ profile.birthday|date:"d M Y" }}</p>
             </div>
             
             <div class="container">
-                <h3>Сколько кофе выпил</h3>
+                <h3>{% trans "Сколько кофе выпил" %}</h3>
                 <p>{{ profile.coffee_count }}</p>
             </div>
         </div>

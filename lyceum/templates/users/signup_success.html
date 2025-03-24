@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-
+{% load i18n %}
 {% block content %}
 
-<h1>Активация аккаунта</h1>
-<p>Перейдите по <a href="{% url 'homepage:activate' username %}">ссылке</a></p>
+<h1>{% trans "Активация аккаунта" %}</h1>
+<p>{% trans "Перейдите по <a href='{% url 'homepage:activate' username %}'>ссылке</a>" %}</p>
 {% endblock%}

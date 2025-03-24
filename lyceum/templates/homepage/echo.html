@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 <form method="post" class="container" action="{% url 'homepage:submit_echo' %}">
     {% csrf_token %}
     {{ form|as_bootstrap }}
-    <button type="submit" class="btn btn-primary m-3">Отправить</button>
+    <button type="submit" class="btn btn-primary m-3">{% trans "Отправить" %}</button>
 </form>
 {% endblock %}

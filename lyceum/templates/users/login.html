@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Вход</h1>
+<h1>{% trans "Войти" %}</h1>
 
 {% if messages %}
     {% for message in messages %}
@@ -16,9 +17,9 @@
 <form method="post" class="container">
     {% csrf_token %}
     {{ form|as_bootstrap }}
-    <button type="submit" class="btn btn-primary m-3">Войти</button>
+    <button type="submit" class="btn btn-primary m-3">{% trans "Войти" %}</button>
 
-    <a href="{% url 'users:signup' %}" class="btn btn-secondary">Зарегистрироваться</a>
+    <a href="{% url 'users:signup' %}" class="btn btn-secondary">{% trans "Зарегистрироваться" %}</a>
 </form>
 
 {% endblock%}

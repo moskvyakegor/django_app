@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Профиль успешно активирован!</h1>
-<p>Теперь вы можете войти</p>
+<h1>{% trans "Профиль успешно активирован" %}</h1>
+<p>{% trans "Теперь вы можете войти" %}</p>
 
 {% endblock%}

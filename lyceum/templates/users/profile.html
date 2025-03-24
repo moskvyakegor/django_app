@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Профиль</h1>
+<h1>{% trans "Профиль" %}</h1>
 
 {% if messages %}
     {% for message in messages %}
@@ -14,7 +15,7 @@
     {% endfor %}
 {% endif %}
 
-<p>Выпито кофе: {{ profile.coffee_count }}</p>
+<p>{% trans "Выпито кофе" %}: {{ profile.coffee_count }}</p>
 
 <div class="row">
 
@@ -25,16 +26,16 @@
                 <img src="{% static 'favicon/favicon.svg' %}" class="img-thumbnail" alt="No image">
             {% endif %}
 
-            <a class="btn btn-primary" href="{% url 'homepage:coffee' %}">Выпить кофе</a>
+            <a class="btn btn-primary" href="{% url 'homepage:coffee' %}">{% trans "Выпить кофе" %}</a>
         </div>
 
         <div class="col">
-            <h1>Редактирование</h1>
+            <h1>{% trans "Редактирование" %}</h1>
             <form method="post" class="container" enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ form|as_bootstrap }}
                 {{ profile_form|as_bootstrap }}
-                <button type="submit" class="btn btn-primary m-3">Изменить</button>
+                <button type="submit" class="btn btn-primary m-3">{% trans "Изменить" %}</button>
             </form>
         </div>
 
