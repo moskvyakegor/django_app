@@ -2,65 +2,48 @@ from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 
-from catalog.models import Item, ItemImage
+from catalog.models import Category, Item, ItemImage
 
 
 __all__ = []
 
 
 def item_list(request):
-    items = Item.objects.published()
-
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": items},
+        context={"items": []},
     )
 
 
 def new_items(request):
-    items = Item.objects.new()
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": items},
+        context={"items": []},
     )
 
 
 def friday_items(request):
-    items = Item.objects.friday()
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": items},
+        context={"items": []},
     )
 
 
 def unverified_items(request):
-    items = Item.objects.unverified()
     return render(
         request,
         "catalog/item_list.html",
-        context={"items": items},
+        context={"items": []},
     )
 
 
 def item_detail(request, pk: int):
-    queryset = Item.objects.published().prefetch_related(
-        Prefetch(
-            Item.images.field.related_query_name(),
-            queryset=ItemImage.objects.only(
-                ItemImage.image.field.name,
-                ItemImage.item.field.name,
-            ),
-        ),
-    )
-
-    item = get_object_or_404(queryset, pk=pk)
     return render(
         request,
         "catalog/item_detail.html",
-        context={"item": item},
     )
 
 
