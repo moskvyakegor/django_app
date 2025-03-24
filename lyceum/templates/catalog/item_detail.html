@@ -7,10 +7,14 @@
 
         <div id="carouselExample" class="carousel slide col">
             <div class="carousel-inner">
-            <div class="carousel-item active">
-                    <img src="{% static 'favicon/favicon.svg' %}" class="d-block w-100" alt="Main image">
+            {% if item.main_image %}
+                <div class="carousel-item active">
+                    <a href="{% url 'download:get_image' item.main_image.image.name %}">
+                        <img src="{{ item.main_image.image.url }}" class="d-block w-100" alt="Main image">
+                    </a>
                     <p>Для скачивания просто нажмите на картинку</p>
                 </div>
+            {% endif %}
                 {% if item.images %}
                     {% for img in item.images.all %}
                     <div class="carousel-item">
@@ -33,18 +37,20 @@
         </div>
 
         <div class="col">
-            <h1>123</h1>
-            <p>123123213213123</p>
+            <h1>{{ item.name}}</h1>
+            <p>{{ item.text|safe }}</p>
 
             <div class="container">
                 <h3>Категория</h3>
-                <p>123213213123123123123213</p>
+                <p>{{ item.category.name }}</p>
             </div>
 
             <div class="container">
                 <h3>Теги</h3>
                 <p>
-                    <small class="text-body-secondary">12321321</small>
+                    {% for tag in item.tags.all %}
+                        <small class="text-body-secondary">{{ tag.name }}</small>
+                    {% endfor %}
                 </p>
             </div>
         </div>

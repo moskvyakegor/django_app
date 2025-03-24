@@ -15,7 +15,8 @@ __all__ = []
 
 
 def home(request):
-    return render(request, "homepage/main.html", context={"items": []})
+    items = Item.objects.on_main()
+    return render(request, "homepage/main.html", context={"items": items})
 
 
 def activate(request, username: str):
