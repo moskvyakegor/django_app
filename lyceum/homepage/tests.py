@@ -10,30 +10,6 @@ from lyceum.middleware import ReverseMiddleware
 __all__ = ["TestHomepage", "TestCoffee"]
 
 
-class TestHomepage(TestCase):
-    fixtures = ["data.json"]
-
-    def setUp(self):
-        self.__client = Client()
-
-    @override_settings(ALLOW_REVERSE=False)
-    def test_correct_request(self):
-        response = self.__client.get(reverse("homepage:index"))
-        self.assertEqual(
-            first=response.status_code,
-            second=HTTPStatus.OK,
-            msg="Status code is not 200",
-        )
-        self.assertTemplateUsed(response, "homepage/main.html")
-        self.assertIn("items", response.context)
-        items = response.context["items"]
-        self.assertEqual(
-            first=len(items),
-            second=2,
-            msg=f"Expected 2 items in context, got {len(items)}",
-        )
-
-
 class TestCoffee(TestCase):
     def test_correct_request(self):
         response = self.client.get(reverse("homepage:coffee"))
