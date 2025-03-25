@@ -41,6 +41,11 @@
             <p>{{ item.text|safe }}</p>
 
             <div class="container">
+                <h3>Оценки</h3>
+                <p>Средняя оценка {{ item.avg_rate }}. Всего оценили товар - {{ item.rates_count }} чел.</p>
+            </div>
+
+            <div class="container">
                 <h3>Категория</h3>
                 <p>{{ item.category.name }}</p>
             </div>
