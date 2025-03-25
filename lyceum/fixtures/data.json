@@ -182,8 +182,7 @@
   "model": "catalog.mainimage",
   "pk": 1,
   "fields": {
-    "image": "Снимок_экрана_2024-11-06_в_17.39.47.png",
-    "x300_image": "cache/19/d3/19d3badca0b177cb550c3ac2ebd6f626_UOJcIQ4.jpg"
+    "image": "Снимок_экрана_2024-11-06_в_17.39.47.png"
   }
 }
 ]

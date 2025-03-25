@@ -13,18 +13,16 @@ from django.db.models import (
     ForeignKey,
     IntegerField,
     ManyToManyField,
-    Model,
     Prefetch,
     SlugField,
 )
 from django.utils import timezone
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
-from sorl.thumbnail import ImageField
 from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
-from core.models import Core, PublishedManager
+from core.models import Core, ImageModel, PublishedManager
 
 
 __all__ = ["Category", "Item", "ItemImage", "Tag"]
@@ -210,16 +208,12 @@ class Category(Core):
         ordering = ("weight", "id")
 
 
-class ItemImage(Model):
+class ItemImage(ImageModel):
     item = ForeignKey(
         "Item",
         on_delete=CASCADE,
         verbose_name="товар",
         related_query_name="item",
-    )
-    image = ImageField(
-        verbose_name="картинка",
-        upload_to="item_subimages",
     )
 
     def __str__(self):
@@ -238,17 +232,10 @@ class ItemImage(Model):
         verbose_name_plural = "картинки товаров"
 
 
-class MainImage(Model):
-    image = ImageField(verbose_name="картинка", upload_to="main_images")
-    x300_image = ImageField(
-        verbose_name="обрезанная картинка",
-        help_text=(
-            "Сюда сохраняется картинка,"
-            " которая сохраняется в размере 300x300"
-        ),
-        blank=True,
-        editable=False,
-    )
+class MainImage(ImageModel):
+    @property
+    def x300_image(self):
+        return get_thumbnail(self.image, "300", quality=51, crop="center")
 
     def get_image_x300(self):
         return get_thumbnail(self.image, "300", quality=51, crop="center")

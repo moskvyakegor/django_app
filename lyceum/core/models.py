@@ -1,5 +1,11 @@
 from django.core.exceptions import ValidationError
-from django.db.models import BooleanField, CharField, Manager, Model
+from django.db.models import (
+    BooleanField,
+    CharField,
+    ImageField,
+    Manager,
+    Model,
+)
 
 from core.utils import normalize_name
 
@@ -54,6 +60,17 @@ class Core(Model):
 
     def __str__(self):
         return self.name[:15]
+
+    class Meta:
+        abstract = True
+
+
+class ImageModel(Model):
+    image = ImageField(
+        verbose_name="картинка",
+        help_text="Ссылка на картинку",
+        upload_to="images",
+    )
 
     class Meta:
         abstract = True
