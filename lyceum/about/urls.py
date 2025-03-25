@@ -1,12 +1,12 @@
 from django.urls import path
 
-from about.views import description
+from about.views import AboutView
 
 
-__all__ = ["app_name", "urlpatterns"]
+__all__ = ("app_name", "urlpatterns")
 
 
 app_name = "about"
 urlpatterns = [
-    path("", description, name="index"),
+    path("", AboutView.as_view(), name="index"),
 ]
