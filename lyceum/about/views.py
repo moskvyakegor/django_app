@@ -1,8 +1,8 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
 
-__all__ = []
+__all__ = ("AboutView",)
 
 
-def description(request):
-    return render(request, "about/about.html")
+class AboutView(TemplateView):
+    template_name = "about/about.html"

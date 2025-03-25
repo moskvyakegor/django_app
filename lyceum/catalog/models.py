@@ -13,18 +13,17 @@ from django.db.models import (
     ForeignKey,
     IntegerField,
     ManyToManyField,
-    Model,
+    OneToOneField,
     Prefetch,
     SlugField,
 )
 from django.utils import timezone
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
-from sorl.thumbnail import ImageField
 from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
-from core.models import Core, PublishedManager
+from core.models import Core, ImageModel, PublishedManager
 from rating.models import UserRate
 
 
@@ -33,38 +32,41 @@ __all__ = ["Category", "Item", "ItemImage", "Tag"]
 
 class ItemManager(PublishedManager):
     def published(self):
-        queryset = self.get_queryset().filter(
-            is_published=True,
-            category__is_published=True,
-        )
-
-        queryset = queryset.order_by(
-            f"{Item.category.field.name}__{Category.name.field.name}",
-            Item.name.field.name,
-        )
-
-        queryset = queryset.select_related(
-            Item.category.field.name,
-            Item.main_image.field.name,
-        )
-
         tag_queryset = Tag.objects.filter(is_published=True).only(
             Tag.name.field.name,
         )
-        queryset = queryset.prefetch_related(
-            Prefetch(Item.tags.field.name, queryset=tag_queryset),
-        )
-        queryset = queryset.select_related("category")
-        queryset = queryset.order_by("category__name")
 
-        return queryset.only(
-            Item.id.field.name,
-            Item.name.field.name,
-            Item.text.field.name,
-            Item.main_image.field.name,
-            Item.category.field.name,
-            f"{Item.category.field.name}__{Category.name.field.name}",
-            f"{Item.tags.field.name}__{Tag.name.field.name}",
+        queryset = (
+            self.get_queryset()
+            .filter(
+                is_published=True,
+                category__is_published=True,
+            )
+            .select_related(
+                Item.category.field.name,
+                Item.main_image.field.name,
+                Item.category.field.name,
+            )
+        )
+
+        return (
+            queryset.prefetch_related(
+                Prefetch(Item.tags.field.name, queryset=tag_queryset),
+            )
+            .order_by(
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                Item.name.field.name,
+                "category__name",
+            )
+            .only(
+                Item.id.field.name,
+                Item.name.field.name,
+                Item.text.field.name,
+                Item.main_image.field.name,
+                Item.category.field.name,
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                f"{Item.tags.field.name}__{Tag.name.field.name}",
+            )
         )
 
     def on_main(self):
@@ -126,7 +128,7 @@ class Item(Core):
         ),
         related_query_name="tag",
     )
-    main_image = ForeignKey(
+    main_image = OneToOneField(
         "MainImage",
         verbose_name="главная картинка",
         on_delete=CASCADE,
@@ -225,16 +227,12 @@ class Category(Core):
         ordering = ("weight", "id")
 
 
-class ItemImage(Model):
+class ItemImage(ImageModel):
     item = ForeignKey(
         "Item",
         on_delete=CASCADE,
         verbose_name="товар",
         related_query_name="item",
-    )
-    image = ImageField(
-        verbose_name="картинка",
-        upload_to="item_subimages",
     )
 
     def __str__(self):
@@ -253,17 +251,10 @@ class ItemImage(Model):
         verbose_name_plural = "картинки товаров"
 
 
-class MainImage(Model):
-    image = ImageField(verbose_name="картинка", upload_to="main_images")
-    x300_image = ImageField(
-        verbose_name="обрезанная картинка",
-        help_text=(
-            "Сюда сохраняется картинка,"
-            " которая сохраняется в размере 300x300"
-        ),
-        blank=True,
-        editable=False,
-    )
+class MainImage(ImageModel):
+    @property
+    def x300_image(self):
+        return get_thumbnail(self.image, "300", quality=51, crop="center")
 
     def get_image_x300(self):
         return get_thumbnail(self.image, "300", quality=51, crop="center")

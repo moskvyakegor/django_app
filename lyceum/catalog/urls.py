@@ -2,12 +2,12 @@ from django.urls import path, re_path, register_converter
 
 from catalog.converters import NumberConverter
 from catalog.views import (
-    friday_items,
-    item_detail,
-    item_list,
-    new_items,
-    re_number,
-    unverified_items,
+    ItemDetailView,
+    ListFridayItems,
+    ListItemView,
+    ListNewItems,
+    ListUnverifiedItems,
+    ReNumberView,
 )
 
 
@@ -19,11 +19,23 @@ register_converter(NumberConverter, "num")
 
 app_name = "catalog"
 urlpatterns = [
-    path("", item_list, name="list-items"),
-    path("new/", new_items, name="new-items"),
-    path("unverified/", unverified_items, name="unverified-items"),
-    path("friday/", friday_items, name="friday-items"),
-    path("<int:pk>/", item_detail, name="item-detail"),
-    re_path(r"^re/(?P<number>0*[1-9][0-9]*)/$", re_number, name="re-number"),
-    path("converter/<num:number>/", re_number, name="converter-number"),
+    path("", ListItemView.as_view(), name="list-items"),
+    path("new/", ListNewItems.as_view(), name="new-items"),
+    path(
+        "unverified/",
+        ListUnverifiedItems.as_view(),
+        name="unverified-items",
+    ),
+    path("friday/", ListFridayItems.as_view(), name="friday-items"),
+    path("<int:pk>/", ItemDetailView.as_view(), name="item-detail"),
+    re_path(
+        r"^re/(?P<number>0*[1-9][0-9]*)/$",
+        ReNumberView.as_view(),
+        name="re-number",
+    ),
+    path(
+        "converter/<num:number>/",
+        ReNumberView.as_view(),
+        name="converter-number",
+    ),
 ]

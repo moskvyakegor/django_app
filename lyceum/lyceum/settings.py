@@ -4,6 +4,8 @@ from pathlib import Path
 from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
+from lyceum.utils import load_bool_value
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -11,25 +13,13 @@ load_dotenv(override=False)
 
 # common settings
 SECRET_KEY = getenv("DJANGO_SECRET_KEY", "THIS_IS_NOT_SECRET_KEY")
-DEBUG = getenv("DJANGO_DEBUG", "false").lower() in ("true", "1", "yes", "y")
+DEBUG = load_bool_value("DJANGO_DEBUG", False)
 ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
-ALLOW_REVERSE = getenv("DJANGO_ALLOW_REVERSE", "true").lower() in (
-    "true",
-    "",
-    "yes",
-    "1",
-    "y",
-)
-DEFAULT_USER_IS_ACTIVE = getenv(
+ALLOW_REVERSE = load_bool_value("DJANGO_ALLOW_REVERSE", True)
+DEFAULT_USER_IS_ACTIVE = load_bool_value(
     "DJANGO_DEFAULT_USER_IS_ACTIVE",
-    str(DEBUG),
-).lower() in (
-    "true",
-    "",
-    "yes",
-    "1",
-    "y",
+    DEBUG,
 )
 
 INTERNAL_IPS = [

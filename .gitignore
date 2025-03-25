@@ -183,6 +183,7 @@ lyceum/media/cache/*
 lyceum/media/main_images/*
 lyceum/media/item_subimages/*
 lyceum/media/users/*
+lyceum/media/images/*
 
 # mail 
 lyceum/send_mail/*
