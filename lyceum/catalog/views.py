@@ -62,6 +62,13 @@ def item_detail(request, pk: int):
 
     item = get_object_or_404(queryset, pk=pk)
 
+    if not request.user.is_authenticated:
+        return render(
+            request,
+            "catalog/item_detail.html",
+            context={"item": item, "form": None},
+        )
+
     user_rate = UserRate.objects.filter(user=request.user, item=item).first()
     if user_rate:
         form.fields["rate"].initial = user_rate.rate

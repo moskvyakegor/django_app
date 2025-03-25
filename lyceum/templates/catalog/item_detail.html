@@ -68,14 +68,16 @@
                 </p>
             </div>
 
-            <div class="container">
-                <h3>Оставить отзыв</h3>
-                <form method="post" class="container">
-                    {% csrf_token %}
-                    {{ form|as_bootstrap }}
-                    <button type="submit" class="btn btn-primary m-3">Отправить</button>
-                </form>
-            </div>
+            {% if user.id %}
+                <div class="container">
+                    <h3>Оставить отзыв</h3>
+                    <form method="post" class="container">
+                        {% csrf_token %}
+                        {{ form|as_bootstrap }}
+                        <button type="submit" class="btn btn-primary m-3">Отправить</button>
+                    </form>
+                </div>
+            {% endif %}
         </div>
 
     </div>
