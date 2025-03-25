@@ -66,7 +66,7 @@ def item_detail(request, pk: int):
         return render(
             request,
             "catalog/item_detail.html",
-            context={"item": item, "form": None},
+            context={"item": item},
         )
 
     user_rate = UserRate.objects.filter(user=request.user, item=item).first()
