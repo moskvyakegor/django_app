@@ -31,38 +31,41 @@ __all__ = ["Category", "Item", "ItemImage", "Tag"]
 
 class ItemManager(PublishedManager):
     def published(self):
-        queryset = self.get_queryset().filter(
-            is_published=True,
-            category__is_published=True,
-        )
-
-        queryset = queryset.order_by(
-            f"{Item.category.field.name}__{Category.name.field.name}",
-            Item.name.field.name,
-        )
-
-        queryset = queryset.select_related(
-            Item.category.field.name,
-            Item.main_image.field.name,
-        )
-
         tag_queryset = Tag.objects.filter(is_published=True).only(
             Tag.name.field.name,
         )
-        queryset = queryset.prefetch_related(
-            Prefetch(Item.tags.field.name, queryset=tag_queryset),
-        )
-        queryset = queryset.select_related("category")
-        queryset = queryset.order_by("category__name")
 
-        return queryset.only(
-            Item.id.field.name,
-            Item.name.field.name,
-            Item.text.field.name,
-            Item.main_image.field.name,
-            Item.category.field.name,
-            f"{Item.category.field.name}__{Category.name.field.name}",
-            f"{Item.tags.field.name}__{Tag.name.field.name}",
+        queryset = (
+            self.get_queryset()
+            .filter(
+                is_published=True,
+                category__is_published=True,
+            )
+            .select_related(
+                Item.category.field.name,
+                Item.main_image.field.name,
+                Item.category.field.name,
+            )
+        )
+
+        return (
+            queryset.prefetch_related(
+                Prefetch(Item.tags.field.name, queryset=tag_queryset),
+            )
+            .order_by(
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                Item.name.field.name,
+                "category__name",
+            )
+            .only(
+                Item.id.field.name,
+                Item.name.field.name,
+                Item.text.field.name,
+                Item.main_image.field.name,
+                Item.category.field.name,
+                f"{Item.category.field.name}__{Category.name.field.name}",
+                f"{Item.tags.field.name}__{Tag.name.field.name}",
+            )
         )
 
     def on_main(self):
