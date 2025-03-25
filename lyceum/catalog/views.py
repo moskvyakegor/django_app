@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.db.models import Prefetch
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, render, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 
 from catalog.forms import RateForm
 from catalog.models import Item, ItemImage
