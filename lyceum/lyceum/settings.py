@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "download.apps.DownloadConfig",
     "feedback.apps.FeedbackConfig",
     "homepage.apps.HomepageConfig",
+    "rating.apps.RatingConfig",
     "users.apps.UsersConfig",
     # another third-party applications
     "django_cleanup.apps.CleanupConfig",
