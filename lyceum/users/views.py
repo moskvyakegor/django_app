@@ -1,19 +1,24 @@
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DetailView, ListView, TemplateView
 
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
 
 
-__all__ = ()
+__all__ = ("ProfileView", "SignupView", "UserDetailView", "UserListView")
 
 
-def signup(request):
-    form = SignUpForm(request.POST or None)
-    if form.is_valid():
+class SignupView(CreateView):
+    form_class = SignUpForm
+    template_name = "users/signup.html"
+    success_url = reverse_lazy("homepage:homepage")
+
+    def form_valid(self, form):
         try:
             user = User.objects.create_user(
                 username=form.cleaned_data["username"],
@@ -27,70 +32,87 @@ def signup(request):
             )
         except IntegrityError:
             messages.error(
-                request,
+                self.request,
                 "Пользователь с таким именем уже существует",
             )
-            return render(request, "users/signup.html", {"form": form})
+            return render(self.request, "users/signup.html", {"form": form})
 
         user.is_active = settings.DEFAULT_USER_IS_ACTIVE
         user.save()
 
         return render(
-            request,
+            self.request,
             "users/signup_success.html",
             {"username": user.username},
         )
 
-    return render(request, "users/signup.html", {"form": form})
+
+class UserDetailView(DetailView):
+    model = User
+    template_name = "users/user.html"
+    pk_url_kwarg = "user_id"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["profile"] = get_object_or_404(Profile, user=self.object)
+        return context
 
 
-def get_user(request, user_id: int):
-    profile = get_object_or_404(Profile, user_id=user_id)
-    user = get_object_or_404(User, id=user_id)
-    return render(
-        request,
-        "users/user.html",
-        {"profile": profile, "user": user},
-    )
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = "users/profile.html"
 
+    def get_profile(self):
+        return Profile.objects.get_or_create(user=self.request.user)[0]
 
-@login_required
-def profile(request):
-    profile = Profile.objects.filter(user=request.user).first()
-    if not profile:
-        profile = Profile.objects.create(
-            birthday=None,
-            image=None,
-            coffee_count=0,
-            user=request.user,
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        profile = self.get_profile()
+
+        context["form"] = kwargs.get(
+            "form",
+            EditUserForm(instance=self.request.user),
+        )
+        context["profile_form"] = kwargs.get(
+            "profile_form",
+            EditProfileForm(instance=profile),
+        )
+        context["profile"] = profile
+        return context
+
+    def post(self, request, *args, **kwargs):
+        profile = self.get_profile()
+        user_form = EditUserForm(
+            request.POST,
+            files=request.FILES,
+            instance=request.user,
+        )
+        profile_form = EditProfileForm(
+            request.POST,
+            files=request.FILES,
+            instance=profile,
         )
 
-    user_form = EditUserForm(
-        request.POST or None,
-        files=request.FILES or None,
-        instance=request.user,
-    )
-    profile_form = EditProfileForm(
-        request.POST or None,
-        files=request.FILES or None,
-        instance=profile,
-    )
-    if user_form.is_valid():
-        user_form.save()
-        messages.success(request, "Профиль успешно обновлён")
-        if profile_form.is_valid():
-            profile_form.save()
+        if user_form.is_valid():
+            user_form.save()
+            messages.success(request, "Профиль успешно обновлён")
+            if profile_form.is_valid():
+                profile_form.save()
+                return redirect("users:profile")
+
             return redirect("users:profile")
 
-        return redirect("users:profile")
+        return self.render_to_response(
+            self.get_context_data(
+                form=user_form,
+                profile_form=profile_form,
+            ),
+        )
 
-    return render(
-        request,
-        "users/profile.html",
-        {"form": user_form, "profile_form": profile_form, "profile": profile},
-    )
 
+class UserListView(ListView):
+    model = User
+    template_name = "users/user_list.html"
+    context_object_name = "users"
 
-def get_users(request):
-    users = User.objects.filter(is_active=True)
-    return render(request, "users/user_list.html", {"users": users})
+    def get_queryset(self):
+        return User.objects.filter(is_active=True)

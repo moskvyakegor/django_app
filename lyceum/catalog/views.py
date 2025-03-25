@@ -1,51 +1,50 @@
 from django.db.models import Prefetch
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.views.generic import DetailView, ListView, View
 
 from catalog.models import Item, ItemImage
 
 
-__all__ = []
+__all__ = (
+    "ListItemView",
+    "ListNewItems",
+    "ListFridayItems",
+    "ListUnverifiedItems",
+    "ItemDetailView",
+    "ReNumberView",
+)
 
 
-def item_list(request):
-    items = Item.objects.published()
-
-    return render(
-        request,
-        "catalog/item_list.html",
-        context={"items": items},
-    )
+class ListItemView(ListView):
+    queryset = Item.objects.published()
+    model = Item
+    context_object_name = "items"
+    template_name = "catalog/item_list.html"
 
 
-def new_items(request):
-    items = Item.objects.new()
-    return render(
-        request,
-        "catalog/item_list.html",
-        context={"items": items},
-    )
+class ListNewItems(ListView):
+    queryset = Item.objects.new()
+    model = Item
+    context_object_name = "items"
+    template_name = "catalog/item_list.html"
 
 
-def friday_items(request):
-    items = Item.objects.friday()
-    return render(
-        request,
-        "catalog/item_list.html",
-        context={"items": items},
-    )
+class ListFridayItems(ListView):
+    queryset = Item.objects.friday()
+    model = Item
+    context_object_name = "items"
+    template_name = "catalog/item_list.html"
 
 
-def unverified_items(request):
-    items = Item.objects.unverified()
-    return render(
-        request,
-        "catalog/item_list.html",
-        context={"items": items},
-    )
+class ListUnverifiedItems(ListView):
+    queryset = Item.objects.unverified()
+    model = Item
+    context_object_name = "items"
+    template_name = "catalog/item_list.html"
 
 
-def item_detail(request, pk: int):
+class ItemDetailView(DetailView):
+    template_name = "catalog/item_detail.html"
     queryset = Item.objects.published().prefetch_related(
         Prefetch(
             Item.images.field.related_query_name(),
@@ -55,14 +54,10 @@ def item_detail(request, pk: int):
             ),
         ),
     )
-
-    item = get_object_or_404(queryset, pk=pk)
-    return render(
-        request,
-        "catalog/item_detail.html",
-        context={"item": item},
-    )
+    model = Item
+    context_object_name = "item"
 
 
-def re_number(request, number):
-    return HttpResponse(f"<body>{int(number)}</body>")
+class ReNumberView(View):
+    def get(self, request, number):
+        return HttpResponse(f"<body>{int(number)}</body>")
