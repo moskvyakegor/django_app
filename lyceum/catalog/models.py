@@ -13,6 +13,7 @@ from django.db.models import (
     ForeignKey,
     IntegerField,
     ManyToManyField,
+    OneToOneField,
     Prefetch,
     SlugField,
 )
@@ -123,7 +124,7 @@ class Item(Core):
         ),
         related_query_name="tag",
     )
-    main_image = ForeignKey(
+    main_image = OneToOneField(
         "MainImage",
         verbose_name="главная картинка",
         on_delete=CASCADE,
