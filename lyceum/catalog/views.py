@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.db.models import Prefetch
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 
 from catalog.forms import RateForm
 from catalog.models import Item, ItemImage
@@ -89,6 +89,7 @@ def item_detail(request, pk: int):
             user_rate.save()
 
         messages.success(request, "Ваш отзыв успешно сохранен!")
+        return redirect("catalog:item-detail", pk=pk)
 
     return render(
         request,
