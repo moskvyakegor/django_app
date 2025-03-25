@@ -1,32 +1,29 @@
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
-from django.shortcuts import redirect, render
-from django.urls import reverse
+from django.urls import reverse_lazy
+from django.views.generic import FormView
 
 from feedback.forms import FeedbackForm
 
 
-__all__ = []
+__all__ = ("FeedbackView",)
 
 
-def feedback(request):
-    form = FeedbackForm(request.POST or None)
-    if request.method == "POST":
-        messages.success(request, "Спасибо!")
-        if form.is_valid():
-            send_mail(
-                "Feedback",
-                form.cleaned_data["text"],
-                settings.SENDER_MAIL,
-                [form.cleaned_data["mail"]],
-                fail_silently=False,
-            )
-            form.save()
-            return redirect(reverse("feedback:feedback"))
+class FeedbackView(FormView):
+    form_class = FeedbackForm
+    template_name = "feedback/feedback.html"
+    context_object_name = "form"
+    success_url = reverse_lazy("feedback:feedback")
 
-    return render(
-        request,
-        "feedback/feedback.html",
-        context={"form": form},
-    )
+    def form_valid(self, form):
+        messages.success(self.request, "Спасибо!")
+        send_mail(
+            "Feedback",
+            form.cleaned_data["text"],
+            settings.SENDER_MAIL,
+            [form.cleaned_data["mail"]],
+            fail_silently=False,
+        )
+        form.save()
+        return super().form_valid(form)
