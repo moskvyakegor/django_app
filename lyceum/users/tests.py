@@ -1,9 +1,9 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from http import HTTPStatus
 
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone as tz
 
 from users.models import Profile, User
 
@@ -130,7 +130,7 @@ class BirthdayUsersContextProcessorTest(TestCase):
         )
         Profile.objects.create(
             user=self.user1,
-            birthday=timezone.now().date(),
+            birthday=tz.now().date(),
         )
 
         self.user2 = User.objects.create_user(
@@ -141,10 +141,12 @@ class BirthdayUsersContextProcessorTest(TestCase):
         )
         Profile.objects.create(
             user=self.user2,
-            birthday=timezone.now().date().replace(month=12, day=25),
+            birthday=tz.now().date().replace(month=12, day=25),
         )
 
     def test_birthday_users_context_processor(self):
+        self.user1.profile.birthday += timedelta(self.user1.profile.timezone)
+        self.user1.save()
         response = self.client.get(reverse("homepage:index"))
         self.assertIn("birthdays_today", response.context)
         self.assertEqual(
@@ -153,11 +155,17 @@ class BirthdayUsersContextProcessorTest(TestCase):
         )
 
     def test_no_birthday_users(self):
-        self.user1.profile.birthday = (
-            timezone.now().date().replace(month=12, day=25)
-        )
+        self.user1.profile.birthday = tz.now().date().replace(month=12, day=25)
         self.user1.profile.save()
 
+        response = self.client.get(reverse("homepage:index"))
+        self.assertIn("birthdays_today", response.context)
+        self.assertEqual(len(response.context["birthdays_today"]), 0)
+
+    def test_other_timezone(self):
+        self.user1.profile.timezone = 12
+        self.user1.profile.birthday += timedelta(self.user1.profile.timezone)
+        self.user1.profile.save()
         response = self.client.get(reverse("homepage:index"))
         self.assertIn("birthdays_today", response.context)
         self.assertEqual(len(response.context["birthdays_today"]), 0)

@@ -45,6 +45,7 @@ class EditProfileForm(
             Profile.birthday.field.name,
             Profile.image.field.name,
             Profile.coffee_count.field.name,
+            Profile.timezone.field.name,
         )
 
         widgets = {
