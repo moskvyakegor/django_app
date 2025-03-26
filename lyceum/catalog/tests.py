@@ -10,6 +10,7 @@ from django.utils import timezone
 from parameterized import parameterized
 
 from catalog.models import Category, Item
+from rating.models import UserRate
 from users.models import User
 
 
@@ -515,4 +516,18 @@ class RatingTests(TestCase):
             "form",
             response.context,
             "Rating form should be in context",
+        )
+
+    def test_feedback_deletion(self):
+        rate = UserRate.objects.create(
+            user=User.objects.get(pk=1),
+            item=Item.objects.get(pk=1),
+            rate=5,
+        )
+        self.client.post(
+            reverse("catalog:delete-rate", args=[rate.item.pk]),
+        )
+        self.assertFalse(
+            UserRate.objects.filter(pk=rate.pk).exists(),
+            "Rate should be deleted",
         )

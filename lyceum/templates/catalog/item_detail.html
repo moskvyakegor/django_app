@@ -74,7 +74,13 @@
                     <form method="post" class="container">
                         {% csrf_token %}
                         {{ form|as_bootstrap }}
-                        <button type="submit" class="btn btn-primary m-3">Отправить</button>
+                        <div class="container row">
+                            <button type="submit" class="btn btn-primary m-3">Отправить</button>
+                        </div>
+                    </form>
+                    <form method="post" action="{% url 'catalog:delete-rate' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger m-3">Удалить свою оценку</button>
                     </form>
                 </div>
             {% endif %}

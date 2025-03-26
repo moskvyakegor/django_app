@@ -1,8 +1,9 @@
 from django.contrib import messages
 from django.db.models import Prefetch
 from django.http import HttpResponse
+from django.shortcuts import redirect
 from django.urls import reverse
-from django.views.generic import DetailView, ListView, View
+from django.views.generic import DeleteView, DetailView, ListView, View
 from django.views.generic.edit import FormMixin
 
 from catalog.forms import RateForm
@@ -91,12 +92,42 @@ class ItemDetailView(DetailView, FormMixin):
 
     def get_form(self, form_class=None):
         if self.request.user.is_authenticated:
-            return super().get_form(form_class)
+            form = super().get_form(form_class)
+            rate = UserRate.objects.filter(
+                user=self.request.user,
+                item=self.object,
+            ).first()
+            if rate and form:
+                form.fields[UserRate.rate.field.name].initial = rate.rate
+
+            return form
 
         return None
 
     def get_success_url(self):
         return reverse("catalog:item-detail", args=[self.get_object().pk])
+
+
+class RateDeleteView(DeleteView):
+    model = UserRate
+
+    def get_object(self, queryset=None):
+        return UserRate.objects.filter(
+            user=self.request.user,
+            item=self.kwargs["pk"],
+        ).first()
+
+    def post(self, request, *args, **kwargs):
+        item = self.get_object()
+        if not item:
+            messages.error(self.request, "Вы не оценивали этот товар")
+            return redirect("catalog:item-detail", pk=self.kwargs["pk"])
+
+        messages.success(self.request, "Ваша оценка удалена")
+        return super().post(request, *args, **kwargs)
+
+    def get_success_url(self):
+        return reverse("catalog:item-detail", args=[self.object.item.pk])
 
 
 class ReNumberView(View):
