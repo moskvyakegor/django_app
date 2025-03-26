@@ -3,9 +3,8 @@ from http import HTTPStatus
 
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
 
-from users.models import Profile, User
+from users.models import User
 
 
 __all__ = ("RegistrationTests", "ActivateTests")
@@ -117,47 +116,3 @@ class ProfileTests(TestCase):
 
         user.refresh_from_db()
         self.assertNotEqual(user.profile.coffee_count, 10)
-
-
-class BirthdayUsersContextProcessorTest(TestCase):
-
-    def setUp(self):
-        self.user1 = User.objects.create_user(
-            username="user1",
-            email="user1@example.com",
-            password="password123",
-            is_active=True,
-        )
-        Profile.objects.create(
-            user=self.user1,
-            birthday=timezone.now().date(),
-        )
-
-        self.user2 = User.objects.create_user(
-            username="user2",
-            email="user2@example.com",
-            password="password123",
-            is_active=False,
-        )
-        Profile.objects.create(
-            user=self.user2,
-            birthday=timezone.now().date().replace(month=12, day=25),
-        )
-
-    def test_birthday_users_context_processor(self):
-        response = self.client.get(reverse("homepage:index"))
-        self.assertIn("birthdays_today", response.context)
-        self.assertEqual(
-            response.context["birthdays_today"][0]["email"],
-            self.user1.email,
-        )
-
-    def test_no_birthday_users(self):
-        self.user1.profile.birthday = (
-            timezone.now().date().replace(month=12, day=25)
-        )
-        self.user1.profile.save()
-
-        response = self.client.get(reverse("homepage:index"))
-        self.assertIn("birthdays_today", response.context)
-        self.assertEqual(len(response.context["birthdays_today"]), 0)

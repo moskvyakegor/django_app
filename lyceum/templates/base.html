@@ -14,17 +14,8 @@
 </head>
 <body>
 {% include 'includes/header.html' %}
+
     <div class="container">
-        {% if birthdays_today %}
-            <h2>Сегодняшние именинники:</h2>
-            <ul>
-                {% for user in birthdays_today %}
-                    <li>{{ user.username }} - {{ user.email }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p> Сегодня именинников нет ( </p>
-        {% endif %}
         {% block content %}
             Странно, что вы увидели это, очень странно...
         {% endblock %}
