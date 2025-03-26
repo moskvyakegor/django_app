@@ -256,9 +256,6 @@ class MainImage(ImageModel):
     def x300_image(self):
         return get_thumbnail(self.image, "300", quality=51, crop="center")
 
-    def get_image_x300(self):
-        return get_thumbnail(self.image, "300", quality=51, crop="center")
-
     def image_tmb(self):
         if self.image:
             return mark_safe(f'<img src="{self.image.url}" width=50')
@@ -270,18 +267,6 @@ class MainImage(ImageModel):
 
     def __str__(self):
         return self.image.name
-
-    def save(self, *args, **kwargs):
-        if not self.id:
-            super(MainImage, self).save(*args, **kwargs)
-            resized = self.get_image_x300()
-            self.x300_image.save(
-                resized.name,
-                ContentFile(resized.read()),
-                True,
-            )
-
-        super(MainImage, self).save(*args, **kwargs)
 
     class Meta:
         verbose_name = "главная картинка"
