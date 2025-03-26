@@ -1,7 +1,9 @@
 from django.contrib import messages
 from django.db.models import Prefetch
 from django.http import HttpResponse
+from django.urls import reverse
 from django.views.generic import DetailView, ListView, View
+from django.views.generic.edit import FormMixin
 
 from catalog.forms import RateForm
 from catalog.models import Item, ItemImage
@@ -46,7 +48,7 @@ class ListUnverifiedItems(ListView):
     template_name = "catalog/item_list.html"
 
 
-class ItemDetailView(DetailView):
+class ItemDetailView(DetailView, FormMixin):
     template_name = "catalog/item_detail.html"
     queryset = Item.objects.published().prefetch_related(
         Prefetch(
@@ -57,3 +59,46 @@ class ItemDetailView(DetailView):
             ),
         ),
     )
+    model = Item
+    form_class = RateForm
+    context_object_name = "item"
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        form = self.get_form()
+        if form.is_valid():
+            return self.form_valid(form)
+
+        return self.form_invalid(form)
+
+    def form_valid(self, form):
+        rate = UserRate.objects.filter(
+            user=self.request.user,
+            item=self.object,
+        ).first()
+        if rate:
+            rate.rate = form.cleaned_data["rate"]
+        else:
+            rate = UserRate(
+                user=self.request.user,
+                item=self.object,
+                rate=form.cleaned_data["rate"],
+            )
+
+        rate.save()
+        messages.success(self.request, "Ваша оценка сохранена")
+        return super().form_valid(form)
+
+    def get_form(self, form_class=None):
+        if self.request.user.is_authenticated:
+            return super().get_form(form_class)
+
+        return None
+
+    def get_success_url(self):
+        return reverse("catalog:item-detail", args=[self.get_object().pk])
+
+
+class ReNumberView(View):
+    def get(self, request, number):
+        return HttpResponse(f"<body>{int(number)}</body>")

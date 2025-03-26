@@ -460,6 +460,7 @@ class RatingTests(TestCase):
         response = self.client.post(
             reverse("catalog:item-detail", args=[1]),
             data={"rating": 5, "csrfmiddlewaretoken": self.csrf_token},
+            follow=True,
         )
         self.assertIn(
             "success",
@@ -503,10 +504,9 @@ class RatingTests(TestCase):
     def test_form_if_not_authentificated(self):
         self.client.logout()
         response = self.client.get(reverse("catalog:item-detail", args=[1]))
-        self.assertNotIn(
-            "form",
-            response.context,
-            "Rating form should not be in context",
+        self.assertIsNone(
+            response.context["form"],
+            "Rating form should null in context",
         )
 
     def test_form_if_authentificated(self):
