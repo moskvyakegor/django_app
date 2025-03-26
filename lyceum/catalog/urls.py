@@ -7,6 +7,7 @@ from catalog.views import (
     ListItemView,
     ListNewItems,
     ListUnverifiedItems,
+    RateDeleteView,
     ReNumberView,
 )
 
@@ -28,6 +29,7 @@ urlpatterns = [
     ),
     path("friday/", ListFridayItems.as_view(), name="friday-items"),
     path("<int:pk>/", ItemDetailView.as_view(), name="item-detail"),
+    path("<int:pk>/delete", RateDeleteView.as_view(), name="delete-rate"),
     re_path(
         r"^re/(?P<number>0*[1-9][0-9]*)/$",
         ReNumberView.as_view(),

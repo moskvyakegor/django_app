@@ -24,6 +24,7 @@ from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
 from core.models import Core, ImageModel, PublishedManager
+from rating.models import UserRate
 
 
 __all__ = ["Category", "Item", "ItemImage", "Tag"]
@@ -162,6 +163,20 @@ class Item(Core):
         null=True,
         blank=True,
     )
+
+    @property
+    def rates_count(self):
+        return UserRate.objects.filter(item=self).count()
+
+    @property
+    def avg_rate(self):
+        if self.rates_count == 0:
+            return 0
+
+        return (
+            sum(rate.rate for rate in UserRate.objects.filter(item=self))
+            / self.rates_count
+        )
 
     def save(self, *args, **kwargs):
         super(Item, self).save(*args, **kwargs)

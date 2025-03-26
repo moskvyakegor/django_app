@@ -1,7 +1,16 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load bootstrap_tags %}
 
 {% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}" role="alert">
+    {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
 
     <div class="row">
 
@@ -41,6 +50,11 @@
             <p>{{ item.text|safe }}</p>
 
             <div class="container">
+                <h3>Оценки</h3>
+                <p>Средняя оценка {{ item.avg_rate }}. Всего оценили товар - {{ item.rates_count }} чел.</p>
+            </div>
+
+            <div class="container">
                 <h3>Категория</h3>
                 <p>{{ item.category.name }}</p>
             </div>
@@ -53,6 +67,23 @@
                     {% endfor %}
                 </p>
             </div>
+
+            {% if user.id %}
+                <div class="container">
+                    <h3>Оставить отзыв</h3>
+                    <form method="post" class="container">
+                        {% csrf_token %}
+                        {{ form|as_bootstrap }}
+                        <div class="container row">
+                            <button type="submit" class="btn btn-primary m-3">Отправить</button>
+                        </div>
+                    </form>
+                    <form method="post" action="{% url 'catalog:delete-rate' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger m-3">Удалить свою оценку</button>
+                    </form>
+                </div>
+            {% endif %}
         </div>
 
     </div>
