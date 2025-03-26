@@ -14,7 +14,7 @@ def birthday_context_processor(request):
         Profile.timezone.field.name,
     )
     if user_timezone:
-        time = int(user_timezone[0]["timezone"])
+        time = int(user_timezone[0][Profile.timezone.field.name])
     else:
         time = 0
 
