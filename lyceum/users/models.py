@@ -32,6 +32,12 @@ class Profile(models.Model):
         default=0,
         null=False,
     )
+    timezone = models.IntegerField(
+        default=0,
+        verbose_name="часовой пояс",
+        null=False,
+        help_text="Введите числовое значение UTC вашего часового пояса",
+    )
 
     def __str__(self):
         return self.user.username
