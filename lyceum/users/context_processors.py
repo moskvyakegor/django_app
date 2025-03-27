@@ -24,7 +24,7 @@ def birthday_context_processor(request):
             is_active=True,
         )
         .select_related("profile")
-        .only()
+        .all()
     )
 
     birthdays_today = birthdays_today.filter(
