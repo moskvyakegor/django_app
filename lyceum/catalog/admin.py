@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from catalog.models import Category, Item, ItemImage, MainImage, Tag
+from site_statistics.models import ItemStatistics
 
 
 __all__ = ["CategoryAdmin", "ItemAdmin", "TagAdmin"]
@@ -9,6 +10,18 @@ __all__ = ["CategoryAdmin", "ItemAdmin", "TagAdmin"]
 class ItemImageAdmin(admin.TabularInline):
     model = ItemImage
     extra = 0
+
+
+class StatisticsInline(admin.TabularInline):
+    model = ItemStatistics
+    extra = 1
+    can_delete = False
+    readonly_fields = (
+        ItemStatistics.rates_count.fget,
+        ItemStatistics.avg_rate.fget,
+        ItemStatistics.last_best_rate_user.fget,
+        ItemStatistics.last_worst_rate_user.fget,
+    )
 
 
 @admin.register(Item)
@@ -21,7 +34,10 @@ class ItemAdmin(admin.ModelAdmin):
     list_editable = (Item.is_published.field.name,)
     list_display_links = (Item.name.field.name,)
     filter_horizontal = (Item.tags.field.name, Item.images.field.name)
-    inlines = (ItemImageAdmin,)
+    inlines = (
+        ItemImageAdmin,
+        StatisticsInline,
+    )
     readonly_fields = (
         Item.created_at.field.name,
         Item.updated_at.field.name,

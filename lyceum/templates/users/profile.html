@@ -17,27 +17,45 @@
 <p>Выпито кофе: {{ profile.coffee_count }}</p>
 
 <div class="row">
+    <div class="col">
+        {% if profile.image %}
+            <img src="{{ profile.image.url }}" class="card-img-bottom img-thumbnail" alt="Аватарка">
+        {% else %}
+            <img src="{% static 'favicon/favicon.svg' %}" class="img-thumbnail" alt="No image">
+        {% endif %}
 
-        <div class="col">
-            {% if profile.image %}
-                <img src="{{ profile.image.url }}" class="card-img-bottom img-thumbnail" alt="Аватарка">
-            {% else %}
-                <img src="{% static 'favicon/favicon.svg' %}" class="img-thumbnail" alt="No image">
-            {% endif %}
-
-            <a class="btn btn-primary" href="{% url 'homepage:coffee' %}">Выпить кофе</a>
-        </div>
-
-        <div class="col">
-            <h1>Редактирование</h1>
-            <form method="post" class="container" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form|as_bootstrap }}
-                {{ profile_form|as_bootstrap }}
-                <button type="submit" class="btn btn-primary m-3">Изменить</button>
-            </form>
-        </div>
-
+        <a class="btn btn-primary" href="{% url 'homepage:coffee' %}">Выпить кофе</a>
     </div>
+
+    <div class="col">
+        <h1>Редактирование</h1>
+        <form method="post" class="container" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form|as_bootstrap }}
+            {{ profile_form|as_bootstrap }}
+            <button type="submit" class="btn btn-primary m-3">Изменить</button>
+        </form>
+    </div>
+</div>
+<div class="row">
+    <h2>Статистика</h2>
+    <p>Количество оценённых товаров: {{ statistics.rates_count }}</p>
+    <p>Средняя оценка: {{ statistics.avg_rate }}</p>
+    {% if statistics.last_best_rate_item %}
+        <div>
+            <p>Самая высокая оценка от пользователя:</p>
+            {% include 'includes/item_card.html' with item=statistics.last_best_rate_item %}
+        </div>
+        <div>
+            <p>Самая низкая оценка от пользователя:</p>
+            {% include 'includes/item_card.html' with item=statistics.last_worst_rate_item %}
+        </div>
+    {% endif %}
+    <a type="submit"
+        href="{% url "site_statistics:user-rated-item-list" user.id%}"
+        class="btn btn-primary">
+        Посмотреть остальные оценённые товары
+    </a>
+</div>
 
 {% endblock%}
