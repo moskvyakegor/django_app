@@ -2,16 +2,65 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import (
     CASCADE,
+    DateTimeField,
     ForeignKey,
     IntegerField,
+    Manager,
     Model,
 )
 
 
-__all__ = ("UserRate",)
+__all__ = (
+    "UserRate",
+    "UserRateManager",
+)
+
+
+class UserRateManager(Manager):
+    def best_user_rate_for_item(self, item):
+        return (
+            self.filter(item=item)
+            .order_by(
+                UserRate.rate.field.name,
+                UserRate.updated_at.field.name,
+            )
+            .last()
+        )
+
+    def worst_user_rate_for_item(self, item):
+        return (
+            self.filter(item=item)
+            .order_by(
+                f"-{UserRate.rate.field.name}",
+                UserRate.updated_at.field.name,
+            )
+            .last()
+        )
+
+    def best_user_rate_for_user(self, user):
+        return (
+            self.filter(user=user)
+            .order_by(
+                UserRate.rate.field.name,
+                UserRate.updated_at.field.name,
+            )
+            .last()
+        )
+
+    def worst_user_rate_for_user(self, user):
+        return (
+            self.filter(user=user)
+            .order_by(
+                f"-{UserRate.rate.field.name}",
+                UserRate.updated_at.field.name,
+            )
+            .last()
+        )
 
 
 class UserRate(Model):
+    objects = UserRateManager()
+
     user = ForeignKey(
         "users.User",
         on_delete=CASCADE,
@@ -28,6 +77,12 @@ class UserRate(Model):
             MaxValueValidator(5),
         ],
         verbose_name="оценка",
+    )
+    updated_at = DateTimeField(
+        verbose_name="дата обновления",
+        auto_now=True,
+        null=True,
+        blank=True,
     )
 
     def __str__(self):

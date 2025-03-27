@@ -107,6 +107,18 @@ class ItemDetailView(DetailView, FormMixin):
     def get_success_url(self):
         return reverse("catalog:item-detail", args=[self.get_object().pk])
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        item = context["item"]
+        user = self.request.user
+        user_rate = (
+            item.statistics.user_rate(user.id)
+            if user.is_authenticated
+            else None
+        )
+        context["user_rate"] = user_rate
+        return context
+
 
 class RateDeleteView(DeleteView):
     model = UserRate

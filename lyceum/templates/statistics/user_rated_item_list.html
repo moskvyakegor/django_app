@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Товары, оцененные пользователем {{ target_user.username }}</h1>
+  <div class="row">
+    {% for item in items %}
+        {% with item_rate=item.user_rate|safe %}
+            {% ifchanged item_rate %}
+                <h2>{{ item_rate }} 
+                    {% if item_rate == "5" %}
+                        звёзд
+                    {% elif item_rate in "234" %}
+                        звёзды
+                    {% else %}
+                        звезда
+                    {% endif %}
+                </h2>
+            {% endifchanged %}
+        {% endwith %}
+
+        {% include 'includes/item_card.html' with item=item %}
+    {% endfor %}
+    </div>
+{% endblock %}

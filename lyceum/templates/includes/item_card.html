@@ -7,11 +7,25 @@
   <div class="card-body">
     <h5 class="card-title">{{ item.name }}</h5>
     <p class="card-text">{{ item.text|truncatewords_html:10|safe }}</p>
+    <div>
+      <label for="rating-readonly">Рейтинг:</label>
+      <div class="rating-stars">
+          {% for i in "12345" %}
+              {% if item.statistics.avg_rate >= i|add:"0" %}
+                  <span class="star filled">&#9733;</span>
+              {% else %}
+                  <span class="star">&#9733;</span>
+              {% endif %}
+          {% endfor %}
+          <span class="rating-value">({{ item.statistics.avg_rate|floatformat:1 }})</span>
+        </div>
+    </div>
     <p class="card-text">
       {% for tag in item.tags.all %}
         <small class="text-body-secondary border border-dark rounded">{{ tag.name }}</small>
       {% endfor %}
     </p>
+    
     <a href="{% url 'catalog:item-detail' item.pk %}" class="btn btn-primary">Перейти</a>
   </div>
 </div>

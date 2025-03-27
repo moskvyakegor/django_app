@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, TemplateView
 
+from site_statistics.models import UserStatistics
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
 
@@ -64,6 +65,9 @@ class ProfileView(LoginRequiredMixin, TemplateView):
     def get_profile(self):
         return Profile.objects.get_or_create(user=self.request.user)[0]
 
+    def get_statistics(self):
+        return UserStatistics.objects.get_or_create(user=self.request.user)[0]
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         profile = self.get_profile()
@@ -77,6 +81,8 @@ class ProfileView(LoginRequiredMixin, TemplateView):
             EditProfileForm(instance=profile),
         )
         context["profile"] = profile
+        context["statistics"] = self.get_statistics()
+
         return context
 
     def post(self, request, *args, **kwargs):
