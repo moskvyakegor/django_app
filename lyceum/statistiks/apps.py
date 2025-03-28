@@ -1,10 +1,10 @@
 from django.apps import AppConfig
 
 
-__all__ = ["SiteStatisticsConfig"]
+__all__ = ["StatistiksConfig"]
 
 
-class SiteStatisticsConfig(AppConfig):
+class StatistiksConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "site_statistics"
+    name = "statistiks"
     verbose_name = "Статистика"

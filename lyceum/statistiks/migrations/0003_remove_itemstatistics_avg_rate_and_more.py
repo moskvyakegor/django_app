@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         (
-            "site_statistics",
+            "statistiks",
             "0002_itemstatistics_avg_rate_itemstatistics_rates_count_and_more",
         ),
         (

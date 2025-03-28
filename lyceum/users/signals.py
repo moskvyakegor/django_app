@@ -1,7 +1,7 @@
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from site_statistics.models import UserStatistics
+from statistiks.models import UserStatistics
 from users.models import User
 
 

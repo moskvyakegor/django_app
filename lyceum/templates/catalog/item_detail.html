@@ -69,7 +69,7 @@
                 <p>Ваша оценка товара - {{ user_rate|default_if_none:"вы не оценили товар :(" }}</p>
                     {% if item.statistics.last_best_rate_user%}
                         Лучшая оценка товара от:
-                        <a href="{% url "site_statistics:user-rated-item-list" item.statistics.last_best_rate_user.pk%}">
+                        <a href="{% url "statistiks:user-rated-item-list" item.statistics.last_best_rate_user.pk%}">
                             {{ item.statistics.last_best_rate_user.username }}
                         </a>
                     {% endif %}
@@ -78,7 +78,7 @@
                 <p>
                     {% if item.statistics.last_worst_rate_user%}
                     Худшая оцека товара от:
-                        <a href="{% url "site_statistics:user-rated-item-list" item.statistics.last_worst_rate_user.pk %}">
+                        <a href="{% url "statistiks:user-rated-item-list" item.statistics.last_worst_rate_user.pk %}">
                             {{ item.statistics.last_worst_rate_user.username }}
                         </a>
                     {% endif %}

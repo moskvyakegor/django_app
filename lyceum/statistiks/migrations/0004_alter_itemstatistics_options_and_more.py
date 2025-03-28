@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("catalog", "0026_alter_item_main_image"),
-        ("site_statistics", "0003_remove_itemstatistics_avg_rate_and_more"),
+        ("statistiks", "0003_remove_itemstatistics_avg_rate_and_more"),
     ]
 
     operations = [

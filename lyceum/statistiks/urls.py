@@ -1,9 +1,9 @@
 from django.urls import path
 
-from site_statistics.views import UserRatedItemListView
+from statistiks.views import UserRatedItemListView
 
 
-app_name = "site_statistics"
+app_name = "statistiks"
 
 urlpatterns = [
     path(

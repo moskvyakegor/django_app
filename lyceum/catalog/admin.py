@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from catalog.models import Category, Item, ItemImage, MainImage, Tag
-from site_statistics.models import ItemStatistics
+from statistiks.models import ItemStatistics
 
 
 __all__ = ["CategoryAdmin", "ItemAdmin", "TagAdmin"]

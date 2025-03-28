@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("catalog", "0026_alter_item_main_image"),
-        ("site_statistics", "0001_initial"),
+        ("statistiks", "0001_initial"),
     ]
 
     operations = [

@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, TemplateView
 
-from site_statistics.models import UserStatistics
+from statistiks.models import UserStatistics
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
 

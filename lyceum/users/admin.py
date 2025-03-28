@@ -1,6 +1,6 @@
 from django.contrib import admin, auth
 
-from site_statistics.models import UserStatistics
+from statistiks.models import UserStatistics
 from users.models import Profile
 
 

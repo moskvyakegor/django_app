@@ -2,7 +2,7 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from catalog.models import Item
-from site_statistics.models import ItemStatistics
+from statistiks.models import ItemStatistics
 
 
 __all__ = []

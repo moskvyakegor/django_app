@@ -4,7 +4,7 @@ from django.urls import reverse
 
 from catalog.models import Category, Item
 from rating.models import UserRate
-from site_statistics.models import ItemStatistics, UserStatistics
+from statistiks.models import ItemStatistics, UserStatistics
 
 
 __all__ = ["StatisticsTests"]
@@ -92,7 +92,7 @@ class StatisticsTests(TestCase):
     def test_user_rated_items_list_view(self):
         response = self.authorized_client.get(
             reverse(
-                "site_statistics:user-rated-item-list",
+                "statistiks:user-rated-item-list",
                 args=[self.user.id],
             ),
         )
@@ -113,7 +113,7 @@ class StatisticsTests(TestCase):
         client = Client()
         response = client.get(
             reverse(
-                "site_statistics:user-rated-item-list",
+                "statistiks:user-rated-item-list",
                 args=[self.user.id],
             ),
         )
@@ -123,7 +123,7 @@ class StatisticsTests(TestCase):
 
     def test_non_existent_user(self):
         response = self.authorized_client.get(
-            reverse("site_statistics:user-rated-item-list", args=[9999]),
+            reverse("statistiks:user-rated-item-list", args=[9999]),
         )
         self.assertEqual(response.status_code, 404)
 
