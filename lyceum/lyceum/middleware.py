@@ -3,7 +3,7 @@ import re
 from django.conf import settings
 
 
-__all__ = ["ReverseMiddleware"]
+__all__ = ()
 
 
 class ReverseMiddleware:

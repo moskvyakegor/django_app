@@ -1,7 +1,7 @@
 import re
 
 
-__all__ = ["normalize_name"]
+__all__ = ()
 
 
 CHAR_MAP = {
@@ -20,7 +20,7 @@ CHAR_MAP = {
 }
 
 
-def normalize_name(name: str) -> str:
+def normalize_name(name):
     lower_name = name.lower()
     converted = []
     for ch in lower_name:

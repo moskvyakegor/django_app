@@ -13,7 +13,7 @@ from django.urls import path, reverse_lazy
 from users.views import ProfileView, SignupView, UserDetailView, UserListView
 
 
-__all__ = ("app_name", "urlpatterns")
+__all__ = ()
 
 
 app_name = "users"

@@ -10,14 +10,7 @@ from catalog.models import Item
 from rating.models import UserRate
 
 
-__all__ = (
-    "ListItemView",
-    "ListNewItems",
-    "ListFridayItems",
-    "ListUnverifiedItems",
-    "ItemDetailView",
-    "ReNumberView",
-)
+__all__ = ()
 
 
 class ListItemView(ListView):

@@ -14,12 +14,12 @@ from rating.models import UserRate
 from users.models import User
 
 
-__all__ = [
+__all__ = (
     "TestCatalog",
     "TestRegularEndpoint",
     "TestConverterEndpoint",
     "TestCatalogModel",
-]
+)
 
 
 class TestCatalog(TestCase):

@@ -1,4 +1,4 @@
-__all__ = ["NumberConverter"]
+__all__ = ("NumberConverter")
 
 
 class NumberConverter:

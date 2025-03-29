@@ -5,7 +5,7 @@ from catalog.models import Item
 from statistiks.models import ItemStatistics
 
 
-__all__ = []
+__all__ = ()
 
 
 @receiver(post_save, sender=Item)

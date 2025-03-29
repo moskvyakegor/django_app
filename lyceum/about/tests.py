@@ -3,7 +3,7 @@ from http import HTTPStatus
 from django.test import Client, TestCase
 from django.urls import reverse
 
-__all__ = ["TestAbout"]
+__all__ = ("TestAbout",)
 
 
 class TestAbout(TestCase):

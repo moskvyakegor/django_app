@@ -8,7 +8,7 @@ from django.forms import (
 from users.models import Profile, User
 
 
-__all__ = ("SignUpForm",)
+__all__ = ()
 
 
 class BootstrapForm(Form):

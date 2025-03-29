@@ -5,6 +5,9 @@ import django.contrib.auth.urls
 from django.urls import include, path
 
 
+__all__ = ()
+
+
 urlpatterns = [
     path("", include("homepage.urls")),
     path("about/", include("about.urls")),

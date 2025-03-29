@@ -1,7 +1,7 @@
 from django.forms import CharField, Form
 
 
-__all__ = ["EchoForm"]
+__all__ = ()
 
 
 class EchoForm(Form):

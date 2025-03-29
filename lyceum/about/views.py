@@ -1,7 +1,7 @@
 from django.views.generic import TemplateView
 
 
-__all__ = ("AboutView",)
+__all__ = ()
 
 
 class AboutView(TemplateView):

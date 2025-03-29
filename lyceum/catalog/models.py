@@ -25,7 +25,7 @@ from catalog.validators import ValidateMustContain
 from core.models import Core, ImageModel, PublishedManager
 
 
-__all__ = ["Category", "Item", "ItemImage", "Tag"]
+__all__ = ("Category", "Item", "ItemImage", "Tag")
 
 
 class ItemManager(PublishedManager):
@@ -107,78 +107,6 @@ class ItemManager(PublishedManager):
                 ),
             ),
         )
-
-
-class Item(Core):
-    objects = ItemManager()
-
-    text = HTMLField(
-        verbose_name="текст",
-        validators=[ValidateMustContain("превосходно", "роскошно")],
-        help_text=(
-            "Описание должно содержать в себе слова "
-            '"роскошно" или "превосходно"'
-        ),
-    )
-    category = ForeignKey(
-        "Category",
-        on_delete=CASCADE,
-        verbose_name="категория",
-        help_text=(
-            "Выберите категорию из выпадающего списка, или "
-            'создайте новую при нажатии на "плюсик" справа'
-        ),
-    )
-    tags = ManyToManyField(
-        "Tag",
-        "tags",
-        verbose_name="теги",
-        help_text=(
-            "Выберите тег из списка, или создайте новый "
-            'при нажатии на "плюсик" справа'
-        ),
-        related_query_name="tag",
-    )
-    main_image = OneToOneField(
-        "MainImage",
-        verbose_name="главная картинка",
-        on_delete=CASCADE,
-        blank=True,
-        null=True,
-        related_query_name="main_image",
-    )
-    images = ManyToManyField(
-        "ItemImage",
-        verbose_name="картинки",
-        help_text=(
-            "Выберите картинку из списка, или создайте новую "
-            'при нажатии на "плюсик" справа'
-        ),
-        blank=True,
-        related_name="images",
-        editable=False,
-    )
-    is_on_main = BooleanField(
-        verbose_name="отображать на главной",
-        default=False,
-    )
-    created_at = DateTimeField(
-        verbose_name="дата создания",
-        auto_now_add=True,
-        null=True,
-        blank=True,
-    )
-    updated_at = DateTimeField(
-        verbose_name="дата обновления",
-        auto_now=True,
-        null=True,
-        blank=True,
-    )
-
-    class Meta:
-        verbose_name = "товар"
-        verbose_name_plural = "товары"
-        default_related_name = "items"
 
 
 class Tag(Core):
@@ -265,3 +193,75 @@ class MainImage(ImageModel):
     class Meta:
         verbose_name = "главная картинка"
         verbose_name_plural = "главные картинки"
+
+
+class Item(Core):
+    objects = ItemManager()
+
+    text = HTMLField(
+        verbose_name="текст",
+        validators=[ValidateMustContain("превосходно", "роскошно")],
+        help_text=(
+            "Описание должно содержать в себе слова "
+            '"роскошно" или "превосходно"'
+        ),
+    )
+    category = ForeignKey(
+        Category,
+        on_delete=CASCADE,
+        verbose_name="категория",
+        help_text=(
+            "Выберите категорию из выпадающего списка, или "
+            'создайте новую при нажатии на "плюсик" справа'
+        ),
+    )
+    tags = ManyToManyField(
+        Tag,
+        "tags",
+        verbose_name="теги",
+        help_text=(
+            "Выберите тег из списка, или создайте новый "
+            'при нажатии на "плюсик" справа'
+        ),
+        related_query_name="tag",
+    )
+    main_image = OneToOneField(
+        MainImage,
+        verbose_name="главная картинка",
+        on_delete=CASCADE,
+        blank=True,
+        null=True,
+        related_query_name="main_image",
+    )
+    images = ManyToManyField(
+        ItemImage,
+        verbose_name="картинки",
+        help_text=(
+            "Выберите картинку из списка, или создайте новую "
+            'при нажатии на "плюсик" справа'
+        ),
+        blank=True,
+        related_name="images",
+        editable=False,
+    )
+    is_on_main = BooleanField(
+        verbose_name="отображать на главной",
+        default=False,
+    )
+    created_at = DateTimeField(
+        verbose_name="дата создания",
+        auto_now_add=True,
+        null=True,
+        blank=True,
+    )
+    updated_at = DateTimeField(
+        verbose_name="дата обновления",
+        auto_now=True,
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        verbose_name = "товар"
+        verbose_name_plural = "товары"
+        default_related_name = "items"

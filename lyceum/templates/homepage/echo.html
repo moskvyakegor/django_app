@@ -3,9 +3,9 @@
 {% load bootstrap_tags %}
 
 {% block content %}
-<form method="post" class="container" action="{% url 'homepage:submit_echo' %}">
-    {% csrf_token %}
-    {{ form|as_bootstrap }}
-    <button type="submit" class="btn btn-primary m-3">Отправить</button>
-</form>
+    <form method="post" class="container" action="{% url 'homepage:submit_echo' %}">
+        {% csrf_token %}
+        {{ form|as_bootstrap }}
+        <button type="submit" class="btn btn-primary m-3">Отправить</button>
+    </form>
 {% endblock %}

@@ -7,7 +7,7 @@ from django.urls import reverse
 from lyceum.middleware import ReverseMiddleware
 
 
-__all__ = ["TestHomepage", "TestCoffee"]
+__all__ = ("TestHomepage", "TestCoffee")
 
 
 class TestHomepage(TestCase):

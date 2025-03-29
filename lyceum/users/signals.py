@@ -5,7 +5,7 @@ from statistiks.models import UserStatistics
 from users.models import User
 
 
-__all__ = []
+__all__ = ()
 
 
 @receiver(post_save, sender=User)

@@ -5,7 +5,7 @@ from feedback.forms import FeedbackForm
 from feedback.models import Feedback
 
 
-__all__ = ["FeedbackTests"]
+__all__ = ("FeedbackTests",)
 
 
 class FeedbackTests(TestCase):

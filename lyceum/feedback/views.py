@@ -7,7 +7,7 @@ from django.views.generic import FormView
 from feedback.forms import FeedbackForm
 
 
-__all__ = ("FeedbackView",)
+__all__ = ()
 
 
 class FeedbackView(FormView):

@@ -2,6 +2,8 @@ from django.urls import path
 
 from download.views import GetImageView
 
+__all__ = ()
+
 app_name = "download"
 
 urlpatterns = [
