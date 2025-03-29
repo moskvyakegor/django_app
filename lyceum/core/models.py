@@ -1,3 +1,5 @@
+__all__ = ("Core",)
+
 from django.core.exceptions import ValidationError
 from django.db.models import (
     BooleanField,
@@ -8,9 +10,6 @@ from django.db.models import (
 )
 
 from core.utils import normalize_name
-
-
-__all__ = "Core"
 
 
 class PublishedManager(Manager):

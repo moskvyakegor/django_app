@@ -1,14 +1,9 @@
+__all__ = ()
+
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
-from django.forms import (
-    DateInput,
-    Form,
-    ModelForm,
-)
+from django.forms import DateInput, Form, ModelForm
 
 from users.models import Profile, User
-
-
-__all__ = ()
 
 
 class BootstrapForm(Form):
@@ -24,10 +19,7 @@ class SignUpForm(UserCreationForm, BootstrapForm):
         fields = (User.username.field.name,)
 
 
-class EditProfileForm(
-    ModelForm,
-    BootstrapForm,
-):
+class EditProfileForm(ModelForm, BootstrapForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -56,9 +48,7 @@ class EditProfileForm(
         }
 
 
-class EditUserForm(
-    UserChangeForm,
-):
+class EditUserForm(UserChangeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if "password" in self.fields:

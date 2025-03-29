@@ -1,3 +1,5 @@
+__all__ = ("UserRate", "UserRateManager")
+
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import (
@@ -11,12 +13,6 @@ from django.db.models import (
 
 from catalog.models import Item
 from users.models import User
-
-
-__all__ = (
-    "UserRate",
-    "UserRateManager",
-)
 
 
 class UserRateManager(Manager):

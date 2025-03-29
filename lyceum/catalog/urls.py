@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.urls import path, re_path, register_converter
 
 from catalog.converters import NumberConverter
@@ -11,8 +13,6 @@ from catalog.views import (
     ReNumberView,
 )
 
-
-__all__ = ()
 
 register_converter(NumberConverter, "num")
 

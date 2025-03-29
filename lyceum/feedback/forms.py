@@ -1,9 +1,8 @@
+__all__ = ()
+
 from django.forms import EmailInput, ModelForm, Textarea, TextInput
 
 from feedback.models import Feedback
-
-
-__all__ = ()
 
 
 class FeedbackForm(ModelForm):

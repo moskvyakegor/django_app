@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.contrib import messages
 from django.http import HttpResponse
 from django.shortcuts import redirect
@@ -8,9 +10,6 @@ from django.views.generic.edit import FormMixin
 from catalog.forms import RateForm
 from catalog.models import Item
 from rating.models import UserRate
-
-
-__all__ = ()
 
 
 class ListItemView(ListView):

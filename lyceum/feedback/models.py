@@ -1,3 +1,5 @@
+__all__ = ("Feedback", "StatusLog")
+
 from django.contrib.auth.models import User
 from django.db.models import (
     CASCADE,
@@ -9,9 +11,6 @@ from django.db.models import (
     TextChoices,
     TextField,
 )
-
-
-__all__ = ("Feedback", "StatusLog")
 
 
 class FeedbackStatus(TextChoices):

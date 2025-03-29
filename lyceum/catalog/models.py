@@ -1,3 +1,5 @@
+__all__ = ("Category", "Item", "ItemImage", "Tag")
+
 from datetime import timedelta
 
 from django.core.validators import (
@@ -23,9 +25,6 @@ from tinymce.models import HTMLField
 
 from catalog.validators import ValidateMustContain
 from core.models import Core, ImageModel, PublishedManager
-
-
-__all__ = ("Category", "Item", "ItemImage", "Tag")
 
 
 class ItemManager(PublishedManager):

@@ -1,3 +1,10 @@
+__all__ = (
+    "TestCatalog",
+    "TestRegularEndpoint",
+    "TestConverterEndpoint",
+    "TestCatalogModel",
+)
+
 from http import HTTPStatus
 from uuid import uuid4
 
@@ -12,14 +19,6 @@ from parameterized import parameterized
 from catalog.models import Category, Item
 from rating.models import UserRate
 from users.models import User
-
-
-__all__ = (
-    "TestCatalog",
-    "TestRegularEndpoint",
-    "TestConverterEndpoint",
-    "TestCatalogModel",
-)
 
 
 class TestCatalog(TestCase):

@@ -1,3 +1,5 @@
+__all__ = ("UserRatedItemListView",)
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F
 from django.shortcuts import get_object_or_404
@@ -6,8 +8,6 @@ from django.views.generic import ListView
 from catalog.models import Item
 from rating.models import UserRate
 from users.models import User
-
-__all__ = ("UserRatedItemListView",)
 
 
 class UserRatedItemListView(LoginRequiredMixin, ListView):

@@ -1,3 +1,5 @@
+__all__ = ()
+
 from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 
@@ -9,9 +11,6 @@ from django.views.generic import ListView, View
 from catalog.models import Item
 from homepage.forms import EchoForm
 from users.models import User
-
-
-__all__ = ()
 
 
 class HomeView(ListView):

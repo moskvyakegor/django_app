@@ -1,7 +1,6 @@
-import re
-
-
 __all__ = ()
+
+import re
 
 
 CHAR_MAP = {

@@ -1,7 +1,6 @@
-from django.forms import CharField, Form
-
-
 __all__ = ()
+
+from django.forms import CharField, Form
 
 
 class EchoForm(Form):

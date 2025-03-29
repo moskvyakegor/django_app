@@ -1,11 +1,10 @@
+__all__ = ()
+
 from datetime import timedelta
 
 from django.utils import timezone
 
 from users.models import Profile, User
-
-
-__all__ = ()
 
 
 def birthday_context_processor(request):

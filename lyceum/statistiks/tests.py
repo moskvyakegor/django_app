@@ -1,3 +1,5 @@
+__all__ = ("StatisticsTests",)
+
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -5,9 +7,6 @@ from django.urls import reverse
 from catalog.models import Category, Item
 from rating.models import UserRate
 from statistiks.models import ItemStatistics, UserStatistics
-
-
-__all__ = "StatisticsTests"
 
 
 User = get_user_model()

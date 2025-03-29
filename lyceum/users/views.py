@@ -1,8 +1,10 @@
+__all__ = ()
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.utils import IntegrityError
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils.functional import cached_property
 from django.views.generic import CreateView, DetailView, ListView, TemplateView
@@ -11,9 +13,6 @@ from catalog.models import Item
 from statistiks.models import UserStatistics
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
-
-
-__all__ = ()
 
 
 class SignupView(CreateView):
@@ -51,7 +50,7 @@ class UserDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["profile"] = get_object_or_404(Profile, user=self.object)
+        context["profile"] = Profile.objects.get_or_create(user=self.object)[0]
         return context
 
 

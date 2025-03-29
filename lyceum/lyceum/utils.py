@@ -1,7 +1,6 @@
-from os import getenv
-
-
 __all__ = ()
+
+from os import getenv
 
 
 def load_bool_value(key: str, default: bool) -> bool:

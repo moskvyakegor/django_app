@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.contrib.auth import get_user_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -5,8 +7,6 @@ from django.dispatch import receiver
 from statistiks.models import UserStatistics
 from users.models import Profile
 
-
-__all__ = ()
 
 User = get_user_model()
 

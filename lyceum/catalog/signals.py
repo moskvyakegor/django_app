@@ -1,11 +1,10 @@
+__all__ = ()
+
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from catalog.models import Item
 from statistiks.models import ItemStatistics
-
-
-__all__ = ()
 
 
 @receiver(post_save, sender=Item)

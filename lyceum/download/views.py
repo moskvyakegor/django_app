@@ -1,11 +1,10 @@
+__all__ = ()
+
 from pathlib import Path
 
 from django.conf import settings
 from django.http import FileResponse, Http404
 from django.views.generic import View
-
-
-__all__ = ()
 
 
 class GetImageView(View):

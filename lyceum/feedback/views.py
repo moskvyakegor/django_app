@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
@@ -5,9 +7,6 @@ from django.urls import reverse_lazy
 from django.views.generic import FormView
 
 from feedback.forms import FeedbackForm
-
-
-__all__ = ()
 
 
 class FeedbackView(FormView):

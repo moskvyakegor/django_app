@@ -1,11 +1,10 @@
+__all__ = ("FeedbackTests",)
+
 from django.test import TestCase
 from django.urls import reverse
 
 from feedback.forms import FeedbackForm
 from feedback.models import Feedback
-
-
-__all__ = ("FeedbackTests",)
 
 
 class FeedbackTests(TestCase):

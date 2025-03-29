@@ -1,10 +1,9 @@
+__all__ = ("ProfileInline", "UserAdmin")
+
 from django.contrib import admin, auth
 
 from statistiks.models import UserStatistics
 from users.models import Profile
-
-
-__all__ = ("ProfileInline", "UserAdmin")
 
 
 class ProfileInline(admin.TabularInline):
@@ -32,6 +31,9 @@ class UserAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = ("date_joined", "last_login")
+
+    def save_model(self, request, obj, form, change):
+        return super().save_model(request, obj, form, change)
 
 
 admin.site.unregister(auth.models.User)
