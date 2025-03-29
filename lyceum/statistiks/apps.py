@@ -1,7 +1,7 @@
 from django.apps import AppConfig
 
 
-__all__ = ["StatistiksConfig"]
+__all__ = ()
 
 
 class StatistiksConfig(AppConfig):

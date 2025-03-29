@@ -11,13 +11,7 @@ from homepage.forms import EchoForm
 from users.models import User
 
 
-__all__ = (
-    "HomeView",
-    "ActivateView",
-    "CoffeeView",
-    "EchoView",
-    "EchoSubmitView",
-)
+__all__ = ()
 
 
 class HomeView(ListView):

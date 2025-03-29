@@ -5,7 +5,7 @@ from django.utils import timezone
 from users.models import Profile, User
 
 
-__all__ = ["birthday_context_processor"]
+__all__ = ()
 
 
 def birthday_context_processor(request):

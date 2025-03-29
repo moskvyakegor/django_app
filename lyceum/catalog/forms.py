@@ -1,7 +1,7 @@
 from django.forms import Form, IntegerField
 
 
-__all__ = ("RateForm",)
+__all__ = ()
 
 
 class RateForm(Form):

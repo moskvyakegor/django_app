@@ -12,8 +12,7 @@ from catalog.views import (
 )
 
 
-__all__ = ["app_name", "urlpatterns"]
-
+__all__ = ()
 
 register_converter(NumberConverter, "num")
 

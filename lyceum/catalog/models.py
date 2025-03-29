@@ -25,7 +25,7 @@ from catalog.validators import ValidateMustContain
 from core.models import Core, ImageModel, PublishedManager
 
 
-__all__ = ["Category", "Item", "ItemImage", "Tag"]
+__all__ = ("Category", "Item", "ItemImage", "Tag")
 
 
 class ItemManager(PublishedManager):

@@ -11,7 +11,7 @@ from django.db.models import (
 )
 
 
-__all__ = ["Feedback", "StatusLog"]
+__all__ = ("Feedback", "StatusLog")
 
 
 class FeedbackStatus(TextChoices):

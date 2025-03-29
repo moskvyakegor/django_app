@@ -11,7 +11,7 @@ from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
 
 
-__all__ = ("ProfileView", "SignupView", "UserDetailView", "UserListView")
+__all__ = ()
 
 
 class SignupView(CreateView):

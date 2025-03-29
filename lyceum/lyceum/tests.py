@@ -7,7 +7,7 @@ from lyceum.middleware import ReverseMiddleware
 from users.models import User
 
 
-__all__ = ["TestCoffeeReverse"]
+__all__ = ("TestCoffeeReverse",)
 
 
 class TestCoffeeReverse(TestCase):

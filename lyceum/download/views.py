@@ -5,7 +5,7 @@ from django.http import FileResponse, Http404
 from django.views.generic import View
 
 
-__all__ = ("GetImageView",)
+__all__ = ()
 
 
 class GetImageView(View):

@@ -3,7 +3,7 @@ from django.forms import EmailInput, ModelForm, Textarea, TextInput
 from feedback.models import Feedback
 
 
-__all__ = ["FeedbackForm"]
+__all__ = ()
 
 
 class FeedbackForm(ModelForm):

@@ -6,7 +6,7 @@ from django.views.generic import ListView
 from catalog.models import Item
 from users.models import User
 
-__all__ = ["UserRatedItemListView"]
+__all__ = ("UserRatedItemListView",)
 
 
 class UserRatedItemListView(LoginRequiredMixin, ListView):

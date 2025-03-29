@@ -10,7 +10,7 @@ from rating.models import UserRate
 from users.models import User
 
 
-__all__ = ["UserStatistics", "ItemStatistics"]
+__all__ = ("UserStatistics", "ItemStatistics")
 
 
 class UserStatistics(Model):

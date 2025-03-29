@@ -3,8 +3,10 @@ from django.urls import path
 from statistiks.views import UserRatedItemListView
 
 
-app_name = "statistiks"
+__all__ = ()
 
+
+app_name = "statistiks"
 urlpatterns = [
     path(
         "<int:pk>/",

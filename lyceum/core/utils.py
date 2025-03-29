@@ -1,7 +1,7 @@
 import re
 
 
-__all__ = ["normalize_name"]
+__all__ = ()
 
 
 CHAR_MAP = {
