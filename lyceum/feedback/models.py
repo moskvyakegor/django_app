@@ -20,44 +20,6 @@ class FeedbackStatus(TextChoices):
     done = "done", "ответ дан"
 
 
-class StatusLog(Model):
-    user = ForeignKey(
-        User,
-        on_delete=CASCADE,
-        verbose_name="кто изменил статус",
-    )
-    timestamp = DateTimeField(
-        auto_now=True,
-        verbose_name="время изменения",
-    )
-    from_status = CharField(
-        max_length=20,
-        choices=FeedbackStatus.choices,
-        db_column="from",
-        verbose_name="статус до",
-    )
-    to_status = CharField(
-        max_length=20,
-        choices=FeedbackStatus.choices,
-        db_column="to",
-        verbose_name="статус после",
-    )
-    feedback = ForeignKey(
-        "Feedback",
-        on_delete=CASCADE,
-        verbose_name="фидбек",
-        related_name="status_logs",
-        null=True,
-    )
-
-    def __str__(self):
-        return f"{self.user.username} {self.from_status} -> {self.to_status}"
-
-    class Meta:
-        verbose_name = "лог статусов"
-        verbose_name_plural = "логи статусов"
-
-
 class Feedback(Model):
     name = CharField(
         verbose_name="имя пользователя",
@@ -96,3 +58,41 @@ class Feedback(Model):
     class Meta:
         verbose_name = "фидбек"
         verbose_name_plural = "фидбеки"
+
+
+class StatusLog(Model):
+    user = ForeignKey(
+        User,
+        on_delete=CASCADE,
+        verbose_name="кто изменил статус",
+    )
+    timestamp = DateTimeField(
+        auto_now=True,
+        verbose_name="время изменения",
+    )
+    from_status = CharField(
+        max_length=20,
+        choices=FeedbackStatus.choices,
+        db_column="from",
+        verbose_name="статус до",
+    )
+    to_status = CharField(
+        max_length=20,
+        choices=FeedbackStatus.choices,
+        db_column="to",
+        verbose_name="статус после",
+    )
+    feedback = ForeignKey(
+        Feedback,
+        on_delete=CASCADE,
+        verbose_name="фидбек",
+        related_name="status_logs",
+        null=True,
+    )
+
+    def __str__(self):
+        return f"{self.user.username} {self.from_status} -> {self.to_status}"
+
+    class Meta:
+        verbose_name = "лог статусов"
+        verbose_name_plural = "логи статусов"

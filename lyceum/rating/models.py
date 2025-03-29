@@ -9,6 +9,9 @@ from django.db.models import (
     Model,
 )
 
+from catalog.models import Item
+from users.models import User
+
 
 __all__ = (
     "UserRate",
@@ -62,12 +65,12 @@ class UserRate(Model):
     objects = UserRateManager()
 
     user = ForeignKey(
-        "users.User",
+        User,
         on_delete=CASCADE,
         verbose_name="пользователь",
     )
     item = ForeignKey(
-        "catalog.Item",
+        Item,
         on_delete=CASCADE,
         verbose_name="товар",
     )
