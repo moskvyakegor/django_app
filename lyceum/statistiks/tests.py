@@ -20,7 +20,6 @@ class StatisticsTests(TestCase):
             username="test_user",
             password="test123",
         )
-        UserStatistics.objects.create(user=cls.user)
         cls.other_user = User.objects.create_user(
             username="other_user",
             password="test123",

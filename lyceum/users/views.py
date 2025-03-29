@@ -27,12 +27,6 @@ class SignupView(CreateView):
                 username=form.cleaned_data["username"],
                 password=form.cleaned_data["password1"],
             )
-            Profile.objects.create(
-                birthday=None,
-                image=None,
-                coffee_count=0,
-                user=user,
-            )
         except IntegrityError:
             messages.error(
                 self.request,

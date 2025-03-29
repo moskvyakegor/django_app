@@ -1,11 +1,14 @@
 from django.contrib.auth.models import User
 from django.db import models
 
+from users.managers import CustomUserManager
 
 __all__ = ("User", "Profile")
 
 
 class User(User):
+    objects = CustomUserManager()
+
     class Meta:
         proxy = True
 

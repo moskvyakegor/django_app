@@ -1,17 +1,18 @@
+from django.contrib.auth import get_user_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from statistiks.models import UserStatistics
-from users.models import User
+from users.models import Profile
 
 
 __all__ = ()
 
+User = get_user_model()
+
 
 @receiver(post_save, sender=User)
-def create_item_statistics(sender, instance, created, **kwargs):
+def create_user_statistics_and_profile(sender, instance, created, **kwargs):
     if created:
-        UserStatistics.objects.create(user=instance)
-    else:
-        if not UserStatistics.objects.filter(user=instance).exists():
-            UserStatistics.objects.create(user=instance)
+        Profile.objects.get_or_create(user=instance)
+        UserStatistics.objects.get_or_create(user=instance)

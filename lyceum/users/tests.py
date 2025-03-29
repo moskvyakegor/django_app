@@ -128,10 +128,9 @@ class BirthdayUsersContextProcessorTest(TestCase):
             password="password123",
             is_active=True,
         )
-        Profile.objects.create(
-            user=self.user1,
-            birthday=tz.now().date(),
-        )
+        profile1 = Profile.objects.get(user=self.user1)
+        profile1.birthday = tz.now().date()
+        profile1.save()
 
         self.user2 = User.objects.create_user(
             username="user2",
@@ -139,10 +138,12 @@ class BirthdayUsersContextProcessorTest(TestCase):
             password="password123",
             is_active=False,
         )
-        Profile.objects.create(
-            user=self.user2,
-            birthday=tz.now().date().replace(month=12, day=25),
-        )
+        profile2 = Profile.objects.get(user=self.user2)
+        profile2.birthday = tz.now().date().replace(month=12, day=25)
+        profile2.save()
+
+        self.user1.profile.refresh_from_db()
+        self.user2.profile.refresh_from_db()
 
     def test_birthday_users_context_processor(self):
         self.user1.profile.birthday += timedelta(self.user1.profile.timezone)
