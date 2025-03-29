@@ -64,25 +64,31 @@
             </div>
 
             <div class="container">
+                {% with statistics=item.statistics %}
                 <h3>Оценки</h3>
-                <p>Средняя оценка {{ item.statistics.avg_rate|floatformat }}. Всего оценили товар - {{ item.statistics.rates_count }} чел.</p>
+                <p>Средняя оценка {{ statistics.avg_rate|floatformat }}. Всего оценили товар - {{ statistics.rates_count }} чел.</p>
                 <p>Ваша оценка товара - {{ user_rate|default_if_none:"вы не оценили товар :(" }}</p>
-                    {% if item.statistics.last_best_rate_user%}
+                {% with last_best_rate_user=statistics.last_best_rate_user %}
+                    {% if last_best_rate_user%}
                         Лучшая оценка товара от:
-                        <a href="{% url "statistiks:user-rated-item-list" item.statistics.last_best_rate_user.pk%}">
-                            {{ item.statistics.last_best_rate_user.username }}
+                        <a href="{% url "statistiks:user-rated-item-list" last_best_rate_user.pk %}">
+                            {{ last_best_rate_user.username }}
                         </a>
                     {% endif %}
+                {% endwith %}
                 </p>
 
                 <p>
-                    {% if item.statistics.last_worst_rate_user%}
-                    Худшая оцека товара от:
-                        <a href="{% url "statistiks:user-rated-item-list" item.statistics.last_worst_rate_user.pk %}">
-                            {{ item.statistics.last_worst_rate_user.username }}
-                        </a>
-                    {% endif %}
+                    {% with last_worst_rate_user=statistics.last_worst_rate_user %}
+                        {% if last_worst_rate_user%}
+                        Худшая оцека товара от:
+                            <a href="{% url "statistiks:user-rated-item-list" last_worst_rate_user.pk %}">
+                                {{ last_worst_rate_user.username }}
+                            </a>
+                        {% endif %}
+                    {% endwith %}
                 </p>
+                {% endwith %}
             </div>
 
             {% if user.id %}

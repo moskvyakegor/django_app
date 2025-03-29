@@ -9,16 +9,18 @@
     <p class="card-text">{{ item.text|truncatewords_html:10|safe }}</p>
     <div>
       <label for="rating-readonly">Рейтинг:</label>
+      {% with avg_rate=item.statistics.avg_rate %}
       <div class="rating-stars">
           {% for i in "12345" %}
-              {% if item.statistics.avg_rate >= i|add:"0" %}
+              {% if avg_rate >= i|add:"0" %}
                   <span class="star filled">&#9733;</span>
               {% else %}
                   <span class="star">&#9733;</span>
               {% endif %}
           {% endfor %}
-          <span class="rating-value">({{ item.statistics.avg_rate|floatformat:1 }})</span>
+          <span class="rating-value">({{ avg_rate|floatformat:1 }})</span>
         </div>
+        {% endwith %}
     </div>
     <p class="card-text">
       {% for tag in item.tags.all %}

@@ -43,7 +43,7 @@ class ItemManager(PublishedManager):
             .select_related(
                 Item.category.field.name,
                 Item.main_image.field.name,
-                Item.category.field.name,
+                "statistics",
             )
         )
 
@@ -54,7 +54,6 @@ class ItemManager(PublishedManager):
             .order_by(
                 f"{Item.category.field.name}__{Category.name.field.name}",
                 Item.name.field.name,
-                "category__name",
             )
             .only(
                 Item.id.field.name,
@@ -64,6 +63,7 @@ class ItemManager(PublishedManager):
                 Item.category.field.name,
                 f"{Item.category.field.name}__{Category.name.field.name}",
                 f"{Item.tags.field.name}__{Tag.name.field.name}",
+                "statistics",
             )
         )
 
@@ -89,11 +89,24 @@ class ItemManager(PublishedManager):
         return (
             self.published()
             .filter(updated_at__week_day=6)
-            .order_by("-updated_at")[:5]
+            .order_by(f"-{Item.created_at.field.name}")[:5]
         )
 
     def unverified(self):
-        return self.published().filter(created_at=F("updated_at"))
+        return self.published().filter(
+            created_at=F(Item.created_at.field.name),
+        )
+
+    def item_detail(self):
+        return self.published().prefetch_related(
+            Prefetch(
+                Item.images.field.related_query_name(),
+                queryset=ItemImage.objects.only(
+                    ItemImage.image.field.name,
+                    ItemImage.item.field.name,
+                ),
+            ),
+        )
 
 
 class Item(Core):

@@ -65,11 +65,13 @@ class UserRate(Model):
         "users.User",
         on_delete=CASCADE,
         verbose_name="пользователь",
+        related_name="rates",
     )
     item = ForeignKey(
         "catalog.Item",
         on_delete=CASCADE,
         verbose_name="товар",
+        related_name="rates",
     )
     rate = IntegerField(
         validators=[

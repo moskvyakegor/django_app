@@ -1,5 +1,4 @@
 from django.contrib import messages
-from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse
@@ -7,7 +6,7 @@ from django.views.generic import DeleteView, DetailView, ListView, View
 from django.views.generic.edit import FormMixin
 
 from catalog.forms import RateForm
-from catalog.models import Item, ItemImage
+from catalog.models import Item
 from rating.models import UserRate
 
 
@@ -51,18 +50,12 @@ class ListUnverifiedItems(ListView):
 
 class ItemDetailView(DetailView, FormMixin):
     template_name = "catalog/item_detail.html"
-    queryset = Item.objects.published().prefetch_related(
-        Prefetch(
-            Item.images.field.related_query_name(),
-            queryset=ItemImage.objects.only(
-                ItemImage.image.field.name,
-                ItemImage.item.field.name,
-            ),
-        ),
-    )
     model = Item
     form_class = RateForm
     context_object_name = "item"
+
+    def get_queryset(self):
+        return Item.objects.item_detail()
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
@@ -73,10 +66,7 @@ class ItemDetailView(DetailView, FormMixin):
         return self.form_invalid(form)
 
     def form_valid(self, form):
-        rate = UserRate.objects.filter(
-            user=self.request.user,
-            item=self.object,
-        ).first()
+        rate = self.get_context_data()["user_rate"]
         if rate:
             rate.rate = form.cleaned_data["rate"]
         else:

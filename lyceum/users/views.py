@@ -4,8 +4,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
+from django.utils.functional import cached_property
 from django.views.generic import CreateView, DetailView, ListView, TemplateView
 
+from catalog.models import Item
 from statistiks.models import UserStatistics
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
@@ -65,8 +67,13 @@ class ProfileView(LoginRequiredMixin, TemplateView):
     def get_profile(self):
         return Profile.objects.get_or_create(user=self.request.user)[0]
 
+    @cached_property
     def get_statistics(self):
         return UserStatistics.objects.get_or_create(user=self.request.user)[0]
+
+    def get_items(self):
+        items_queryset = Item.published()
+        return items_queryset.first(), items_queryset.last()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -81,7 +88,7 @@ class ProfileView(LoginRequiredMixin, TemplateView):
             EditProfileForm(instance=profile),
         )
         context["profile"] = profile
-        context["statistics"] = self.get_statistics()
+        context["statistics"] = self.get_statistics
 
         return context
 

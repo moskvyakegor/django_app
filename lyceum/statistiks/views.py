@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404
 from django.views.generic import ListView
 
 from catalog.models import Item
+from rating.models import UserRate
 from users.models import User
 
 __all__ = ["UserRatedItemListView"]
@@ -17,9 +18,13 @@ class UserRatedItemListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         user_id = self.kwargs.get("pk")
         return (
-            Item.objects.filter(userrate__user_id=user_id)
-            .select_related("statistics")
-            .annotate(user_rate=F("userrate__rate"))
+            Item.objects.published()
+            .filter(
+                rates__user_id=user_id,
+            )
+            .annotate(
+                user_rate=F(f"rates__{UserRate.rate.field.name}"),
+            )
             .order_by("-user_rate")
         )
 

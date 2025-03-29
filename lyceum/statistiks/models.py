@@ -1,11 +1,13 @@
-from django.db.models import Avg
 from django.db.models import (
+    Avg,
     CASCADE,
+    Count,
     Model,
     OneToOneField,
 )
 from django.utils.translation import gettext_lazy as _
 
+from catalog import models
 from rating.models import UserRate
 from users.models import User
 
@@ -21,28 +23,60 @@ class UserStatistics(Model):
         verbose_name=_("Пользователь"),
     )
 
+    def get_user_rates_with_items(self):
+        item = UserRate.item.field.name
+        return (
+            UserRate.objects.filter(user=self.user)
+            .select_related(
+                item,
+                f"{item}__{models.Item.category.field.name}",
+                f"{item}__statistics",
+                f"{item}__{models.Item.main_image.field.name}",
+            )
+        )
+
+    def get_rate_stats(self):
+        result = self.get_user_rates_with_items().aggregate(
+            count=Count(UserRate.id.field.name),
+            avg=Avg(UserRate.rate.field.name),
+        )
+        return result["count"], result["avg"] or 0
+
     @property
     def rates_count(self):
-        return UserRate.objects.filter(user=self.user).count()
+        count, _ = self.get_rate_stats()
+        return count
 
     @property
     def avg_rate(self):
-        result = UserRate.objects.filter(user=self.user).aggregate(
-            avg=Avg("rate"),
-        )
-        return result["avg"] or 0
+        _, avg = self.get_rate_stats()
+        return avg
 
     @property
     def last_worst_rate_item(self):
         try:
-            return UserRate.objects.worst_user_rate_for_user(self.user).item
+            rate = (
+                self.get_user_rates_with_items()
+                .order_by(
+                    UserRate.rate.field.name,
+                    f"-{UserRate.updated_at.field.name}",
+                ).first()
+            )
+            return rate.item if rate else None
         except AttributeError:
             return None
 
     @property
     def last_best_rate_item(self):
         try:
-            return UserRate.objects.best_user_rate_for_user(self.user).item
+            rate = (
+                self.get_user_rates_with_items()
+                .order_by(
+                    f"-{UserRate.rate.field.name}",
+                    f"-{UserRate.updated_at.field.name}",
+                ).first()
+            )
+            return rate.item if rate else None
         except AttributeError:
             return None
 
@@ -63,16 +97,33 @@ class ItemStatistics(Model):
         verbose_name=_("Товар"),
     )
 
+    def get_item_rates(self):
+        return UserRate.objects.filter(item=self.item).select_related(
+            UserRate.user.field.name,
+        )
+
+    def get_rate_stats(self):
+        result = UserRate.objects.filter(item=self.item).aggregate(
+            avg=Avg(UserRate.rate.field.name),
+            count=Count(UserRate.rate.field.name),
+        )
+        return result["count"], result["avg"] or 0
+
+    def user_rate(self, user):
+        try:
+            return UserRate.objects.get(user=user, item=self.item).rate
+        except UserRate.DoesNotExist:
+            return None
+
     @property
     def rates_count(self):
-        return UserRate.objects.filter(item=self.item).count()
+        count, _ = self.get_rate_stats()
+        return count
 
     @property
     def avg_rate(self):
-        result = UserRate.objects.filter(item=self.item).aggregate(
-            avg=Avg("rate"),
-        )
-        return result["avg"] or 0
+        _, avg = self.get_rate_stats()
+        return avg
 
     @property
     def last_worst_rate_user(self):
@@ -88,15 +139,9 @@ class ItemStatistics(Model):
         except AttributeError:
             return None
 
-    def user_rate(self, user):
-        try:
-            return UserRate.objects.get(user=user, item=self.item).rate
-        except UserRate.DoesNotExist:
-            return None
-
     class Meta:
         verbose_name = _("статистика товара")
         verbose_name_plural = _("статистика товаров")
 
     def __str__(self):
-        return f"Статистика {self.item}"
+        return str(_(f"Статистика {self.item}"))

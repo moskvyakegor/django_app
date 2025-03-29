@@ -41,16 +41,18 @@
     <h2>Статистика</h2>
     <p>Количество оценённых товаров: {{ statistics.rates_count }}</p>
     <p>Средняя оценка: {{ statistics.avg_rate }}</p>
-    {% if statistics.last_best_rate_item %}
-        <div>
-            <p>Самая высокая оценка от пользователя:</p>
-            {% include 'includes/item_card.html' with item=statistics.last_best_rate_item %}
-        </div>
-        <div>
-            <p>Самая низкая оценка от пользователя:</p>
-            {% include 'includes/item_card.html' with item=statistics.last_worst_rate_item %}
-        </div>
-    {% endif %}
+    {% with last_best_rate_item=statistics.last_best_rate_item %}
+        {% if last_best_rate_item %}
+            <div>
+                <p>Самая высокая оценка от пользователя:</p>
+                {% include 'includes/item_card.html' with item=last_best_rate_item %}
+            </div>
+            <div>
+                <p>Самая низкая оценка от пользователя:</p>
+                {% include 'includes/item_card.html' with item=statistics.last_worst_rate_item %}
+            </div>
+        {% endif %}
+    {% endwith %}
     <a type="submit"
         href="{% url "statistiks:user-rated-item-list" user.id%}"
         class="btn btn-primary">
