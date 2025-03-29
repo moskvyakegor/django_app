@@ -59,7 +59,10 @@ class ItemDetailView(DetailView, FormMixin):
         return self.form_invalid(form)
 
     def form_valid(self, form):
-        rate = self.get_context_data()["user_rate"]
+        rate = UserRate.objects.filter(
+            user=self.request.user,
+            item=self.object,
+        ).first()
         if rate:
             rate.rate = form.cleaned_data["rate"]
         else:

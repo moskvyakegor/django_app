@@ -25,14 +25,11 @@ class UserStatistics(Model):
 
     def get_user_rates_with_items(self):
         item = UserRate.item.field.name
-        return (
-            UserRate.objects.filter(user=self.user)
-            .select_related(
-                item,
-                f"{item}__{models.Item.category.field.name}",
-                f"{item}__statistics",
-                f"{item}__{models.Item.main_image.field.name}",
-            )
+        return UserRate.objects.filter(user=self.user).select_related(
+            item,
+            f"{item}__{models.Item.category.field.name}",
+            f"{item}__statistics",
+            f"{item}__{models.Item.main_image.field.name}",
         )
 
     def get_rate_stats(self):
@@ -55,12 +52,15 @@ class UserStatistics(Model):
     @property
     def last_worst_rate_item(self):
         try:
+            updated_at = f"-{UserRate.updated_at.field.name}"
+            rate_name = UserRate.rate.field.name
             rate = (
                 self.get_user_rates_with_items()
                 .order_by(
-                    UserRate.rate.field.name,
-                    f"-{UserRate.updated_at.field.name}",
-                ).first()
+                    rate_name,
+                    updated_at,
+                )
+                .first()
             )
             return rate.item if rate else None
         except AttributeError:
@@ -69,12 +69,15 @@ class UserStatistics(Model):
     @property
     def last_best_rate_item(self):
         try:
+            updated_at = UserRate.updated_at.field.name
+            rate_name = UserRate.rate.field.name
             rate = (
                 self.get_user_rates_with_items()
                 .order_by(
-                    f"-{UserRate.rate.field.name}",
-                    f"-{UserRate.updated_at.field.name}",
-                ).first()
+                    f"-{rate_name}",
+                    f"-{updated_at}",
+                )
+                .first()
             )
             return rate.item if rate else None
         except AttributeError:

@@ -10,7 +10,7 @@ from django.db.models import (
 from core.utils import normalize_name
 
 
-__all__ = ("Core")
+__all__ = "Core"
 
 
 class PublishedManager(Manager):

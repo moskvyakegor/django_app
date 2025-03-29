@@ -94,21 +94,22 @@
             {% if user.id %}
                 <div class="container">
                     <h3>Оставить отзыв</h3>
-                    <form method="post" class="container">
+                    <form method="post">
                         {% csrf_token %}
                         {{ form|as_bootstrap }}
                         <div class="container row">
-                            <button type="submit" class="btn btn-primary m-3">Отправить</button>
+                            <button type="submit" class="btn btn-primary mt-3">Отправить</button>
                         </div>
                     </form>
                     <form method="post" action="{% url 'catalog:delete-rate' item.pk %}">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-danger m-3">Удалить свою оценку</button>
+                        <div class="container row">
+                            <button type="submit" class="btn btn-danger mt-3">Удалить свою оценку</button>
+                        </div>
                     </form>
                 </div>
             {% endif %}
         </div>
-
     </div>
-    
+
 {% endblock %}
