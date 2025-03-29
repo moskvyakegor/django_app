@@ -7,54 +7,12 @@ from django.db.models import (
     DateTimeField,
     ForeignKey,
     IntegerField,
-    Manager,
     Model,
 )
 
 from catalog.models import Item
+from rating.managers import UserRateManager
 from users.models import User
-
-
-class UserRateManager(Manager):
-    def best_user_rate_for_item(self, item):
-        return (
-            self.filter(item=item)
-            .order_by(
-                UserRate.rate.field.name,
-                UserRate.updated_at.field.name,
-            )
-            .last()
-        )
-
-    def worst_user_rate_for_item(self, item):
-        return (
-            self.filter(item=item)
-            .order_by(
-                f"-{UserRate.rate.field.name}",
-                UserRate.updated_at.field.name,
-            )
-            .last()
-        )
-
-    def best_user_rate_for_user(self, user):
-        return (
-            self.filter(user=user)
-            .order_by(
-                UserRate.rate.field.name,
-                UserRate.updated_at.field.name,
-            )
-            .last()
-        )
-
-    def worst_user_rate_for_user(self, user):
-        return (
-            self.filter(user=user)
-            .order_by(
-                f"-{UserRate.rate.field.name}",
-                UserRate.updated_at.field.name,
-            )
-            .last()
-        )
 
 
 class UserRate(Model):

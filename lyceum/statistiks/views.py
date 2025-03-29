@@ -1,12 +1,10 @@
 __all__ = ("UserRatedItemListView",)
 
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.views.generic import ListView
 
 from catalog.models import Item
-from rating.models import UserRate
 from users.models import User
 
 
@@ -16,17 +14,7 @@ class UserRatedItemListView(LoginRequiredMixin, ListView):
     template_name = "statistics/user_rated_item_list.html"
 
     def get_queryset(self):
-        user_id = self.kwargs.get("pk")
-        return (
-            Item.objects.published()
-            .filter(
-                rates__user_id=user_id,
-            )
-            .annotate(
-                user_rate=F(f"rates__{UserRate.rate.field.name}"),
-            )
-            .order_by("-user_rate")
-        )
+        return Item.objects.rated_by_user(self.kwargs.get("pk"))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

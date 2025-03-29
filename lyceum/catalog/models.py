@@ -1,7 +1,5 @@
 __all__ = ("Category", "Item", "ItemImage", "Tag")
 
-from datetime import timedelta
-
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -10,102 +8,19 @@ from django.db.models import (
     BooleanField,
     CASCADE,
     DateTimeField,
-    F,
     ForeignKey,
     IntegerField,
     ManyToManyField,
     OneToOneField,
-    Prefetch,
     SlugField,
 )
-from django.utils import timezone
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 from tinymce.models import HTMLField
 
+from catalog.managers import ItemManager
 from catalog.validators import ValidateMustContain
-from core.models import Core, ImageModel, PublishedManager
-
-
-class ItemManager(PublishedManager):
-    def published(self):
-        tag_queryset = Tag.objects.filter(is_published=True).only(
-            Tag.name.field.name,
-        )
-
-        queryset = (
-            self.get_queryset()
-            .filter(
-                is_published=True,
-                category__is_published=True,
-            )
-            .select_related(
-                Item.category.field.name,
-                Item.main_image.field.name,
-                "statistics",
-            )
-        )
-
-        return (
-            queryset.prefetch_related(
-                Prefetch(Item.tags.field.name, queryset=tag_queryset),
-            )
-            .order_by(
-                f"{Item.category.field.name}__{Category.name.field.name}",
-                Item.name.field.name,
-            )
-            .only(
-                Item.id.field.name,
-                Item.name.field.name,
-                Item.text.field.name,
-                Item.main_image.field.name,
-                Item.category.field.name,
-                f"{Item.category.field.name}__{Category.name.field.name}",
-                f"{Item.tags.field.name}__{Tag.name.field.name}",
-                "statistics",
-            )
-        )
-
-    def on_main(self):
-        return (
-            self.published()
-            .filter(
-                is_on_main=True,
-            )
-            .order_by(
-                Item.name.field.name,
-            )
-        )
-
-    def new(self):
-        return (
-            self.published()
-            .filter(created_at__gte=timezone.now() - timedelta(days=7))
-            .order_by("?")[:5]
-        )
-
-    def friday(self):
-        return (
-            self.published()
-            .filter(updated_at__week_day=6)
-            .order_by(f"-{Item.created_at.field.name}")[:5]
-        )
-
-    def unverified(self):
-        return self.published().filter(
-            created_at=F(Item.created_at.field.name),
-        )
-
-    def item_detail(self):
-        return self.published().prefetch_related(
-            Prefetch(
-                Item.images.field.related_query_name(),
-                queryset=ItemImage.objects.only(
-                    ItemImage.image.field.name,
-                    ItemImage.item.field.name,
-                ),
-            ),
-        )
+from core.models import Core, ImageModel
 
 
 class Tag(Core):
