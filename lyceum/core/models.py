@@ -8,6 +8,7 @@ from django.db.models import (
     Manager,
     Model,
 )
+from django.utils.translation import gettext_lazy as _
 
 from core.utils import normalize_name
 
@@ -22,23 +23,25 @@ class Core(Model):
 
     name = CharField(
         max_length=150,
-        verbose_name="название",
-        help_text="Название должно быть до 150 символов",
+        verbose_name=_("название"),
+        help_text=_("Название должно быть до 150 символов"),
         unique=True,
     )
     normalized_name = CharField(
         max_length=150,
-        verbose_name="техническое имя",
+        verbose_name=_("техническое имя"),
         unique=True,
         editable=False,
         null=True,
     )
     is_published = BooleanField(
         default=True,
-        verbose_name="опубликовано",
+        verbose_name=_("опубликовано"),
         help_text=(
-            "Если данный чекбокс выключен - то "
-            "элемент не будет показан на сайте"
+            _(
+                "Если данный чекбокс выключен - то "
+                "элемент не будет показан на сайте",
+            )
         ),
     )
 
@@ -50,7 +53,7 @@ class Core(Model):
         )
         if field.exists() and field.first().pk != self.pk:
             raise ValidationError(
-                {"name": "Элемент с таким названием уже существует"},
+                {"name": _("Элемент с таким названием уже существует")},
             )
 
     def save(self, *args, **kwargs):
@@ -66,8 +69,8 @@ class Core(Model):
 
 class ImageModel(Model):
     image = ImageField(
-        verbose_name="картинка",
-        help_text="Ссылка на картинку",
+        verbose_name=_("картинка"),
+        help_text=_("Ссылка на картинку"),
         upload_to="images",
     )
 

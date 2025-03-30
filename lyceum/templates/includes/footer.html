@@ -1,8 +1,9 @@
 {% load static %}
+{% load i18n %}
 <footer class="container-fluid">
     <div class="row justify-content-center">
         <div class="col-auto">
-            <p>Наш лучший магазин - <span id="year">{% now "Y" %}</span></p>
+            <p>{% translate "Наш лучший магазин" %} - <span id="year">{% now "Y" %}</span></p>
         </div>
     </div>
     <script src="{% static 'js/date.js' %}"></script>

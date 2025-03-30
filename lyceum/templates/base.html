@@ -1,9 +1,10 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Интернет магазин</title>
+    <title>{% translate "Интернет магазин" %}</title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/rating.css' %}">
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
@@ -18,20 +19,20 @@
 
 <div class="container">
     {% if birthdays_today %}
-        <h2>Сегодняшние именинники:</h2>
+        <h2>{% translate "Сегодняшние именинники" %}:</h2>
         <ul>
             {% for user in birthdays_today %}
                 <li>{{ user.username }} - {{ user.email }}</li>
             {% endfor %}
         </ul>
     {% else %}
-        <p> Сегодня именинников нет ( </p>
+        <p> {% translate "Сегодня именинников нет" %} ( </p>
     {% endif %}
 </div>
 
 <div class="container">
     {% block content %}
-        Странно, что вы увидели это, очень странно...
+        {% translate "Странно, что вы увидели это, очень странно..." %}
     {% endblock %}
 </div>
 

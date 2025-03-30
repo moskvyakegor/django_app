@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.http import HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import DeleteView, DetailView, ListView, View
 from django.views.generic.edit import FormMixin
 
@@ -72,7 +73,7 @@ class ItemDetailView(DetailView, FormMixin):
             )
 
         rate.save()
-        messages.success(self.request, "Ваша оценка сохранена")
+        messages.success(self.request, _("Ваша оценка сохранена"))
         return super().form_valid(form)
 
     def get_form(self, form_class=None):
@@ -117,10 +118,10 @@ class RateDeleteView(DeleteView):
     def post(self, request, *args, **kwargs):
         item = self.get_object()
         if not item:
-            messages.error(self.request, "Вы не оценивали этот товар")
+            messages.error(self.request, _("Вы не оценивали этот товар"))
             return redirect("catalog:item-detail", pk=self.kwargs["pk"])
 
-        messages.success(self.request, "Ваша оценка удалена")
+        messages.success(self.request, _("Ваша оценка удалена"))
         return super().post(request, *args, **kwargs)
 
     def get_success_url(self):

@@ -6,6 +6,7 @@ from http import HTTPStatus
 from django.contrib import messages
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import ListView, View
 
 from catalog.models import Item
@@ -26,7 +27,7 @@ class ActivateView(View):
         if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(
             hours=12,
         ):
-            messages.error(request, "Ссылка на активацию уже протухла :(")
+            messages.error(request, _("Ссылка на активацию уже протухла :("))
             return render(request, "users/activations/fail.html")
 
         user.is_active = True

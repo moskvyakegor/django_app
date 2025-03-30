@@ -1,6 +1,7 @@
 __all__ = ()
 
 from django.forms import EmailInput, ModelForm, Textarea, TextInput
+from django.utils.translation import gettext_lazy as _
 
 from feedback.models import Feedback
 
@@ -21,19 +22,19 @@ class FeedbackForm(ModelForm):
         )
 
         labels = {
-            Feedback.name.field.name: "Имя",
-            Feedback.mail.field.name: "Почта",
-            Feedback.text.field.name: "Сообщение",
+            Feedback.name.field.name: _("Имя"),
+            Feedback.mail.field.name: _("Почта"),
+            Feedback.text.field.name: _("Сообщение"),
         }
 
         widgets = {
             Feedback.name.field.name: TextInput(
-                attrs={"placeholder": "Ваше имя", "required": False},
+                attrs={"placeholder": _("Ваше имя"), "required": False},
             ),
             Feedback.mail.field.name: EmailInput(
-                attrs={"placeholder": "Ваша почта"},
+                attrs={"placeholder": _("Ваша почта")},
             ),
             Feedback.text.field.name: Textarea(
-                attrs={"placeholder": "Ваше сообщение"},
+                attrs={"placeholder": _("Ваше сообщение")},
             ),
         }

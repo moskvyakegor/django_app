@@ -146,4 +146,4 @@ class ItemStatistics(Model):
         verbose_name_plural = _("статистика товаров")
 
     def __str__(self):
-        return str(_(f"Статистика {self.item}"))
+        return f"Статистика {self.item}"

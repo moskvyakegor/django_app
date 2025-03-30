@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load bootstrap_tags %}
+{% load i18n %}
 
 {% block content %}
 
@@ -21,7 +22,7 @@
                     <a href="{% url 'download:get_image' item.main_image.image.name %}">
                         <img src="{{ item.main_image.image.url }}" class="d-block w-100" alt="Main image">
                     </a>
-                    <p>Для скачивания просто нажмите на картинку</p>
+                    <p>{% translate "Для скачивания просто нажмите на картинку" %}</p>
                 </div>
             {% endif %}
                 {% if item.images %}
@@ -30,18 +31,18 @@
                         <a href="{% url 'download:get_image' img.image.name %}">
                             <img src="{{ img.image.url }}" class="d-block w-100" alt="Item image">
                         </a>
-                        <p>Для скачивания просто нажмите на картинку</p>
+                        <p>{% translate "Для скачивания просто нажмите на картинку" %}</p>
                     </div>
                     {% endfor %}
                 {% endif %}
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Предыдущее</span>
+                <span class="visually-hidden">{% translate "Предыдущее" %}</span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Дальше</span>
+                <span class="visually-hidden">{% translate "Дальше" %}</span>
             </button>
         </div>
 
@@ -50,12 +51,12 @@
             <p>{{ item.text|safe }}</p>
 
             <div class="container">
-                <h3>Категория</h3>
+                <h3>{% translate "Категория" %}</h3>
                 <p>{{ item.category.name }}</p>
             </div>
 
             <div class="container">
-                <h3>Теги</h3>
+                <h3>{% translate "Теги" %}</h3>
                 <p>
                     {% for tag in item.tags.all %}
                         <small class="text-body-secondary">{{ tag.name }}</small>
@@ -65,12 +66,12 @@
 
             <div class="container">
                 {% with statistics=item.statistics %}
-                <h3>Оценки</h3>
-                <p>Средняя оценка {{ statistics.avg_rate|floatformat }}. Всего оценили товар - {{ statistics.rates_count }} чел.</p>
-                <p>Ваша оценка товара - {{ user_rate|default_if_none:"вы не оценили товар :(" }}</p>
+                <h3>{% translate "Оценки" %}</h3>
+                <p>{% translate "Средняя оценка" %} {{ statistics.avg_rate|floatformat }}. {% translate "Всего оценили товар" %} - {{ statistics.rates_count }} чел.</p>
+                <p>{% translate "Ваша оценка товара" %} - {{ user_rate|default_if_none:"вы не оценили товар :(" }}</p>
                 {% with last_best_rate_user=statistics.last_best_rate_user %}
                     {% if last_best_rate_user%}
-                        Лучшая оценка товара от:
+                        {% translate "Лучшая оценка товара от:" %}
                         <a href="{% url "statistiks:user-rated-item-list" last_best_rate_user.pk %}">
                             {{ last_best_rate_user.username }}
                         </a>
@@ -81,7 +82,7 @@
                 <p>
                     {% with last_worst_rate_user=statistics.last_worst_rate_user %}
                         {% if last_worst_rate_user%}
-                        Худшая оцека товара от:
+                        {% translate "Худшая оцека товара от:" %}
                             <a href="{% url "statistiks:user-rated-item-list" last_worst_rate_user.pk %}">
                                 {{ last_worst_rate_user.username }}
                             </a>
@@ -93,18 +94,18 @@
 
             {% if user.id %}
                 <div class="container">
-                    <h3>Оставить отзыв</h3>
+                    <h3>{% translate "Оставить отзыв" %}</h3>
                     <form method="post">
                         {% csrf_token %}
                         {{ form|as_bootstrap }}
                         <div class="container row">
-                            <button type="submit" class="btn btn-primary mt-3">Отправить</button>
+                            <button type="submit" class="btn btn-primary mt-3">{% translate "Отправить" %}</button>
                         </div>
                     </form>
                     <form method="post" action="{% url 'catalog:delete-rate' item.pk %}">
                         {% csrf_token %}
                         <div class="container row">
-                            <button type="submit" class="btn btn-danger mt-3">Удалить свою оценку</button>
+                            <button type="submit" class="btn btn-danger mt-3">{% translate "Удалить свою оценку" %}</button>
                         </div>
                     </form>
                 </div>

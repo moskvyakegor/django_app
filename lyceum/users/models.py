@@ -2,6 +2,7 @@ __all__ = ("User", "Profile")
 
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from users.managers import CustomUserManager
 
@@ -17,34 +18,34 @@ class Profile(models.Model):
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        verbose_name="пользователь",
+        verbose_name=_("пользователь"),
     )
     birthday = models.DateField(
         null=True,
         blank=True,
-        verbose_name="дата рождения",
+        verbose_name=_("дата рождения"),
     )
     image = models.ImageField(
-        verbose_name="аватарка",
+        verbose_name=_("аватарка"),
         upload_to="users/",
         blank=True,
         null=True,
     )
     coffee_count = models.PositiveIntegerField(
-        verbose_name="количество выпитого кофе",
+        verbose_name=_("количество выпитого кофе"),
         default=0,
         null=False,
     )
     timezone = models.IntegerField(
         default=0,
-        verbose_name="часовой пояс",
+        verbose_name=_("часовой пояс"),
         null=False,
-        help_text="Введите числовое значение UTC вашего часового пояса",
+        help_text=_("Введите числовое значение UTC вашего часового пояса"),
     )
 
     def __str__(self):
         return self.user.username
 
     class Meta:
-        verbose_name = "профиль"
-        verbose_name_plural = "профили"
+        verbose_name = _("профиль")
+        verbose_name_plural = _("профили")

@@ -15,6 +15,7 @@ from django.db.models import (
     SlugField,
 )
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext_lazy as _
 from sorl.thumbnail import get_thumbnail
 from tinymce.models import HTMLField
 
@@ -26,8 +27,10 @@ from core.models import Core, ImageModel
 class Tag(Core):
     slug = SlugField(
         help_text=(
-            "Слаг может состоять только из букв "
-            "латиницы, цифр и символов - и _"
+            _(
+                "Слаг может состоять только из букв "
+                "латиницы, цифр и символов - и _",
+            )
         ),
         max_length=200,
         unique=True,
@@ -35,31 +38,33 @@ class Tag(Core):
     )
 
     class Meta:
-        verbose_name = "тег"
-        verbose_name_plural = "теги"
+        verbose_name = _("тег")
+        verbose_name_plural = _("теги")
         ordering = ("slug",)
 
 
 class Category(Core):
     slug = SlugField(
         help_text=(
-            "Слаг может состоять только из букв "
-            "латиницы, цифр и символов - и _"
+            _(
+                "Слаг может состоять только из букв "
+                "латиницы, цифр и символов - и _",
+            )
         ),
         max_length=200,
         unique=True,
         null=False,
     )
     weight = IntegerField(
-        verbose_name="вес",
+        verbose_name=_("вес"),
         default=100,
         validators=[MinValueValidator(1), MaxValueValidator(32767)],
-        help_text="Вес должен входить в диапозон от 0 до 32767",
+        help_text=_("Вес должен входить в диапозон от 0 до 32767"),
     )
 
     class Meta:
-        verbose_name = "категория"
-        verbose_name_plural = "категории"
+        verbose_name = _("категория")
+        verbose_name_plural = _("категории")
         ordering = ("weight", "id")
 
 
@@ -67,7 +72,7 @@ class ItemImage(ImageModel):
     item = ForeignKey(
         "Item",
         on_delete=CASCADE,
-        verbose_name="товар",
+        verbose_name=_("товар"),
         related_query_name="item",
     )
 
@@ -83,8 +88,8 @@ class ItemImage(ImageModel):
             super(ItemImage, self).save(*args, **kwargs)
 
     class Meta:
-        verbose_name = "картинка товара"
-        verbose_name_plural = "картинки товаров"
+        verbose_name = _("картинка товара")
+        verbose_name_plural = _("картинки товаров")
 
 
 class MainImage(ImageModel):
@@ -96,52 +101,58 @@ class MainImage(ImageModel):
         if self.image:
             return mark_safe(f'<img src="{self.image.url}" width=50')
 
-        return "Нет картинки :("
+        return _("Нет картинки :(")
 
-    image_tmb.short_description = "превью"
+    image_tmb.short_description = _("превью")
     image_tmb.allow_tags = True
 
     def __str__(self):
         return self.image.name
 
     class Meta:
-        verbose_name = "главная картинка"
-        verbose_name_plural = "главные картинки"
+        verbose_name = _("главная картинка")
+        verbose_name_plural = _("главные картинки")
 
 
 class Item(Core):
     objects = ItemManager()
 
     text = HTMLField(
-        verbose_name="текст",
+        verbose_name=_("текст"),
         validators=[ValidateMustContain("превосходно", "роскошно")],
         help_text=(
-            "Описание должно содержать в себе слова "
-            '"роскошно" или "превосходно"'
+            _(
+                "Описание должно содержать в себе слова "
+                '"роскошно" или "превосходно"',
+            )
         ),
     )
     category = ForeignKey(
         Category,
         on_delete=CASCADE,
-        verbose_name="категория",
+        verbose_name=_("категория"),
         help_text=(
-            "Выберите категорию из выпадающего списка, или "
-            'создайте новую при нажатии на "плюсик" справа'
+            _(
+                "Выберите категорию из выпадающего списка, или "
+                'создайте новую при нажатии на "плюсик" справа',
+            )
         ),
     )
     tags = ManyToManyField(
         Tag,
         "tags",
-        verbose_name="теги",
+        verbose_name=_("теги"),
         help_text=(
-            "Выберите тег из списка, или создайте новый "
-            'при нажатии на "плюсик" справа'
+            _(
+                "Выберите тег из списка, или создайте новый "
+                'при нажатии на "плюсик" справа',
+            )
         ),
         related_query_name="tag",
     )
     main_image = OneToOneField(
         MainImage,
-        verbose_name="главная картинка",
+        verbose_name=_("главная картинка"),
         on_delete=CASCADE,
         blank=True,
         null=True,
@@ -149,33 +160,35 @@ class Item(Core):
     )
     images = ManyToManyField(
         ItemImage,
-        verbose_name="картинки",
+        verbose_name=_("картинки"),
         help_text=(
-            "Выберите картинку из списка, или создайте новую "
-            'при нажатии на "плюсик" справа'
+            _(
+                "Выберите картинку из списка, или создайте новую "
+                'при нажатии на "плюсик" справа',
+            )
         ),
         blank=True,
         related_name="images",
         editable=False,
     )
     is_on_main = BooleanField(
-        verbose_name="отображать на главной",
+        verbose_name=_("отображать на главной"),
         default=False,
     )
     created_at = DateTimeField(
-        verbose_name="дата создания",
+        verbose_name=_("дата создания"),
         auto_now_add=True,
         null=True,
         blank=True,
     )
     updated_at = DateTimeField(
-        verbose_name="дата обновления",
+        verbose_name=_("дата обновления"),
         auto_now=True,
         null=True,
         blank=True,
     )
 
     class Meta:
-        verbose_name = "товар"
-        verbose_name_plural = "товары"
+        verbose_name = _("товар")
+        verbose_name_plural = _("товары")
         default_related_name = "items"

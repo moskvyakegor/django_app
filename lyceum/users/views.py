@@ -7,6 +7,7 @@ from django.db.utils import IntegrityError
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils.functional import cached_property
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DetailView, ListView, TemplateView
 
 from catalog.models import Item
@@ -29,7 +30,7 @@ class SignupView(CreateView):
         except IntegrityError:
             messages.error(
                 self.request,
-                "Пользователь с таким именем уже существует",
+                _("Пользователь с таким именем уже существует"),
             )
             return render(self.request, "users/signup.html", {"form": form})
 
@@ -100,7 +101,7 @@ class ProfileView(LoginRequiredMixin, TemplateView):
 
         if user_form.is_valid():
             user_form.save()
-            messages.success(request, "Профиль успешно обновлён")
+            messages.success(request, _("Профиль успешно обновлён"))
             if profile_form.is_valid():
                 profile_form.save()
                 return redirect("users:profile")

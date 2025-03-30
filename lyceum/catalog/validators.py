@@ -4,6 +4,7 @@ import re
 
 from django.core.exceptions import ValidationError
 from django.utils.deconstruct import deconstructible
+from django.utils.translation import gettext_lazy as _
 
 
 @deconstructible
@@ -27,8 +28,10 @@ class ValidateMustContain:
         if values == {False}:
             raise ValidationError(
                 (
-                    "Поле должно содержать одно из следующих слов: "
-                    + ", ".join(self.words)
+                    _(
+                        "Поле должно содержать одно из следующих слов: "
+                        + ", ".join(self.words),
+                    )
                 ),
             )
 

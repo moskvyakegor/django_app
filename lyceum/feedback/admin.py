@@ -44,7 +44,7 @@ class FeedbackStatusLogAdmin(admin.ModelAdmin):
         StatusLog.user.field.name,
         StatusLog.timestamp.field.name,
     )
-    ordering = ("-timestamp",)
+    ordering = (f"-{StatusLog.timestamp.field.name}",)
 
     def has_change_permission(self, request, obj=None):
         return False
