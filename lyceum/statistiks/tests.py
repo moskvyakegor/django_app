@@ -1,5 +1,7 @@
 __all__ = ("StatisticsTests",)
 
+from http import HTTPStatus
+
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -95,7 +97,7 @@ class StatisticsTests(TestCase):
             ),
         )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertTemplateUsed(
             response,
             "statistics/user_rated_item_list.html",
@@ -116,14 +118,14 @@ class StatisticsTests(TestCase):
             ),
         )
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertIn("login", response.url)
 
     def test_non_existent_user(self):
         response = self.authorized_client.get(
             reverse("statistiks:user-rated-item-list", args=[9999]),
         )
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
 
     def test_statistics_created_on_item_creation(self):
         new_item = Item.objects.create(
