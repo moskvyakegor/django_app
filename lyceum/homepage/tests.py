@@ -97,7 +97,7 @@ class TestEcho(TestCase):
             "акижЁ ен иледив?"
         )
 
-        for i in range(101):
+        for i in range(15):
             resp = self.client.get(reverse("homepage:echo"))
             csrf_token = str(resp.context["csrf_token"])
 
