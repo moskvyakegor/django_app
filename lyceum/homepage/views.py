@@ -22,7 +22,7 @@ class HomeView(ListView):
 
 
 class ActivateView(View):
-    def get(self, request, username: str):
+    def get(self, request, username):
         user = get_object_or_404(User, username=username)
         if datetime.now(tz=timezone.utc) - user.date_joined > timedelta(
             hours=12,
