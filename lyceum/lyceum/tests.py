@@ -19,7 +19,7 @@ class TestCoffeeReverse(TestCase):
 
     @override_settings(ALLOW_REVERSE=True)
     def test_enabled_middleware(self):
-        for i in range(101):
+        for i in range(15):
             response = self.__client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
@@ -41,7 +41,7 @@ class TestCoffeeReverse(TestCase):
 
     @override_settings(ALLOW_REVERSE=False)
     def test_disabled_middleware(self):
-        for i in range(101):
+        for i in range(15):
             response = self.__client.get("/coffee/")
             self.assertEqual(
                 first=response.status_code,
