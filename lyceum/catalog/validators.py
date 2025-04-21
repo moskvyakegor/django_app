@@ -12,20 +12,20 @@ class ValidateMustContain:
     def __init__(self, *args, **kwargs):
         self.words = args
 
-    def have_word_validate(self, word: str, value: str) -> bool:
+    def have_word_validate(self, word, value) -> bool:
         pattern = rf"(?<![a-zA-Z0-9а-яА-ЯёЁ_]){word}(?![a-zA-Z0-9а-яА-ЯёЁ_])"
         if not re.search(pattern, value, flags=re.IGNORECASE):
             return False
 
         return True
 
-    def __call__(self, value: str):
-        values = set()
+    def __call__(self, value):
+        cnt_found = 0
         for word in self.words:
             result = self.have_word_validate(word, value)
-            values.add(result)
+            cnt_found += int(result)
 
-        if values == {False}:
+        if cnt_found == 0:
             raise ValidationError(
                 (
                     _(
