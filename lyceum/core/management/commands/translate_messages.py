@@ -1,11 +1,12 @@
-__all__ = ()
-
 import os
 
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from googletrans import Translator
 import polib
+
+
+__all__ = ()
 
 
 class Command(BaseCommand):

@@ -1,9 +1,10 @@
-__all__ = ()
-
 from django.forms import EmailInput, ModelForm, Textarea, TextInput
 from django.utils.translation import gettext_lazy as _
 
 from feedback.models import Feedback
+
+
+__all__ = ()
 
 
 class FeedbackForm(ModelForm):

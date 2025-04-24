@@ -1,5 +1,3 @@
-__all__ = ()
-
 from django.contrib.auth.views import (
     LoginView,
     LogoutView,
@@ -13,6 +11,9 @@ from django.contrib.auth.views import (
 from django.urls import path, reverse_lazy
 
 from users.views import ProfileView, SignupView, UserDetailView, UserListView
+
+
+__all__ = ()
 
 
 app_name = "users"

@@ -1,5 +1,3 @@
-__all__ = ("Category", "Item", "ItemImage", "Tag")
-
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -22,6 +20,9 @@ from tinymce.models import HTMLField
 from catalog.managers import ItemManager
 from catalog.validators import ValidateMustContain
 from core.models import Core, ImageModel
+
+
+__all__ = ("Category", "Item", "ItemImage", "Tag")
 
 
 class Tag(Core):

@@ -1,5 +1,3 @@
-__all__ = ("RegistrationTests", "ActivateTests")
-
 from datetime import datetime, timedelta
 from http import HTTPStatus
 
@@ -8,6 +6,9 @@ from django.urls import reverse
 from django.utils import timezone as tz
 
 from users.models import Profile, User
+
+
+__all__ = ()
 
 
 class RegistrationTests(TestCase):

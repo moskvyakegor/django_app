@@ -1,10 +1,11 @@
-__all__ = ("CategoryAdmin", "ItemAdmin", "TagAdmin")
-
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Category, Item, ItemImage, MainImage, Tag
 from statistiks.models import ItemStatistics
+
+
+__all__ = ("CategoryAdmin", "ItemAdmin", "TagAdmin")
 
 
 class ItemImageAdmin(admin.TabularInline):

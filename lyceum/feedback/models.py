@@ -1,5 +1,3 @@
-__all__ = ("Feedback", "StatusLog")
-
 from django.contrib.auth.models import User
 from django.db.models import (
     CASCADE,
@@ -12,6 +10,9 @@ from django.db.models import (
     TextField,
 )
 from django.utils.translation import gettext_lazy as _
+
+
+__all__ = ("Feedback", "StatusLog")
 
 
 class FeedbackStatus(TextChoices):

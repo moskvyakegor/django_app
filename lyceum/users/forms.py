@@ -1,9 +1,10 @@
-__all__ = ()
-
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.forms import DateInput, Form, ModelForm
 
 from users.models import Profile, User
+
+
+__all__ = ()
 
 
 class BootstrapForm(Form):

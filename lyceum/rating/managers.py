@@ -1,6 +1,7 @@
-__all__ = ()
-
 from django.db.models import Manager
+
+
+__all__ = ()
 
 
 class UserRateManager(Manager):

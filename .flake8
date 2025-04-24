@@ -1,0 +1,5 @@
+[flake8]
+inline-quotes = double
+import-order-style = google
+application-import-names = about, catalog, core, download, feedback, homepage, lyceum, rating, statistiks, users
+exclude = *migrations/, .venv/, env/, __pycache__, .git, manage.py,

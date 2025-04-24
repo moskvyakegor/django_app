@@ -1,5 +1,3 @@
-__all__ = ()
-
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -14,6 +12,9 @@ from catalog.models import Item
 from statistiks.models import UserStatistics
 from users.forms import EditProfileForm, EditUserForm, SignUpForm
 from users.models import Profile, User
+
+
+__all__ = ()
 
 
 class SignupView(CreateView):

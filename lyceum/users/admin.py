@@ -1,9 +1,10 @@
-__all__ = ("ProfileInline", "UserAdmin")
-
 from django.contrib import admin, auth
 
 from statistiks.models import UserStatistics
 from users.models import Profile
+
+
+__all__ = ("ProfileInline", "UserAdmin")
 
 
 class ProfileInline(admin.TabularInline):

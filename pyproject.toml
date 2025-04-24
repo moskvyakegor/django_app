@@ -1,8 +1,2 @@
-[tool.flake8]
-application-import-names = ["about", "catalog", "core", "download", "homepage", "feedback", "lyceum", "rating", "statistiks", "users"]
-exclude = ["migrations", "venv", ".venv"]
-import-order-style = "google"
-inline-quotes = "double"
-
 [tool.black]
 line-length = 79

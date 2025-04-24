@@ -1,5 +1,3 @@
-__all__ = ()
-
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
@@ -8,20 +6,56 @@ import django.contrib.auth.urls
 from django.urls import include, path
 
 
+__all__ = ()
+
+
 urlpatterns = [
-    path("", include("homepage.urls")),
-    path("about/", include("about.urls")),
-    path("catalog/", include("catalog.urls")),
-    path("download/", include("download.urls")),
-    path("feedback/", include("feedback.urls")),
-    path("statistics/", include("statistiks.urls")),
-    path("users/", include("users.urls")),
+    path(
+        "",
+        include("homepage.urls"),
+    ),
+    path(
+        "about/",
+        include("about.urls"),
+    ),
+    path(
+        "catalog/",
+        include("catalog.urls"),
+    ),
+    path(
+        "download/",
+        include("download.urls"),
+    ),
+    path(
+        "feedback/",
+        include("feedback.urls"),
+    ),
+    path(
+        "statistics/",
+        include("statistiks.urls"),
+    ),
+    path(
+        "users/",
+        include("users.urls"),
+    ),
     # django urls
-    path("users/", include(django.contrib.auth.urls)),
-    path("admin/", admin.site.urls),
-    path("i18n/", include(django.conf.urls.i18n)),
+    path(
+        "users/",
+        include(django.contrib.auth.urls),
+    ),
+    path(
+        "admin/",
+        admin.site.urls,
+    ),
+    path(
+        "i18n/",
+        include(django.conf.urls.i18n),
+    ),
     # third party apps
-    path("tinymce/", include("tinymce.urls")),
+    path(
+        "tinymce/",
+        include("tinymce.urls"),
+    ),
 ]
 
 if settings.DEBUG:

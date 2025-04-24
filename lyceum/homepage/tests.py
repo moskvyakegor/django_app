@@ -1,5 +1,3 @@
-__all__ = ("TestHomepage", "TestCoffee")
-
 from http import HTTPStatus
 
 from django.test import Client, TestCase
@@ -7,6 +5,9 @@ from django.test import override_settings
 from django.urls import reverse
 
 from lyceum.middleware import ReverseMiddleware
+
+
+__all__ = ()
 
 
 class TestHomepage(TestCase):

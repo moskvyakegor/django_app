@@ -1,8 +1,9 @@
-__all__ = ()
-
 import re
 
 from django.conf import settings
+
+
+__all__ = ()
 
 
 class ReverseMiddleware:

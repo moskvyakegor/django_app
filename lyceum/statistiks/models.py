@@ -1,5 +1,3 @@
-__all__ = ("UserStatistics", "ItemStatistics")
-
 from django.db.models import (
     Avg,
     CASCADE,
@@ -12,6 +10,9 @@ from django.utils.translation import gettext_lazy as _
 from catalog import models
 from rating.models import UserRate
 from users.models import User
+
+
+__all__ = ("UserStatistics", "ItemStatistics")
 
 
 class UserStatistics(Model):

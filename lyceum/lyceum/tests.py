@@ -1,5 +1,3 @@
-__all__ = ("TestCoffeeReverse",)
-
 from http import HTTPStatus
 
 from django.test import Client, TestCase
@@ -7,6 +5,9 @@ from django.test import override_settings
 
 from lyceum.middleware import ReverseMiddleware
 from users.models import User
+
+
+__all__ = ()
 
 
 class TestCoffeeReverse(TestCase):

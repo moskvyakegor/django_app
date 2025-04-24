@@ -1,6 +1,7 @@
-__all__ = ()
-
 from django.apps import AppConfig
+
+
+__all__ = ()
 
 
 class AboutConfig(AppConfig):

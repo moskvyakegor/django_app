@@ -1,5 +1,3 @@
-__all__ = ("Core",)
-
 from django.core.exceptions import ValidationError
 from django.db.models import (
     BooleanField,
@@ -11,6 +9,9 @@ from django.db.models import (
 from django.utils.translation import gettext_lazy as _
 
 from core.utils import normalize_name
+
+
+__all__ = ("Core",)
 
 
 class PublishedManager(Manager):

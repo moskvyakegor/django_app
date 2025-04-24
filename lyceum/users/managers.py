@@ -1,9 +1,10 @@
-__all__ = ()
-
 from django.contrib.auth.models import UserManager
 
 import statistiks
 import users
+
+
+__all__ = ()
 
 
 class CustomUserManager(UserManager):

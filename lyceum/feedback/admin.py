@@ -1,8 +1,9 @@
-__all__ = ("FeedbackAdmin",)
-
 from django.contrib import admin
 
 from feedback.models import Feedback, StatusLog
+
+
+__all__ = ("FeedbackAdmin",)
 
 
 @admin.register(Feedback)

@@ -1,8 +1,9 @@
-__all__ = ("UserRateAdmin",)
-
 from django.contrib import admin
 
 from rating.models import UserRate
+
+
+__all__ = ("UserRateAdmin",)
 
 
 @admin.register(UserRate)
